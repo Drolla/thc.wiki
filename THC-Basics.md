@@ -11,12 +11,15 @@ In an interval defined by *HeartBeatMS* the following sequence is executed:
 Each heartbeat interval the device states and device events are updated. The 
 device state is available for custom scripts and tasks via the *State* array
 variable:
-   > State(<DeviceName>)
+
+    State(<DeviceName>)
+
 Example:
-   > puts $State(Siren,state)
-   > -> 0
-   > puts $State(MotionSalon,battery)
-   > -> 80
+
+    puts $State(Siren,state)
+    -> 0
+    puts $State(MotionSalon,battery)
+    -> 80`
 
 The *Event* array variable that is also updated every heartbeat will contain 
 during a single heartbeat interval the state value of a device if the state is 
@@ -25,14 +28,17 @@ values ("") are filtered: A transition from an initial state value to an
 invalid value ("") and back to the initial value will not generate an event. 
 However a transition from a first value to an invalid value, and then to a last 
 value that is different from the first value, will generate an event.
-   > _____???_____???-------???----???_________---------________
-	>                 ^                ^        ^        ^       
-	>                 |Event=1         |Event=0 |Event=1 |Event=0
+
+    _____???_____???-------???----???_________---------________
+                    ^                ^        ^        ^       
+                    |Event=1         |Event=0 |Event=1 |Event=0
+
 Example:
-   > DefineJob -tag Surv -description "Surveillance" {
-   >    if {$Event(MySensor)==1} {
-   >       Set {Sirene,state LightSalon,state} 1 }
-	> }
+
+    DefineJob -tag Surv -description "Surveillance" {
+       if {$Event(MySensor)==1} {
+          Set {Sirene,state LightSalon,state} 1 }
+    }
 
 Finally, for devices that have been declared with the *-sticky* option 
 (see <DefineDevice>) the first occurring device state that is valid and 
@@ -45,6 +51,6 @@ occurrence of an event, to log the event then by a longer interval job. Logging
 functions like <thc_Rrd::Log> log typically the sticky state values instead of 
 the instantaneous state, for devices that have a sticky state. Example:
 
-	> DefineJob -tag RrdLog -time +1m -repeat 1m -description "RRD log" {
-	>    thc_Rrd::Log
-	>    ResetStickyStates }
+    DefineJob -tag RrdLog -time +1m -repeat 1m -description "RRD log" {
+        thc_Rrd::Log
+        ResetStickyStates }
