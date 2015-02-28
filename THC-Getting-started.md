@@ -45,25 +45,25 @@ If you use a z-Way/Razberry controller, define the z-Way server access IP port (
 ### Device declarations
 Declare your devices (see <DefineDevice>)
 
-    Virtual devices:
+    # Virtual devices:
     DefineDevice Surveillance,state \
         -name Surveillance -group Scenes -type switch \
         -get {thc_Virtual "Surveillance"} \
         -set {thc_Virtual "Surveillance"}
     
-    Z-Way devices:
+    # Z-Way devices:
     DefineDevice MotionSalon,state  -get {thc_zWay "SensorBinary 12"} -sticky 1
     DefineDevice Sirene,state       -get {thc_zWay "SwitchBinary 16.0"} \
                                     -set {thc_zWay "SwitchBinary 16.0"}
     DefineDevice LightSalon,state   -get {thc_zWay "SwitchBinary 8.1"} \
                                     -set {thc_zWay "SwitchBinary 8.1"}
     
-    OpenWeatherMap devices:
+    # OpenWeatherMap devices:
     DefineDevice ChauxDeFonds,temp \
            -name Bern -group Environment -format "%sC" -range {-30 50} -update 10m \
            -get {thc_OpenWeatherMap {"Bern,ch" "temp"}}
     
-    OpenWeatherMap devices:
+    # OpenWeatherMap devices:
     DefineDevice ChauxDeFonds,chx_hum \
            -name "Humidity Chaux-de-Fonds" -group Environment -format "%s%%" -update 10m \
            -get {thc_MeteoSwiss {"CDF" "humidity"}}
