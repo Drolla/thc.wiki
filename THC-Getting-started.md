@@ -1,6 +1,6 @@
 This document provides instructions for the installation and configuration of THC on your own computer.
 
-Topics: Requirements
+# Requirements
 
 THC requires that Tcl 8.5 or above is installed on the target system. The TK extension is not required to run THC.
 
