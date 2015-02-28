@@ -15,7 +15,7 @@ The full THC package should be stored at a location from where the THC program c
 
 On Unix derived systems THC can be configured as service to start it automatically each time the system boots.
 
-See also: <THC installation on a Raspberry>
+See also: [THC installation on a Raspberry]()
 
 
 # Configuring THC
@@ -28,7 +28,7 @@ The heartbeat defines the update interval in milliseconds. The default update in
     set HeartBeatMS 1000
 
 ### Log file and level
-Specify a log file and a log level (level: 0 - very detailed log, 3 - log of important messages, see also <DefineLog>)
+Specify a log file and a log level (level: 0 - very detailed log, 3 - log of important messages, see also [DefineLog]())
 
     DefineLog 1 "/var/thc/thc_server.log" 1
 
@@ -38,12 +38,12 @@ Start the HTTP web server by providing the IP port to use
     thc_Web::Start 8086
 
 ### z-Way/Razberry controller setup
-If you use a z-Way/Razberry controller, define the z-Way server access IP port (see <thc_zWay::Init>)
+If you use a z-Way/Razberry controller, define the z-Way server access IP port (see [thc_zWay::Init]())
 
     thc_zWay::Init "http://localhost:8083"
 
 ### Device declarations
-Declare your devices (see <DefineDevice>)
+Declare your devices (see [DefineDevice]())
 
     # Virtual devices:
     DefineDevice Surveillance,state \
@@ -68,7 +68,8 @@ Declare your devices (see <DefineDevice>)
            -name "Humidity Chaux-de-Fonds" -group Environment -format "%s%%" -update 10m \
            -get {thc_MeteoSwiss {"CDF" "humidity"}}
 
-### Automation tasks/jobs definitions (see <DefineJob>)
+### Tasks/jobs
+Define now your automation tasks/jobs (see [DefineJob]()).
 
     DefineJob -tag Surv -description "Surveillance" {
        if {$Event(Surveillance,state)==1} {
