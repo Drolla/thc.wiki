@@ -18,4 +18,4 @@ While the users can perform control operations via the web interface the setup o
 ### What next
 
 * [Getting started](https://github.com/Drolla/thc/wiki/Basics) provides instructions for the installation and configuration of THC on your own computer.
-* _THC-Basics_ provides some basics about the way THC works and how to handle device states and events.
+* [THC-Basics](https://github.com/Drolla/thc/wiki/Basics) provides some basics about the way THC works and how to handle device states and events.
