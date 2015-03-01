@@ -16,3 +16,4 @@ initialized to 0.
 ```
  DefineDevice Surveillance,state -get {thc_Virtual "Surveillance"} \
                                  -set {thc_Virtual "Surveillance"}
+

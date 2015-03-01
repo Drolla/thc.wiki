@@ -11,11 +11,11 @@ Modules that have multiple files should have a dedicated sub-folder that is
 placed inside *modules*.
 
 For that modules are automatically loaded during initialization, the module
-Tcl names has to follow the following name convention: thc_\<ModuleName>.tcl.
+Tcl names has to follow the following name convention: thc_[ModuleName].tcl.
 The name of dedicated module sub-directories need to follow the following
-convention: thc_\<ModuleName>.
+convention: thc_[ModuleName].
 
-Modules should use their dedicated namespace thc_\<ModuleName>. Target interface
+Modules should use their dedicated namespace thc_[ModuleName]. Target interface
 modules allow accessing devices of a specific target via the following standard
 functions:
 
@@ -36,7 +36,7 @@ functions:
 |Set \<SetCmdList> \<NewState>|Hast to set the states of a list of devices. the 'set' commands for the device list, as well as the new common state for all devices, are provided as arguments.
 
 The 'get' and 'set' commands are derived from the command specifications
-provided to the \<DefineDevice> command. This is illustrated using the zWay
+provided to the [DefineDevice] command. This is illustrated using the zWay
 module as example.
 
 The configuration file contains an explicitly initialization of the z-way
@@ -55,7 +55,7 @@ The configuration file also registers 2 zWay devices :
                                -set {thc_zWay "SwitchBinary 9.2"}
 ```
 
-The command \<DefineDevice> calls 'DeviceSetup' of the relevant module,
+The command [DefineDevice] calls 'DeviceSetup' of the relevant module,
 providing as argument the 'get' command specification:
 
 ```
@@ -72,16 +72,20 @@ following example the states of 2 devices is read.
  thc_zWay::Get {"SwitchBinary 8.1" "SwitchBinary 9.2"}
 ```
 
-Devices states are defined with the \<Set> command, that accepts a list of
+Devices states are defined with the [Set] command, that accepts a list of
 devices to set:
 
 ```
  Set {LightSalon,state LightEntry,state} 1
 ```
 
-The \<Set> command calls the module's Set command, providing as argument the
+The [Set] command calls the module's Set command, providing as argument the
 list of 'set' command specifications:
 
 ```
  thc_zWay::Set {"SwitchBinary 8.1" "SwitchBinary 9.2"} 1
 ```
+
+[DefineDevice]: DefineDevice
+[ModuleName]: ModuleName
+[Set]: Set

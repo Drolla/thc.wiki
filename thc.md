@@ -12,7 +12,7 @@ These functions are completed with additional ones provided by modules.
 THC provides continuously information about ongoing activities activities,
 scheduled and executed jobs, and eventually encountered failures. The level
 of detail as well as the log destination is specified with the command
-\<DefineLog>. The command \<Log> is available to log a message. It is used by
+[DefineLog]. The command [Log] is available to log a message. It is used by
 THC itself and by the provided extension modules, but it can also be used
 inside the user scripts and jobs.
 
@@ -60,7 +60,7 @@ inside the configuration file.
 
 ##### See also
 
-\<Log>
+[Log]
 
 ***
 ### Proc: Log
@@ -86,7 +86,7 @@ Log a message.
 
 ##### See also
 
-\<DefineLog>
+[DefineLog]
 
 ## Device control
 
@@ -97,8 +97,8 @@ The following group of commands allows controlling the different devices.
 
 Registers a device. This command registers a device with all
 the information relevant for the device. Once the device is registered
-its state is recorded and set via the global commands \<Update> and
-\<Set>, which call the commands specified respectively with the *-get*
+its state is recorded and set via the global commands [Update] and
+[Set], which call the commands specified respectively with the *-get*
 and *-set* command definition parameters.
 
 A command definition is a list containing as first element the target
@@ -107,10 +107,8 @@ information whose format depends on the target module.
 
 The state of a registered device is by default updated automatically
 each heartbeat. A slower update rate can be selected via the option
-
 *-update*. The provided update time interval uses the same time syntax
-
-as the absolute time definitions of the \<DefineJob> command. It is
+as the absolute time definitions of the [DefineJob] command. It is
 recommended to use reasonable slow update rates to reduce the
 interactions with the target devices (e.g. "1h" for battery updates,
 "10m" for weather data updates, etc.).
@@ -168,7 +166,7 @@ images, etc.
 
 ##### See also
 
-\<Update>, \<Set>, \<ResetStickyStates>
+[Update], [Set], [ResetStickyStates]
 
 ***
 ### Proc: Update
@@ -199,7 +197,7 @@ interval.
 
 ##### See also
 
-\<Set>
+[Set]
 
 ***
 ### Proc: Set
@@ -227,7 +225,7 @@ the *State* array variable.
 
 ##### See also
 
-\<Update>
+[Update]
 
 ***
 ### Proc: ResetStickyStates
@@ -246,7 +244,7 @@ Reset sticky states. Performs a reset of the registered sticky states.
 
 ##### See also
 
-\<DefineDevice>
+[DefineDevice]
 
 ## Job handling
 
@@ -267,8 +265,10 @@ DefineJob uses the following syntax to specify absolute time and intervals.
 The syntax for relative time definitions is identical to the one for
 absolute time definitions, except that the time is prefixed with '+'.
 
-+[\<h>h][\<m>m][\<s>s] - Examples: +01h, +02h35m, +03h74m12s
-+\<s> - Relative time in seconds. Examples: +5
+||Description
+|--:|---
+|+[\<h>h][\<m>m][\<s>s]|Examples: +01h, +02h35m, +03h74m12s
+|+\<s>|Relative time in seconds. Examples: +5
 
 ##### Parameters
 
@@ -308,7 +308,7 @@ absolute time definitions, except that the time is prefixed with '+'.
 
 ##### See also
 
-\<KillJob>
+[KillJob]
 
 ***
 ### Proc: KillJob
@@ -333,7 +333,7 @@ Kill one or multiple jobs.
 
 ##### See also
 
-\<DefineJob>
+[DefineJob]
 
 ## HTTP communication
 
@@ -383,10 +383,10 @@ satisfied. If the provided condition is not true an error is raised.
 State backup and restore mechanism. THC allows setting up a backup/restore
 mechanism that allows restoring important device states, variables, etc
 after a crash once THC is restarted. To use this mechanism a backup file
-needs to be specified first with \<ConfigureRecoveryFile>. Then, devices whose
-states should be restored can be declared with \<DefineRecoveryDeviceStates>.
+needs to be specified first with [ConfigureRecoveryFile]. Then, devices whose
+states should be restored can be declared with [DefineRecoveryDeviceStates].
 The restoration of custom settings and variables is defined
-with \<DefineRecoveryCommand>.
+with [DefineRecoveryCommand].
 
 ***
 ### Proc: ConfigureRecoveryFile
@@ -459,3 +459,15 @@ this command can also be executed once per device.
 ```
  DefineRecoveryDeviceStates Surveillance,state
 ```
+
+[ConfigureRecoveryFile]: ConfigureRecoveryFile
+[DefineDevice]: DefineDevice
+[DefineJob]: DefineJob
+[DefineLog]: DefineLog
+[DefineRecoveryCommand]: DefineRecoveryCommand
+[DefineRecoveryDeviceStates]: DefineRecoveryDeviceStates
+[KillJob]: KillJob
+[Log]: Log
+[ResetStickyStates]: ResetStickyStates
+[Set]: Set
+[Update]: Update

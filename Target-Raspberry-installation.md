@@ -54,7 +54,7 @@ Configure the SMTP settings inside /etc/ssmtp/ssmtp.conf
 Check with the command 'mail' that the mail settings are correct
 
 ```
- mail \<MailDestinationAddress> ...
+ mail [MailDestinationAddress] ...
 ```
 
 ##### Install THC
@@ -62,7 +62,7 @@ Check with the command 'mail' that the mail settings are correct
 Copy the full THC package into /opt and make it executable :
 
 ```
- sudo cp -r \<CurrentThcDirectory> /opt
+ sudo cp -r [CurrentThcDirectory] /opt
  sudo chmod 775 /opt/thc/bin/thc.tcl
 ```
 
@@ -113,11 +113,11 @@ into the following lines
 
 ```
  iface eth0 inet static
- address \<IpAddress>           (f.e: 192.168.1.21)
- netmask \<NetMask>             (f.e: 255.255.255.0
- network \<Network>             (f.e: 192.168.1.0
- broadcast \<BroadcastAddress>  (f.e: 192.168.1.255
- gateway \<GateWayAddress>      (f.e: 192.168.1.1
+ address [IpAddress]           (f.e: 192.168.1.21)
+ netmask [NetMask]             (f.e: 255.255.255.0
+ network [Network]             (f.e: 192.168.1.0
+ broadcast [BroadcastAddress]  (f.e: 192.168.1.255
+ gateway [GateWayAddress]      (f.e: 192.168.1.1
 ```
 
 ##### Disable TV output (HDMI)
@@ -127,3 +127,4 @@ Execute the following command
 ```
  sudo /opt/vc/bin/tvservice -o
 ```
+

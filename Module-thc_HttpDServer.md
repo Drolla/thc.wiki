@@ -5,7 +5,7 @@
 This module provides a tiny HTTP server that allows taking control over the
 THC server, for example for debugging purposes. This HTTP debug server allows
 running Tcl commands on the HTC server, getting device states, getting files,
-etc. Once the HTTP debug server is started (see \<thc_HttpDServer::Start>),
+etc. Once the HTTP debug server is started (see [thc_HttpDServer::Start]),
 it accepts the following HTTP requests:
 
 ||Description
@@ -19,9 +19,9 @@ be issued by applications. Examples for HTTP requests:
 ```
  http://192.168.1.21:8085/help
  -> help: this help information
- -> eval \<TclCommand>: Evaluate a Tcl command and returns the result
- -> download \<File>: Download a file (from a browser)
- -> show \<File>: Show a file (in a browser)
+ -> eval [TclCommand]: Evaluate a Tcl command and returns the result
+ -> download [File]: Download a file (from a browser)
+ -> show [File]: Show a file (in a browser)
 ```
 
 ```
@@ -73,10 +73,12 @@ Closes a running HTTP server.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
 ```
  thc_HttpDServer::Stop
 ```
+
+[thc_HttpDServer::Start]: thc_HttpDServer::Start

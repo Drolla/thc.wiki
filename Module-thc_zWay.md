@@ -11,6 +11,7 @@ controller. To include Z-Wave devices controlled via z-Way/Razberry, the
 following setup needs to be performed.
 
 *z-Way server setup*
+
 - The z-Way server needs to be installed and running on the target system.
 - The Z-Wave devices need to be included into the Z-Wave network controlled
 
@@ -21,23 +22,25 @@ by the z-Way server.
 automation directory.
 
 *THC server setup*
+
 - The THC server needs to be installed and running on the target system.
 
 *THC configuration (config.tcl)*
-- Initialize the interface with the \<thc_zWay::Init> command
-- Declare the Z-Wave devices with \<DefineDevice> (see \<z-Way device definitions>)
+
+- Initialize the interface with the [thc_zWay::Init] command
+- Declare the Z-Wave devices with [DefineDevice] (see [z-Way device definitions])
 
 Once this setup is completed the declared Z-Wave devices are accessible via
-the global \<Get> and \<Set> commands.
+the global [Get] and [Set] commands.
 
 ## z-Way device definitions
 
-z-Way devices are defined with the global \<DefineDevice> command. The
+z-Way devices are defined with the global [DefineDevice] command. The
 'Set' and 'Get' command specifiers need to be composed in the following
 way:
 
 ```
- {thc_zWay {\<zWaveCommandGroup> \<DeviceIdentifyer>}}
+ {thc_zWay {[zWaveCommandGroup] [DeviceIdentifyer]}}
 ```
 
 The device identifier is provided by the z-Way configuration utility. The
@@ -94,7 +97,7 @@ Init needs to be called before any z-Way devices are declared.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -104,10 +107,16 @@ Init needs to be called before any z-Way devices are declared.
 
 ##### See also
 
-\<z-Way device definitions>
+[z-Way device definitions]
 
 ## z-Way JavaScript extension
 
 JavaScript z-Way extension used by THC. The thc_zWay module loads loads
 an extension to the z-Way server which provides additional functions
 accessible via the z-Way HTTP interface.
+
+[DefineDevice]: DefineDevice
+[Get]: Get
+[Set]: Set
+[thc_zWay::Init]: thc_zWay::Init
+[z-Way device definitions]: z-Way device definitions

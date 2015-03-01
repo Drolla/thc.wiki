@@ -16,7 +16,7 @@ device state is available for custom scripts and tasks via the *State* array
 variable:
 
 ```
- State(\<DeviceName>)
+ State([DeviceName])
 ```
 
 Example:
@@ -52,14 +52,14 @@ Example:
 ```
 
 Finally, for devices that have been declared with the *-sticky* option
-(see \<DefineDevice>) the first occurring device state that is valid and
+(see [DefineDevice]) the first occurring device state that is valid and
 non-zero is also stored in the array variable *StickyState*. The sticky state
 variable can be cleared with the command *ResetStickyStates*, which needs to
 be called by a custom job.
 
 The sticky state variable allows capturing over a certain period the
 occurrence of an event, to log the event then by a longer interval job. Logging
-functions like \<thc_Rrd::Log> log typically the sticky state values instead of
+functions like [thc_Rrd::Log] log typically the sticky state values instead of
 the instantaneous state, for devices that have a sticky state. Example:
 
 ```
@@ -67,3 +67,6 @@ the instantaneous state, for devices that have a sticky state. Example:
     thc_Rrd::Log
     ResetStickyStates }
 ```
+
+[DefineDevice]: DefineDevice
+[thc_Rrd::Log]: thc_Rrd::Log

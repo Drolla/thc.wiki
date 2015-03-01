@@ -2,13 +2,13 @@
 
 # Web server API
 
-Both components of the \<Web interface>, the web server as well as the web
+Both components of the [Web interface], the web server as well as the web
 application, can be extended if necessary. This page provides developer
 information about the web server.
 
 ## HTTP web server internals
 
-The web server provided by the module \<Web interface> responds to *get*
+The web server provided by the module [Web interface] responds to *get*
 requests. It return either files or results from the commands provided
 by the _thc_Web::API_ namespace.
 
@@ -25,8 +25,8 @@ considered as command that will be executed and whose result will be
 returned. Command and arguments have to be separated by spaces (Tcl
 syntax). The web server support all commands that are part of the
 namespace _thc_Web::API_. An initial commands set is provided by this
-sub module (see \<Web server commands>), but it can be extended if
-necessary (see \<Web server command set extension>).
+sub module (see [Web server commands]), but it can be extended if
+necessary (see [Web server command set extension]).
 
 The following lines provides some command request examples.
 
@@ -70,7 +70,7 @@ provided: 'name', 'type', 'group', 'format'.
 
 ##### Parameters
 
--
+\-
 
 ##### Returns
 
@@ -112,7 +112,7 @@ device identifiers and device states.
 
 ##### Parameters
 
--
+\-
 
 ##### Returns
 
@@ -135,7 +135,7 @@ pairs of device identifiers and device states.
 
 ##### Parameters
 
--
+\-
 
 ##### Returns
 
@@ -195,9 +195,9 @@ Binary device data
 
 ```
  http://localhost:8080/api/GetDeviceData Battery,1day
- -> \<\<\<Binary device data>>>
+ -> \<\<[Binary device data>]>
  $.get("/api/GetDeviceData "+DeviceId);
- -> \<\<\<Binary device data>>>
+ -> \<\<[Binary device data>]>
 ```
 
 ## Web server command set extension
@@ -244,3 +244,7 @@ Additional MIME types can be declared via the array variable
 thc_Web::HttpdMimeType. Example:
 
 : set thc_Web::HttpdMimeType(.mp4) "audio/mp4"
+
+[Web interface]: Web interface
+[Web server command set extension]: Web server command set extension
+[Web server commands]: Web server commands

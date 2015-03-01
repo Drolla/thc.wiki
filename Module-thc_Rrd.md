@@ -32,20 +32,15 @@ devices the existing database needs to be deleted manually.
 
 ##### Parameters
 
--file \<RrdFile> - The name of the RRD database file to open or to create
--step \<Step> - Specifies the base interval in seconds with which data
-
-will be fed into the RRD. This argument corresponds to the --start
-parameter of the 'rrdcreate' RRD library command.
-
--rra {StepS NbrRow} - Specifies a round robin archive for MAX and AVERAGE
-
-values. The two provided elements of the list specify the step time
-(in seconds) and the number of rows.
+|Parameters|Description
+|--:|---
+|-file \<RrdFile>|The name of the RRD database file to open or to create
+|-step \<Step>|Specifies the base interval in seconds with which data will be fed into the RRD. This argument corresponds to the --start parameter of the 'rrdcreate' RRD library command.
+|-rra {StepS NbrRow}|Specifies a round robin archive for MAX and AVERAGE values. The two provided elements of the list specify the step time (in seconds) and the number of rows.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -76,8 +71,8 @@ The following example opens or creates an RRD database that contains
 
 ##### See also
 
-\<thc_Rrd::Log>, \<thc_Rrd::Graph>,
-\<rrdcreate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html>
+[thc_Rrd::Log], [thc_Rrd::Graph],
+[rrdcreate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html]
 
 ***
 ### Proc: thc_Rrd::Log
@@ -88,12 +83,12 @@ RRD database.
 
 For devices that have a sticky state, this sticky state is written
 instead of the instantaneous state. The sticky states has usually to
-be cleared with \<ResetStickyStates> after having logged them by
+be cleared with [ResetStickyStates] after having logged them by
 thc_Rrd::Log.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -103,8 +98,8 @@ thc_Rrd::Log.
 
 ##### See also
 
-\<thc_Rrd::Open>, \<thc_Rrd::Graph>, \<ResetStickyStates>,
-\<rrdupdate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html>
+[thc_Rrd::Open], [thc_Rrd::Graph], [ResetStickyStates],
+[rrdupdate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html]
 
 ***
 ### Proc: thc_Rrd::Graph
@@ -123,31 +118,20 @@ built with the 'array names' command that is applied on the
 GetDeviceCommand array variable.
 
 By specifying a dummy device the generated images can be displayed on
-the website (see \<DefineDevice>).
+the website (see [DefineDevice]).
 
 ##### Parameters
 
--file \<PictureFile> - The name and path of the graph file to generate.
-
-It is recommended to end this in .png, .svg or .eps.
-
--type binary|analog - Specifies the type of the plotted values. Analog
-
-values (default) are plotted overlaying. Digital values are
-plotted stacked.
-
--rrd_arguments \<RrdGraphOptions> - The options provided in this list
-
-are directly forwarded to the rrdgraph command. For details
-consult the rrdgraph documentation.
-
 |Parameters|Description
 |--:|---
+|-file \<PictureFile>|The name and path of the graph file to generate. It is recommended to end this in .png, .svg or .eps.
+|-type binary\|analog|Specifies the type of the plotted values. Analog values (default) are plotted overlaying. Digital values are plotted stacked.
+|-rrd_arguments \<RrdGraphOptions>|The options provided in this list are directly forwarded to the rrdgraph command. For details consult the rrdgraph documentation.
 |\<Device> \<Device> ...|List of devices to plot. A device can be specified by a 2 element list. The first element is in this case the device name, and the second element a scale RPN expression (see references)
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 ##### Plot of binary device states
@@ -207,6 +191,16 @@ consult the rrdgraph documentation.
 
 ##### See also
 
-\<thc_Rrd::Open>, \<thc_Rrd::Log>,
-\<rrdgraph  documentation at http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html>,
-\<rrd rpn documentation at http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html>
+[thc_Rrd::Open], [thc_Rrd::Log],
+[rrdgraph  documentation at http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html],
+[rrd rpn documentation at http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html]
+
+[DefineDevice]: DefineDevice
+[ResetStickyStates]: ResetStickyStates
+[rrd rpn documentation at http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html]: rrd rpn documentation at http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html
+[rrdcreate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html]: rrdcreate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html
+[rrdgraph  documentation at http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html]: rrdgraph  documentation at http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html
+[rrdupdate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html]: rrdupdate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html
+[thc_Rrd::Graph]: thc_Rrd::Graph
+[thc_Rrd::Log]: thc_Rrd::Log
+[thc_Rrd::Open]: thc_Rrd::Open

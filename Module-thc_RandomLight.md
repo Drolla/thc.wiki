@@ -12,22 +12,14 @@ Defines the random control settings for one device
 |Parameters|Description
 |--:|---
 |Device|Device identifier
-
--time \<OnOffTimeExpressionList> - List of 4 time values
-
-{On1, Off1, On2, Off2} that corresponds to the light enable and
-disable times in the morning and the evening. The time is specified
-in hours and it can be an expressions (e.g. $SunriseT-0.3)
-
-|Parameters|Description
-|--:|---
+|-time \<OnOffTimeExpressionList>|List of 4 time values {On1, Off1, On2, Off2} that corresponds to the light enable and disable times in the morning and the evening. The time is specified in hours and it can be an expressions (e.g. $SunriseT-0.3)
 |[-min_intervall \<MinIntervall>|Minimum interval time in hours. Default is 0.5 (=30').
 |[-probability_on \<ProbabilityOn>|Value between 0 and 1 that specifies the probability that the light is on. Default: 0.5
 |[-default 0\|1|If set to '1' the device is considered to be switched on if no other devices is on.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -38,7 +30,7 @@ in hours and it can be an expressions (e.g. $SunriseT-0.3)
 
 ##### See also
 
-\<thc_RandomLight::Control>
+[thc_RandomLight::Control]
 
 ***
 ### Proc: thc_RandomLight::Control
@@ -53,7 +45,7 @@ Applies random settings to the lights
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -68,7 +60,7 @@ Applies random settings to the lights
 
 ##### See also
 
-\<thc_RandomLight::Define>
+[thc_RandomLight::Define]
 
 ***
 ### Proc: thc_RandomLight::EvaluateSunRiseSunSet
@@ -86,7 +78,7 @@ respectively inside the variables SunriseT and SunsetT. The
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -102,4 +94,7 @@ respectively inside the variables SunriseT and SunsetT. The
 
 ##### See also
 
-\<thc_RandomLight::Define>
+[thc_RandomLight::Define]
+
+[thc_RandomLight::Control]: thc_RandomLight::Control
+[thc_RandomLight::Define]: thc_RandomLight::Define

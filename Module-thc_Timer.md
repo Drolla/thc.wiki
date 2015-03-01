@@ -6,8 +6,8 @@
 
 This module provides a Timer that allows controlling device states at a
 certain time, and in a certain interval. User can set and delete timers from
-the default web application (see \<Web interface>). The timer settings are backed
-up in the recovery file defined by \<ConfigureRecoveryFile>, and restored
+the default web application (see [Web interface]). The timer settings are backed
+up in the recovery file defined by [ConfigureRecoveryFile], and restored
 after a restart of THC.
 
 ## thc_Timer module commands
@@ -43,7 +43,7 @@ Timer job identifier
 
 ##### See also
 
-\<thc_Timer::Delete>, \<thc_Timer::List>
+[thc_Timer::Delete], [thc_Timer::List]
 
 ***
 ### Proc: thc_Timer::Delete
@@ -58,7 +58,7 @@ Delete one or multiple timer tasks.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -69,7 +69,7 @@ Delete one or multiple timer tasks.
 
 ##### See also
 
-\<thc_Timer::Define>, \<thc_Timer::List>
+[thc_Timer::Define], [thc_Timer::List]
 
 ***
 ### Proc: thc_Timer::List
@@ -88,7 +88,7 @@ task definitions. Each timer task definition itself is a list composed
 
 ##### Parameters
 
--
+\-
 
 ##### Returns
 
@@ -106,4 +106,10 @@ Timer task list
 
 ##### See also
 
-\<thc_Timer::Define>, \<thc_Timer::Delete>
+[thc_Timer::Define], [thc_Timer::Delete]
+
+[ConfigureRecoveryFile]: ConfigureRecoveryFile
+[Web interface]: Web interface
+[thc_Timer::Define]: thc_Timer::Define
+[thc_Timer::Delete]: thc_Timer::Delete
+[thc_Timer::List]: thc_Timer::List
