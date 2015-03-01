@@ -8,10 +8,10 @@ running Tcl commands on the HTC server, getting device states, getting files,
 etc. Once the HTTP debug server is started (see \<thc_HttpDServer::Start>),
 it accepts the following HTTP requests:
 
-|Description|
+||Description
 |--:|---
-help|Provides help
-eval|Evaluates a Tcl command sequence
+|help|Provides help
+|eval|Evaluates a Tcl command sequence
 
 The HTTP requests can directly be performed from a web browser, or they can
 be issued by applications. Examples for HTTP requests:
@@ -44,9 +44,9 @@ and returns the result.
 
 ##### Parameters
 
-Parameters|Description|
+|Parameters|Description
 |--:|---
-port|HTTP port
+|port|HTTP port
 
 ##### Returns
 

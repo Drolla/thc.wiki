@@ -11,15 +11,12 @@ be available and configured.
 
 ##### Parameters
 
-Parameters|Description|
+|Parameters|Description
 |--:|---
--to \<ToAddress>|Destination address. Multiple addresses can be specified by repeating this argument
-
-Parameters|Description|
-|--:|---
-[-from \<FromAddress>]|Sender address
-[-title \<Title>]|Message title
-Message|Mail message
+|-to \<ToAddress>|Destination address. Multiple addresses can be specified by repeating this argument
+|[-from \<FromAddress>]|Sender address
+|[-title \<Title>]|Message title
+|Message|Mail message
 
 ##### Returns
 

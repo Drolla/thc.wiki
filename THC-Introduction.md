@@ -6,14 +6,14 @@ automation framework that allows running control tasks, like for example for hom
 
 THC is characterized through the following aspects :
 
-|Description|
+||Description
 |--:|---
-Flexible automation solution|High flexibility through the Tcl scripting language and powerful job definitions
-Target device independent|THC provides a standardized way to access and control various types of target devices: z-Way/Razberry (Z-Wave controller), OpenWeatherMap (access to weather data), MeteoSwiss (access to weather data).
-Rich features set|Responsive web interface, mail alert, random light control, device status and activity logging and plotting, action timer, ...
-Modularity|Support for other target devices, or more features can be added via new modules.
-Platform independent|THC can be installed on each platform that runs Tcl (version 8.5 or higher).
-Low resource needs|THC requires only about 2% CPU time on a on Raspberry PI version 1 (for a setup with 20 devices)
+|Flexible automation solution|High flexibility through the Tcl scripting language and powerful job definitions
+|Target device independent|THC provides a standardized way to access and control various types of target devices: z-Way/Razberry (Z-Wave controller), OpenWeatherMap (access to weather data), MeteoSwiss (access to weather data).
+|Rich features set|Responsive web interface, mail alert, random light control, device status and activity logging and plotting, action timer, ...
+|Modularity|Support for other target devices, or more features can be added via new modules.
+|Platform independent|THC can be installed on each platform that runs Tcl (version 8.5 or higher).
+|Low resource needs|THC requires only about 2% CPU time on a on Raspberry PI version 1 (for a setup with 20 devices)
 
 A web interface provides an optimal experience on desktop and mobile devices :
 

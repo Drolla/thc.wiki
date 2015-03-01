@@ -19,29 +19,21 @@ Modules should use their dedicated namespace thc_\<ModuleName>. Target interface
 modules allow accessing devices of a specific target via the following standard
 functions:
 
-|Description|
+||Description
 |--:|---
-Init \<args>|Optional, allows initializing the target. This command is not automatically called, but needs to be called from the
+|Init \<args>|Optional, allows initializing the target. This command is not automatically called, but needs to be called from the configuration file.
 
-configuration file.
-
-|Description|
+||Description
 |--:|---
-DeviceSetup \<GetCmd>|Optional, is called when a new device is registered by \<DefineDevice>. The device's 'get' command specification
+|DeviceSetup \<GetCmd>|Optional, is called when a new device is registered by \<DefineDevice>. The device's 'get' command specification is provided as argument to 'DeviceSetup'.
 
-is provided as argument to 'DeviceSetup'.
-
-|Description|
+||Description
 |--:|---
-Get \<GetCmdList>|Has to return the states of a list of devices. The 'get' commands for the device list is provided as argument. If a device
+|Get \<GetCmdList>|Has to return the states of a list of devices. The 'get' commands for the device list is provided as argument. If a device state is not available 'Get' has to return an empty string ("").
 
-state is not available 'Get' has to return an empty string ("").
-
-|Description|
+||Description
 |--:|---
-Set \<SetCmdList> \<NewState>|Hast to set the states of a list of devices. the 'set' commands for the device list, as well as the new common
-
-state for all devices, are provided as arguments.
+|Set \<SetCmdList> \<NewState>|Hast to set the states of a list of devices. the 'set' commands for the device list, as well as the new common state for all devices, are provided as arguments.
 
 The 'get' and 'set' commands are derived from the command specifications
 provided to the \<DefineDevice> command. This is illustrated using the zWay

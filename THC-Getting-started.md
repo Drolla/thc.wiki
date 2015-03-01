@@ -27,9 +27,9 @@ THC requires the configuration file *config.tcl* that is usually stored inside t
 
      set HeartBeatMS 1000
 
-|Description|
+||Description
 |--:|---
-* Specify a log file and a log level (level: 0 - very detailed log, 3|log of important messages, see also \<DefineLog>)
+|* Specify a log file and a log level (level: 0 - very detailed log, 3|log of important messages, see also \<DefineLog>)
 
      DefineLog 1 "/var/thc/thc_server.log" 1
 
@@ -98,13 +98,10 @@ Otherwise mention explicitly the Tcl interpreter command :
 
 The options have to be pairs of THC internal variable names prefixed with '-' and the corresponding variable initialization values. The following variables may be changed :
 
-|Description|
+||Description
 |--:|---
-DebugScript|Allows defining a debug script file that will be executed after loading the modules, but before the configuration file is executed.
-
-|Description|
-|--:|---
-ConfigFile|Configuration file. The default configuration file is 'config.tcl' that is stored inside the THC root directory.
+|DebugScript|Allows defining a debug script file that will be executed after loading the modules, but before the configuration file is executed.
+|ConfigFile|Configuration file. The default configuration file is 'config.tcl' that is stored inside the THC root directory.
 
 Example :
 

@@ -50,21 +50,11 @@ following command groups are supported by the thc_zWay interface module:
 In addition to the standard Z-Wave command groups the thc_zWay interface
 provides some convenience command groups:
 
-|Description|
+||Description
 |--:|---
-Virtual|Allows accessing virtual devices from the z-way automation system.
-
-|Description|
-|--:|---
-TagReader|Provides info about the last event of the BeNEXT tag reader. The \<Get> command returns a list of 2 elements.
-
-The first one corresponds to the last event time, the
-second one is one of the following event names: 'lock',
-'unlock', 'tamper', 'wrongcode'.
-
-|Description|
-|--:|---
-Control|Allows implementing on the z-Way server control states
+|Virtual|Allows accessing virtual devices from the z-way automation system.
+|TagReader|Provides info about the last event of the BeNEXT tag reader. The \<Get> command returns a list of 2 elements. The first one corresponds to the last event time, the second one is one of the following event names: 'lock', 'unlock', 'tamper', 'wrongcode'.
+|Control|Allows implementing on the z-Way server control states
 
 ##### Examples
 
@@ -96,11 +86,9 @@ Init needs to be called before any z-Way devices are declared.
 
 ##### Parameters
 
-Parameters|Description|
+|Parameters|Description
 |--:|---
-URL|Full qualified URL to access the z-Way server. The provided URL needs to be composed by the 'http://' prefix, the IP address as
-
-well as the port.
+|URL|Full qualified URL to access the z-Way server. The provided URL needs to be composed by the 'http://' prefix, the IP address as well as the port.
 
 ##### Returns
 

@@ -14,15 +14,15 @@ OpenWeatherMap website: \<http://www.openweathermap.org/find?q=x>
 
 The following current weather parameters are available :
 
-|Description|
+||Description
 |--:|---
-* sunrise|Sunrise time, decimal, UTC
-* sunset|Sunset time, decimal, UTC
-* temp|Temperature, Celsius
-* humidity|Humidity, %
-* pressure|Atmospheric pressure (on the sea level)
-* speed|Wind speed, km/h
-* dir|Wind direction, degrees (meteorological)
+|* sunrise|Sunrise time, decimal, UTC
+|* sunset|Sunset time, decimal, UTC
+|* temp|Temperature, Celsius
+|* humidity|Humidity, %
+|* pressure|Atmospheric pressure (on the sea level)
+|* speed|Wind speed, km/h
+|* dir|Wind direction, degrees (meteorological)
 
 The definition of an OpenWeatherMap devices requires the declaration of the
 'get' command, using the following syntax:

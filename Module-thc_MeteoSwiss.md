@@ -13,14 +13,14 @@ you are interested in. For this open data legend file http://data.geo.admin.ch.s
 
 The following current weather parameters are available :
 
-|Description|
+||Description
 |--:|---
-* temperature|Air temperature 2 m above ground; current value (°C)
-* humidity|Relative air humidity 2 m above ground; current value (%)
-* pressure|Pressure reduced to sea level according to standard atmosphere (QNH); current value (hPa)
-* speed|Wind speed; ten minutes mean (km/h)
-* direction|Wind direction; ten minutes mean (°)
-* precipitation|Precipitation; ten minutes total (mm)
+|* temperature|Air temperature 2 m above ground; current value (°C)
+|* humidity|Relative air humidity 2 m above ground; current value (%)
+|* pressure|Pressure reduced to sea level according to standard atmosphere (QNH); current value (hPa)
+|* speed|Wind speed; ten minutes mean (km/h)
+|* direction|Wind direction; ten minutes mean (°)
+|* precipitation|Precipitation; ten minutes total (mm)
 
 The definition of an MeteoSwiss devices requires the declaration of the
 'get' command, using the following syntax:

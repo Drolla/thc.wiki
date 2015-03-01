@@ -20,24 +20,13 @@ state at a certain time and in a certain interval.
 
 ##### Parameters
 
-Parameters|Description|
+|Parameters|Description
 |--:|---
-\<Time>|    Timer time. Absolute and relative time definitions are accepted. Supported formats: See the -time argument of \<DefineJob>.
-
-Parameters|Description|
-|--:|---
-\<Device>|  Device that will be controlled
-\<Command>| Device control command. Allowed commands are: 'On', 'Off', 'Switch', 'Set \<Value>'. The commands are case insensitive.
-
-Parameters|Description|
-|--:|---
-[\<Repeat>]|Task repetition. Absolute time definitions are accepted. No repetition will be performed if set to "". Supported
-
-formats: See the -repeat argument of \<DefineJob>.
-
-Parameters|Description|
-|--:|---
-[\<Description>]|Timer description (for logging purposes).
+|\<Time>|    Timer time. Absolute and relative time definitions are accepted. Supported formats: See the -time argument of \<DefineJob>.
+|\<Device>|  Device that will be controlled
+|\<Command>| Device control command. Allowed commands are: 'On', 'Off', 'Switch', 'Set \<Value>'. The commands are case insensitive.
+|[\<Repeat>]|Task repetition. Absolute time definitions are accepted. No repetition will be performed if set to "". Supported formats: See the -repeat argument of \<DefineJob>.
+|[\<Description>]|Timer description (for logging purposes).
 
 ##### Returns
 
@@ -62,9 +51,9 @@ Delete one or multiple timer tasks.
 
 ##### Parameters
 
-Parameters|Description|
+|Parameters|Description
 |--:|---
-TaskTag|Jobs specified by its tags. This argument can be repeated to delete multiple jobs. The 'timer' prefix can be omitted.
+|TaskTag|Jobs specified by its tags. This argument can be repeated to delete multiple jobs. The 'timer' prefix can be omitted.
 
 ##### Returns
 
