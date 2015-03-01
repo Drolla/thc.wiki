@@ -41,7 +41,7 @@ Example:
     }
 
 Finally, for devices that have been declared with the *-sticky* option 
-(see <DefineDevice>) the first occurring device state that is valid and 
+(see [DefineDevice]) the first occurring device state that is valid and 
 non-zero is also stored in the array variable *StickyState*. The sticky state 
 variable can be cleared with the command *ResetStickyStates*, which needs to 
 be called by a custom job.
@@ -54,3 +54,5 @@ the instantaneous state, for devices that have a sticky state. Example:
     DefineJob -tag RrdLog -time +1m -repeat 1m -description "RRD log" {
         thc_Rrd::Log
         ResetStickyStates }
+
+[DefineDevice]: https://github.com/Drolla/thc/wiki/THC-Basics/thc "DefineDevice"
