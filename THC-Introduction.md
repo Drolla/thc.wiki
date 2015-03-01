@@ -17,7 +17,7 @@ THC is characterized through the following aspects :
 
 A web interface provides an optimal experience on desktop and mobile devices :
 
-(see thc_Web.gif)
+![](images/thc_Web.gif)
 
 While the users can perform control operations via the web interface the setup of THC is made via a configuration file that is based on Tcl syntax. THC is in fact entirely programmed in Tcl. Having some basic knowledge of this scripting language is an advantage for the creation of the configuration file.
 

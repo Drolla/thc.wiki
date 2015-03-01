@@ -46,7 +46,7 @@ inside the configuration file.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -76,7 +76,7 @@ Log a message.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -142,7 +142,7 @@ images, etc.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -189,7 +189,7 @@ interval.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -217,7 +217,7 @@ the *State* array variable.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -236,7 +236,7 @@ Reset sticky states. Performs a reset of the registered sticky states.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -285,7 +285,7 @@ absolute time definitions, except that the time is prefixed with '+'.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -323,7 +323,7 @@ Kill one or multiple jobs.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -370,7 +370,7 @@ satisfied. If the provided condition is not true an error is raised.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -402,7 +402,7 @@ be specified before a recovery command or device is defined.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -427,7 +427,7 @@ command.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
@@ -452,7 +452,7 @@ this command can also be executed once per device.
 
 ##### Returns
 
--
+\-
 
 ##### Examples
 
