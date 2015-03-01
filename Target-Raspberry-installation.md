@@ -9,8 +9,9 @@ with the Raspbian/Debian Wheezy operating system.
 
 
 
-Topic: THC installation
-=======================
+
+## THC installation
+
 
 
 Install Tcl:
@@ -71,8 +72,9 @@ make it executable, and register it:
 
 
 
-Topic: zWay/Razberry installation
-=================================
+
+## zWay/Razberry installation
+
 
 
 To download the latest Z-Way version for your RaZberry, execute the following
@@ -85,8 +87,9 @@ line:
 
 
 
-Topic: Others
-=============
+
+## Others
+
 
 
 Configure static IP address:
