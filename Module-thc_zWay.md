@@ -1,10 +1,90 @@
 
-# z-Way/Razberry interface
 
+# z-Way/Razberry interface
 
 ## Setup, configuration and initialization
 
+## z-Way interface setup
 
+The thc_zWay module implements the interface to the z-Way/Razberry Z-Wave
+controller. To include Z-Wave devices controlled via z-Way/Razberry, the
+following setup needs to be performed.
+
+*z-Way server setup*
+- The z-Way server needs to be installed and running on the target system.
+- The Z-Wave devices need to be included into the Z-Wave network controlled
+by the z-Way server.
+- The THC-z-Way interface script (thc_zWay.js) needs to be stored in z-Way's
+automation directory.
+
+*THC server setup*
+- The THC server needs to be installed and running on the target system.
+
+*THC configuration (config.tcl)*
+- Initialize the interface with the \<thc_zWay::Init> command
+- Declare the Z-Wave devices with \<DefineDevice> (see \<z-Way device definitions>)
+
+Once this setup is completed the declared Z-Wave devices are accessible via
+the global \<Get> and \<Set> commands.
+
+## z-Way device definitions
+
+z-Way devices are defined with the global \<DefineDevice> command. The
+'Set' and 'Get' command specifiers need to be composed in the following
+way:
+
+     {thc_zWay {\<zWaveCommandGroup> \<DeviceIdentifyer>}}
+
+The device identifier is provided by the z-Way configuration utility. The
+identifier is composed by the device number, the instance number, and the
+data record. All numbers are separated by a dot (.).
+
+The zWaveCommandGroup is provided by the Z-Wave device documentation. The
+following command groups are supported by the thc_zWay interface module:
+
+- SwitchBinary
+- SensorBinary
+- Battery
+- SensorMultilevel
+
+In addition to the standard Z-Wave command groups the thc_zWay interface
+provides some convenience command groups:
+
+|Description|
+|--:|---
+Virtual|Allows accessing virtual devices from the z-way automation system.
+
+|Description|
+|--:|---
+TagReader|Provides info about the last event of the BeNEXT tag reader. The \<Get> command returns a list of 2 elements.
+
+The first one corresponds to the last event time, the
+second one is one of the following event names: 'lock',
+'unlock', 'tamper', 'wrongcode'.
+
+|Description|
+|--:|---
+Control|Allows implementing on the z-Way server control states
+
+##### Examples
+
+     DefineDevice Surveillance,state -get {thc_zWay "Virtual DummyDevice_bn_5"} \
+                                     -set {thc_zWay "Virtual DummyDevice_bn_5"}
+    
+     DefineDevice LightCave,state    -get {thc_zWay "SwitchBinary 20.1"} \
+                                     -set {thc_zWay "SwitchBinary 20.1"}
+    
+     DefineDevice Sirene,state       -get {thc_zWay "SwitchBinary 16.0"} \
+                                     -set {thc_zWay "SwitchBinary 16.0"}
+     DefineDevice Sirene,battery     -get {thc_zWay "Battery 16.0"} -update 1h
+    
+     DefineDevice TagReader1,state   -get {thc_zWay "TagReader 22"} \
+                                     -set {thc_zWay "SwitchBinary 22"}
+     DefineDevice TagReader1,battery -get {thc_zWay "Battery 22"} -update 1h
+    
+     DefineDevice MultiCave,temp     -get {thc_zWay "SensorMultilevel 23.0.1"} -update 1m
+     DefineDevice MultiCave,hum      -get {thc_zWay "SensorMultilevel 23.0.5"} -update 1m
+     DefineDevice MultiCave,battery  -get {thc_zWay "Battery 23"} -update 1h
 
 ***
 ### Proc: thc_zWay::Init
@@ -14,34 +94,25 @@ z-Way server is accessible, and loads then the THC extension to z-Way's
 JavaScript interpreter.
 Init needs to be called before any z-Way devices are declared.
 
-
-
 ##### Parameters
 
+Parameters|Description|
+|--:|---
+URL|Full qualified URL to access the z-Way server. The provided URL needs to be composed by the 'http://' prefix, the IP address as
 
-|Parameters|Description|
-|--:|---|
-|URL|Full qualified URL to access the z-Way server. The provided URL|needs to be composed by the 'http://' prefix, the IP address aswell as the port.
-
+well as the port.
 
 ##### Returns
 
 \-
 
-
-
 ##### Examples
 
-
      thc_zWay::Init "http://192.168.1.21:8083"
-
-
 
 ##### See also
 
 \<z-Way device definitions>
-
-
 
 ## z-Way JavaScript extension
 

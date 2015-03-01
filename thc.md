@@ -1,19 +1,13 @@
 
+
 # THC - Core functions
 
-
-
-
 ## Introduction
-
-
 
 The THC main program provides a set of core functions that are listed below.
 These functions are completed with additional ones provided by modules.
 
 ## Log
-
-
 
 THC provides continuously information about ongoing activities activities,
 scheduled and executed jobs, and eventually encountered failures. The level
@@ -22,18 +16,24 @@ of detail as well as the log destination is specified with the command
 THC itself and by the provided extension modules, but it can also be used
 inside the user scripts and jobs.
 
-
 The level of detail is defined by the log level which is specified in the
 following way:
 
+|Description|
+|--:|---
+0|Everything is logged (every executed job, scheduled jobs, execution and states of commands provided by THC and its modules, etc)
 
+|Description|
+|--:|---
+1|Log jobs not executed every heartbeat, scheduled jobs, execution of many commands provided by THC and its modules, errors
 
-||Description|
-|--:|---|
-|0|Everything is logged (every executed job, scheduled jobs, execution|and states of commands provided by THC and its modules, etc)
-|1|Log jobs not executed every heartbeat, scheduled jobs, execution of|many commands provided by THC and its modules, errors
-|2|Log jobs not executed every heartbeat, execution of main commands|provided by THC and its modules, errors
-|3|Logs only important commands and errors|
+|Description|
+|--:|---
+2|Log jobs not executed every heartbeat, execution of main commands provided by THC and its modules, errors
+
+|Description|
+|--:|---
+3|Logs only important commands and errors
 
 ***
 ### Proc: DefineLog
@@ -46,80 +46,62 @@ beginning of the THC startup, some information will always be sent
 to the standard output, before the new log destination is specified
 inside the configuration file.
 
-
-
 ##### Parameters
 
+Parameters|Description|
+|--:|---
+\<LogFile>|Log file name. If the provided log file 'LogFile' is an empty string ('') or 'stdout', the log stream is routed
 
-|Parameters|Description|
-|--:|---|
-|\<LogFile>|Log file name. If the provided log file 'LogFile' is an|empty string ('') or 'stdout', the log stream is routedto stdout
-|[\<LogLevel>]|Log level, default: 2|
+to stdout
 
+Parameters|Description|
+|--:|---
+[\<LogLevel>]|Log level, default: 2
 
 ##### Returns
 
 \-
 
-
-
 ##### Examples
-
 
      DefineLog stdout 1
 
-
-
      DefineLog "/var/thc/thc_server.log"
-
-
 
 ##### See also
 
 \<Log>
-
-
-
 
 ***
 ### Proc: Log
 
 Log a message.
 
-
-
 ##### Parameters
 
+Parameters|Description|
+|--:|---
+\<Text>|Text to log, command, variable and backslash substitution will be performed in the context of the calling scope.
 
-|Parameters|Description|
-|--:|---|
-|\<Text>|Text to log, command, variable and backslash substitution will|be performed in the context of the calling scope.
-|[\<Level>]|Log level, default: 3|
-
+Parameters|Description|
+|--:|---
+[\<Level>]|Log level, default: 3
 
 ##### Returns
 
 \-
 
-
-
 ##### Examples
 
-
      Log {Switch light on: $Device} 2
-
-
 
 ##### See also
 
 \<DefineLog>
 
-
-
 ## Device control
 
 The following group of commands allows controlling the different devices.
-
 
 ***
 ### Proc: DefineDevice
@@ -130,11 +112,9 @@ its state is recorded and set via the global commands \<Update> and
 \<Set>, which call the commands specified respectively with the *-get*
 and *-set* command definition parameters.
 
-
 A command definition is a list containing as first element the target
 module that supports the device, and as second element detailed device
 information whose format depends on the target module.
-
 
 The state of a registered device is by default updated automatically
 each heartbeat. A slower update rate can be selected via the option
@@ -144,7 +124,6 @@ recommended to use reasonable slow update rates to reduce the
 interactions with the target devices (e.g. "1h" for battery updates,
 "10m" for weather data updates, etc.).
 
-
 Devices can be defined that have neither a *-get* nor a *-set* command.
 These device are called *dummy* devices. They have no state, and they
 are not considered by THC's state update mechanism and by most THC
@@ -152,36 +131,45 @@ modules. But dummy devices are devices shown by the web access. They
 allow adding to the website non state based elements like links,
 images, etc.
 
-
-
 ##### Parameters
 
+Parameters|Description|
+|--:|---
+\<Device>|Device identifier
+[-get \<GetCommandDefinition>]|'Get' command specification
+[-set \<SetCommandDefinition>]|'Set' command specification
+[-update \<UpdateInterval>]|Update interval, same syntax as for \<DefineJob>, default: 0 (continuous update)
 
-|Parameters|Description|
-|--:|---|
-|\<Device>|Device identifier|
-|[-get \<GetCommandDefinition>]|'Get' command specification|
-|[-set \<SetCommandDefinition>]|'Set' command specification|
-|[-update \<UpdateInterval>]|Update interval, same syntax as for|\<DefineJob>, default: 0 (continuous update)
-|[-sticky 0\|1]|Defines sticky behaviour, default: 0|
-|[-range \<ValidValueRange>]|Valid range specification. This is a list|of a min and of a max value. Data outsideof the specified range will be set to unknown ("").
-|[-inverse 0\|1]    |Performs logic state inversion, '' is defined if state|is not numerical.
-|[-gexpr \<GetExpr>]|Performs an expression evaluation with the|obtained value. The originally obtained value isaccessed via the variable 'Value' (e.g. $Value-2.0).
-|[-name \<Name>]    |Nice device name (used by the modules: thc_Rrd, thc_Web)|
-|[-type \<Type>]    |Device type (used by the modules: thc_Web)|
-|[-group \<Group>]  |Device group (used by the modules: thc_Web)|
-|[-format \<Format>]|Value format, default: %s (used by the modules: thc_Web)|
-|[-data \<Data>]    |Associated data information (used by the modules: thc_Web)|
+Parameters|Description|
+|--:|---
+[-sticky 0\|1]|Defines sticky behaviour, default: 0
+[-range \<ValidValueRange>]|Valid range specification. This is a list of a min and of a max value. Data outside
 
+of the specified range will be set to unknown ("").
+
+Parameters|Description|
+|--:|---
+[-inverse 0\|1]    |Performs logic state inversion, '' is defined if state is not numerical.
+
+Parameters|Description|
+|--:|---
+[-gexpr \<GetExpr>]|Performs an expression evaluation with the obtained value. The originally obtained value is
+
+accessed via the variable 'Value' (e.g. $Value-2.0).
+
+Parameters|Description|
+|--:|---
+[-name \<Name>]    |Nice device name (used by the modules: thc_Rrd, thc_Web)
+[-type \<Type>]    |Device type (used by the modules: thc_Web)
+[-group \<Group>]  |Device group (used by the modules: thc_Web)
+[-format \<Format>]|Value format, default: %s (used by the modules: thc_Web)
+[-data \<Data>]    |Associated data information (used by the modules: thc_Web)
 
 ##### Returns
 
 \-
 
-
-
 ##### Examples
-
 
      ### Devices linked to a physical target ###
     
@@ -206,14 +194,9 @@ images, etc.
            -name Environment -group "Graphs 1 day" \
            -type image -data $::LogDir/thc_env_1d.png
 
-
-
 ##### See also
 
 \<Update>, \<Set>, \<ResetStickyStates>
-
-
-
 
 ***
 ### Proc: Update
@@ -222,40 +205,27 @@ Update device states. The device states will be stored inside the State
 array variable. A new state will be set to '' if getting the device
 state fails, or if the device state is not within a specified range.
 
-
 Update has usually not to be called by a user script, since it is
 automatically called for each device in the device specific update
 interval.
 
-
-
 ##### Parameters
 
-
-|Parameters|Description|
-|--:|---|
-|\<DeviceList>|Device list|
-
+Parameters|Description|
+|--:|---
+\<DeviceList>|Device list
 
 ##### Returns
 
 \-
 
-
-
 ##### Examples
 
-
      Update {LightCorridor,state Siren,state}
-
-
 
 ##### See also
 
 \<Set>
-
-
-
 
 ***
 ### Proc: Set
@@ -264,67 +234,45 @@ Set device state. This command sets the state for one or multiple
 devices. The updated effective states will be stored immediately inside
 the *State* array variable.
 
-
-
 ##### Parameters
 
-
-|Parameters|Description|
-|--:|---|
-|\<DeviceList>|Device list|
-|\<NewState>|New state|
-
+Parameters|Description|
+|--:|---
+\<DeviceList>|Device list
+\<NewState>|New state
 
 ##### Returns
 
 \-
 
-
-
 ##### Examples
 
-
      Set {LightCorridor,state LightCave,state} 1
-
-
 
 ##### See also
 
 \<Update>
-
-
-
 
 ***
 ### Proc: ResetStickyStates
 
 Reset sticky states. Performs a reset of the registered sticky states.
 
-
-
 ##### Returns
 
 \-
 
-
-
 ##### Examples
 
-
      ResetStickyStates
-
-
 
 ##### See also
 
 \<DefineDevice>
 
-
-
 ## Job handling
 
 The following commands allow defining and deleting jobs.
-
 
 ***
 ### Proc: DefineJob
@@ -332,49 +280,64 @@ The following commands allow defining and deleting jobs.
 Registers a new job. A job is a command sequence that is executed
 either at a certain moment or in a certain interval.
 
-
 DefineJob uses the following syntax to specify absolute time and intervals.
 
+|Description|
+|--:|---
+[\<Y>Y][\<M>M][\<D>D][\<W>W][\<h>h][\<m>m][\<s>s]|Specification of years, months, days of the month, week days, hours, minutes and
 
-
-||Description|
-|--:|---|
-|[\<Y>Y][\<M>M][\<D>D][\<W>W][\<h>h][\<m>m][\<s>s]|Specification of years,|months, days of the month, week days, hours, minutes andseconds. Each unit can be omitted if it's attributed value is 0.A value can have one or multiple digits.Examples: 01h, 02h35m, 03h74m12s, 09M01D01h, 05W01h30m
+seconds. Each unit can be omitted if it's attributed value is 0.
+A value can have one or multiple digits.
+Examples: 01h, 02h35m, 03h74m12s, 09M01D01h, 05W01h30m
 
 The syntax for relative time definitions is identical to the one for
 absolute time definitions, except that the time is prefixed with '+'.
 
-
-
-||Description|
-|--:|---|
-|+[\<h>h][\<m>m][\<s>s]|Examples: +01h, +02h35m, +03h74m12s|
-|+\<s>|Relative time in seconds. Examples: +5|
-
+|Description|
+|--:|---
++[\<h>h][\<m>m][\<s>s]|Examples: +01h, +02h35m, +03h74m12s
++\<s>|Relative time in seconds. Examples: +5
 
 ##### Parameters
 
+Parameters|Description|
+|--:|---
+[-tag \<Tag>]|8-character tag. A long string is reduced to 8 characters. Default: 'j\<JobCounter>'
+[-time \<Time>]|Job execution time. Absolute and relative time definitions are accepted. Default: "+0" (immediate execution)
 
-|Parameters|Description|
-|--:|---|
-|[-tag \<Tag>]|8-character tag. A long string is reduced to 8 characters. Default: 'j\<JobCounter>'|
-|[-time \<Time>]|Job execution time. Absolute and relative time|definitions are accepted. Default: "+0" (immediate execution)
-|[-priority \<Priority>]|Priority relative to other jobs that are|executed at the time. Highest priority is 0, that should onlybe used used for state updates. Default: 20
-|[-repeat \<Repeat>]|Job repetition. Absolute time definitions are|accepted. If a job needs to be continuously run the repeat timehas to be set to 0. By default a job is not repeated.
-|[-init_time \<Initial time>]|Optional additional initial job|execution. Absolute and relative time definitions are accepted.
-|[-min_intervall \<MinimumIntervall>|Minimal interval. A job will not|be executed if the interval is smaller than the specified one.By default there is not minimum interval constraint. Absolutetime definitions are accepted.
-|[-description \<Description>]|Job description for logging purposes.|
-|\<Command>|Command sequence|
+Parameters|Description|
+|--:|---
+[-priority \<Priority>]|Priority relative to other jobs that are executed at the time. Highest priority is 0, that should only
 
+be used used for state updates. Default: 20
+
+Parameters|Description|
+|--:|---
+[-repeat \<Repeat>]|Job repetition. Absolute time definitions are accepted. If a job needs to be continuously run the repeat time
+
+has to be set to 0. By default a job is not repeated.
+
+Parameters|Description|
+|--:|---
+[-init_time \<Initial time>]|Optional additional initial job execution. Absolute and relative time definitions are accepted.
+
+Parameters|Description|
+|--:|---
+[-min_intervall \<MinimumIntervall>|Minimal interval. A job will not be executed if the interval is smaller than the specified one.
+
+By default there is not minimum interval constraint. Absolute
+time definitions are accepted.
+
+Parameters|Description|
+|--:|---
+[-description \<Description>]|Job description for logging purposes.
+\<Command>|Command sequence
 
 ##### Returns
 
 \-
 
-
-
 ##### Examples
-
 
      DefineJob -tag AlarmOn -time +0 -description "Start the alarm" {
         Set $Siren 1}
@@ -391,52 +354,34 @@ absolute time definitions, except that the time is prefixed with '+'.
      DefineJob -tag GenGraph -repeat 05m -description "Generate activity graph" {}
      DefineJob -tag GenGraph -repeat 01m -description "1 minute interval RRD log" {}
 
-
-
 ##### See also
 
 \<KillJob>
-
-
-
 
 ***
 ### Proc: KillJob
 
 Kill one or multiple jobs.
 
-
-
 ##### Parameters
 
-
-|Parameters|Description|
-|--:|---|
-|\<JobTag>|Jobs specified via its tags. This argument can be repeated to|kill multiple jobs.
-
+Parameters|Description|
+|--:|---
+\<JobTag>|Jobs specified via its tags. This argument can be repeated to kill multiple jobs.
 
 ##### Returns
 
 \-
 
-
-
 ##### Examples
 
-
      KillJob AlarmOn AlrtMail SirenOff LightOff RdmLight
-
-
 
 ##### See also
 
 \<DefineJob>
 
-
-
 ## HTTP communication
-
-
 
 ***
 ### Proc: GetUrl
@@ -444,33 +389,22 @@ Kill one or multiple jobs.
 Performs a HTTP POST transaction. GetUrl blocks until the operation
 completes. Special URL characters are correctly encoded.
 
-
-
 ##### Parameters
 
-
-|Parameters|Description|
-|--:|---|
-|\<URL>|Uniform resource locator/web address|
-
+Parameters|Description|
+|--:|---
+\<URL>|Uniform resource locator/web address
 
 ##### Returns
 
 Data returned from the HTTP POST transaction
 
-
-
 ##### Examples
-
 
      GetUrl "http://ipecho.net/plain"
      -> 188.60.11.219
 
-
-
 ## Utilities
-
-
 
 ***
 ### Proc: Assert
@@ -478,24 +412,15 @@ Data returned from the HTTP POST transaction
 Assert a condition. This procedure assert that a condition is
 satisfied. If the provided condition is not true an error is raised.
 
-
-
 ##### Returns
 
 \-
 
-
-
 ##### Examples
-
 
      Assert {$Value\<=1.0} "Define: The maximum allowed value is 1.0"
 
-
-
 ## State recovery
-
-
 
 State backup and restore mechanism. THC allows setting up a backup/restore
 mechanism that allows restoring important device states, variables, etc
@@ -505,36 +430,25 @@ states should be restored can be declared with \<DefineRecoveryDeviceStates>.
 The restoration of custom settings and variables is defined
 with \<DefineRecoveryCommand>.
 
-
 ***
 ### Proc: ConfigureRecoveryFile
 
 Defines the recovery file. This file needs to
 be specified before a recovery command or device is defined.
 
-
-
 ##### Parameters
 
-
-|Parameters|Description|
-|--:|---|
-|\<RecoverFile>|Recovery file that stores the device states|
-
+Parameters|Description|
+|--:|---
+\<RecoverFile>|Recovery file that stores the device states
 
 ##### Returns
 
 \-
 
-
-
 ##### Examples
 
-
      ConfigureRecoveryFile "/var/thc/thc_server.state"
-
-
-
 
 ***
 ### Proc: DefineRecoveryCommand
@@ -544,31 +458,21 @@ recovery file that is executed if THC restarts. Variables can be
 recovered by using 'set' as command.
 command.
 
-
-
 ##### Parameters
 
-
-|Parameters|Description|
-|--:|---|
-|\<RecoveryId>|Recovery identifier|
-|[Command]|Recovery command. If omitted a previously defined|recovery command will be deleted from the recovery file.
-
+Parameters|Description|
+|--:|---
+\<RecoveryId>|Recovery identifier
+[Command]|Recovery command. If omitted a previously defined recovery command will be deleted from the recovery file.
 
 ##### Returns
 
 \-
 
-
-
 ##### Examples
-
 
      DefineRecoveryCommand DeviceState {Set Surveillance,state 0}
      DefineRecoveryCommand VariableState {set MyVar 123}
-
-
-
 
 ***
 ### Proc: DefineRecoveryDeviceStates
@@ -578,25 +482,16 @@ are the devices whose states need to be backed up, and recovered during
 a restart of THC. Instead of providing as arguments multiple devices
 this command can also be executed once per device.
 
-
-
 ##### Parameters
 
-
-|Parameters|Description|
-|--:|---|
-|\<Device>, [\<Device>, ...]|List of devices whose states has to be backed up|
-
+Parameters|Description|
+|--:|---
+\<Device>, [\<Device>, ...]|List of devices whose states has to be backed up
 
 ##### Returns
 
 \-
 
-
-
 ##### Examples
 
-
      DefineRecoveryDeviceStates Surveillance,state
-
-
