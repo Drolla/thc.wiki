@@ -27,6 +27,8 @@ specified by repeating this argument
 
 ##### Examples
 
-     thc_MailAlert::Send -to knopf@vaucher.ch -to 0041791234567@sms.ecall.ch \
-                         -from myhome.vaucher@bluewin.ch -title "Alarm alert" \
-                         "Sensor $Sensor triggered"
+```
+ thc_MailAlert::Send -to knopf@vaucher.ch -to 0041791234567@sms.ecall.ch \
+                     -from myhome.vaucher@bluewin.ch -title "Alarm alert" \
+                     "Sensor $Sensor triggered"
+```

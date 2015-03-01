@@ -42,34 +42,46 @@ module as example.
 The configuration file contains an explicitly initialization of the z-way
 interface :
 
-     thc_zWay::Init "http://localhost:8083"
+```
+ thc_zWay::Init "http://localhost:8083"
+```
 
 The configuration file also registers 2 zWay devices :
 
-     DefineDevice LightSalon,state -get {thc_zWay "SwitchBinary 8.1"} \
-                                   -set {thc_zWay "SwitchBinary 8.1"}
-     DefineDevice LightEntry,state -get {thc_zWay "SwitchBinary 9.2"} \
-                                   -set {thc_zWay "SwitchBinary 9.2"}
+```
+ DefineDevice LightSalon,state -get {thc_zWay "SwitchBinary 8.1"} \
+                               -set {thc_zWay "SwitchBinary 8.1"}
+ DefineDevice LightEntry,state -get {thc_zWay "SwitchBinary 9.2"} \
+                               -set {thc_zWay "SwitchBinary 9.2"}
+```
 
 The command \<DefineDevice> calls 'DeviceSetup' of the relevant module,
 providing as argument the 'get' command specification:
 
-     thc_zWay::DeviceSetup "SwitchBinary 8.1"
-     thc_zWay::DeviceSetup "SwitchBinary 9.2"
+```
+ thc_zWay::DeviceSetup "SwitchBinary 8.1"
+ thc_zWay::DeviceSetup "SwitchBinary 9.2"
+```
 
 When the states of all devices are updated every heartbeat, the module's 'get'
 command is called with a list of 'get' command specifications for all devices.
 The module's 'get' command has to return the list of the device states. In the
 following example the states of 2 devices is read.
 
-     thc_zWay::Get {"SwitchBinary 8.1" "SwitchBinary 9.2"}
+```
+ thc_zWay::Get {"SwitchBinary 8.1" "SwitchBinary 9.2"}
+```
 
 Devices states are defined with the \<Set> command, that accepts a list of
 devices to set:
 
-     Set {LightSalon,state LightEntry,state} 1
+```
+ Set {LightSalon,state LightEntry,state} 1
+```
 
 The \<Set> command calls the module's Set command, providing as argument the
 list of 'set' command specifications:
 
-     thc_zWay::Set {"SwitchBinary 8.1" "SwitchBinary 9.2"} 1
+```
+ thc_zWay::Set {"SwitchBinary 8.1" "SwitchBinary 9.2"} 1
+```

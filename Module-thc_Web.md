@@ -31,7 +31,9 @@ HTTP server socket identifier
 
 ##### Examples
 
-     thc_Web::Start 8087
+```
+ thc_Web::Start 8087
+```
 
 ***
 ### Proc: thc_Web::Stop
@@ -44,4 +46,6 @@ Closes a running HTTP web server.
 
 ##### Examples
 
-     thc_Web::Stop
+```
+ thc_Web::Stop
+```

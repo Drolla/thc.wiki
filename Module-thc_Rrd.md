@@ -53,22 +53,26 @@ The following example opens or creates an RRD database that contains
 
 ##### 3 MAX and AVERAGE archives 
 
-     thc_Rrd::Open -file /var/thc/thc.rrd -step 60 \
-        -rra [list 1 [expr 26*60]] \
-        -rra [list 5 [expr 33*24*12]] \
-        -rra [list 60 [expr 358*24]]
+```
+ thc_Rrd::Open -file /var/thc/thc.rrd -step 60 \
+    -rra [list 1 [expr 26*60]] \
+    -rra [list 5 [expr 33*24*12]] \
+    -rra [list 60 [expr 358*24]]
+```
 
 ##### This example runs the following command under the hood 
 
-     Rrd::create /var/thc/thc.rrd --step 60 --start 1409169540 \
-        DS:Surveillance_state:GAUGE:120:U:U \
-        DS:MotionSalon_state:GAUGE:120:U:U \
-        DS:LightSalon_state:GAUGE:120:U:U \
-        DS:TagReader1_battery:GAUGE:120:U:U \
-        ... \
-        RRA:MAX:0.5:1:1560  RRA:AVERAGE:0.5:1:1560 \
-        RRA:MAX:0.5:5:9504  RRA:AVERAGE:0.5:5:9504 \
-        RRA:MAX:0.5:60:8592 RRA:AVERAGE:0.5:60:8592
+```
+ Rrd::create /var/thc/thc.rrd --step 60 --start 1409169540 \
+    DS:Surveillance_state:GAUGE:120:U:U \
+    DS:MotionSalon_state:GAUGE:120:U:U \
+    DS:LightSalon_state:GAUGE:120:U:U \
+    DS:TagReader1_battery:GAUGE:120:U:U \
+    ... \
+    RRA:MAX:0.5:1:1560  RRA:AVERAGE:0.5:1:1560 \
+    RRA:MAX:0.5:5:9504  RRA:AVERAGE:0.5:5:9504 \
+    RRA:MAX:0.5:60:8592 RRA:AVERAGE:0.5:60:8592
+```
 
 ##### See also
 
@@ -93,7 +97,9 @@ thc_Rrd::Log.
 
 ##### Examples
 
-     thc_Rrd::Log; ResetStickyStates
+```
+ thc_Rrd::Log; ResetStickyStates
+```
 
 ##### See also
 
@@ -146,50 +152,58 @@ consult the rrdgraph documentation.
 ##### Examples
 ##### Plot of binary device states
 
-     thc_Rrd::Graph \
-       -file $::LogDir/thc.png \
-       -type binary \
-       -rrd_arguments [list \
-          --title "Surveillance and Alarm Activities - [clock format $Time -format {%A, %Y.%m.%d, %H:%M:%S}]" \
-          --x-grid MINUTE:10:HOUR:1:HOUR:3:0:%b%d,%Hh \
-          --alt-autoscale \
-          --end $Time --start end-26h --step 60 --height 300 --width 1560] \
-       Surveillance,state Alarm,state AllLights,state \
-       {*}[lsearch -all -inline $DeviceList Motion*,state] \
-       {*}[lsearch -all -inline $DeviceList Window*,state] \
-       {*}[lsearch -all -inline $DeviceList Light*,state]
+```
+ thc_Rrd::Graph \
+   -file $::LogDir/thc.png \
+   -type binary \
+   -rrd_arguments [list \
+      --title "Surveillance and Alarm Activities - [clock format $Time -format {%A, %Y.%m.%d, %H:%M:%S}]" \
+      --x-grid MINUTE:10:HOUR:1:HOUR:3:0:%b%d,%Hh \
+      --alt-autoscale \
+      --end $Time --start end-26h --step 60 --height 300 --width 1560] \
+   Surveillance,state Alarm,state AllLights,state \
+   {*}[lsearch -all -inline $DeviceList Motion*,state] \
+   {*}[lsearch -all -inline $DeviceList Window*,state] \
+   {*}[lsearch -all -inline $DeviceList Light*,state]
+```
 
 ##### Plot of analog device states 
 
-     thc_Rrd::Graph \
-       -file $::LogDir/thc_bat.png \
-       -type analog \
-       -rrd_arguments [list \
-          --title "Battery level - [clock format $Time -format {%A, %Y.%m.%d, %H:%M:%S}]" \
-          --vertical-label "Battery level (%)" \
-          --x-grid MINUTE:10:HOUR:1:HOUR:3:0:%b%d,%Hh \
-          --alt-autoscale \
-          --end $Time --start end-26h --step 60 --height 300 --width 1560] \
-       {*}[lsearch -all -inline $DeviceList *,battery]
+```
+ thc_Rrd::Graph \
+   -file $::LogDir/thc_bat.png \
+   -type analog \
+   -rrd_arguments [list \
+      --title "Battery level - [clock format $Time -format {%A, %Y.%m.%d, %H:%M:%S}]" \
+      --vertical-label "Battery level (%)" \
+      --x-grid MINUTE:10:HOUR:1:HOUR:3:0:%b%d,%Hh \
+      --alt-autoscale \
+      --end $Time --start end-26h --step 60 --height 300 --width 1560] \
+   {*}[lsearch -all -inline $DeviceList *,battery]
+```
 
 ##### Plot two analog device states with different scales 
 
-     thc_Rrd::Graph \
-       -file $::LogDir/thc_env.png \
-       -type analog \
-       -rrd_arguments [list \
-          --title "Temperature and Humidity - [clock format $Time -format {%A, %Y.%m.%d, %H:%M:%S}]" \
-          --vertical-label "Temperature (C)" --right-axis-label "Humidity (%)" \
-          --x-grid MINUTE:10:HOUR:1:HOUR:3:0:%b%d,%Hh \
-          --right-axis 5:-35 --alt-autoscale \
-          --end $Time --start end-26h --step 60 --height 300 --width 1560 \
-       Living,temp {Living,hum ",35,+,5,/"}
+```
+ thc_Rrd::Graph \
+   -file $::LogDir/thc_env.png \
+   -type analog \
+   -rrd_arguments [list \
+      --title "Temperature and Humidity - [clock format $Time -format {%A, %Y.%m.%d, %H:%M:%S}]" \
+      --vertical-label "Temperature (C)" --right-axis-label "Humidity (%)" \
+      --x-grid MINUTE:10:HOUR:1:HOUR:3:0:%b%d,%Hh \
+      --right-axis 5:-35 --alt-autoscale \
+      --end $Time --start end-26h --step 60 --height 300 --width 1560 \
+   Living,temp {Living,hum ",35,+,5,/"}
+```
 
 ##### Display the generated image in the website: Use a dummy device 
 
-     DefineDevice Battery,26hours \
-           -name Battery -group "Graphs 26 hours" \
-           -type image -data $::LogDir/thc_bat.png
+```
+ DefineDevice Battery,26hours \
+       -name Battery -group "Graphs 26 hours" \
+       -type image -data $::LogDir/thc_bat.png
+```
 
 ##### See also
 

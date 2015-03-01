@@ -31,8 +31,10 @@ in hours and it can be an expressions (e.g. $SunriseT-0.3)
 
 ##### Examples
 
-     Define LightSalon,state -time {7.2 $SunriseT-0.3 $SunsetT+0.0 21.5} \
-                             -min_intervall 0.30 -probability_on 0.2
+```
+ Define LightSalon,state -time {7.2 $SunriseT-0.3 $SunsetT+0.0 21.5} \
+                         -min_intervall 0.30 -probability_on 0.2
+```
 
 ##### See also
 
@@ -55,10 +57,14 @@ Applies random settings to the lights
 
 ##### Examples
 
-     DefineJob -tag RdmLight -repeat 1m -description "Random light" {
-        thc_RandomLight::Control}
+```
+ DefineJob -tag RdmLight -repeat 1m -description "Random light" {
+    thc_RandomLight::Control}
+```
 
-     thc_RandomLight::Control 0
+```
+ thc_RandomLight::Control 0
+```
 
 ##### See also
 
@@ -72,9 +78,11 @@ respectively inside the variables SunriseT and SunsetT. The
 
 ##### following variables need to be defined for the sun time calculation
 
-     Longitude - Geographical longitude
-     Latitude - Geographical latitude
-     Zone - Time zone
+```
+ Longitude - Geographical longitude
+ Latitude - Geographical latitude
+ Zone - Time zone
+```
 
 ##### Returns
 
@@ -82,14 +90,15 @@ respectively inside the variables SunriseT and SunsetT. The
 
 ##### Examples
 
-     namespace eval thc_RandomLight {
-       set Longitude 6.8250
-       set Latitude 47.1013
-       set Zone 2 }
-    
-     DefineJob -tag EvalSun -time 01h -repeat 24h -init_time +0 \
-               -description "Evaluate the sun shine time" {
-        thc_RandomLight::EvaluateSunRiseSunSet}
+```
+ namespace eval thc_RandomLight {
+   set Longitude 6.8250
+   set Latitude 47.1013
+   set Zone 2 }
+ DefineJob -tag EvalSun -time 01h -repeat 24h -init_time +0 \
+           -description "Evaluate the sun shine time" {
+    thc_RandomLight::EvaluateSunRiseSunSet}
+```
 
 ##### See also
 

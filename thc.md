@@ -50,9 +50,13 @@ inside the configuration file.
 
 ##### Examples
 
-     DefineLog stdout 1
+```
+ DefineLog stdout 1
+```
 
-     DefineLog "/var/thc/thc_server.log"
+```
+ DefineLog "/var/thc/thc_server.log"
+```
 
 ##### See also
 
@@ -76,7 +80,9 @@ Log a message.
 
 ##### Examples
 
-     Log {Switch light on: $Device} 2
+```
+ Log {Switch light on: $Device} 2
+```
 
 ##### See also
 
@@ -140,28 +146,25 @@ images, etc.
 
 ##### Examples
 
-     ### Devices linked to a physical target ###
-    
-     DefineDevice Sirene,state \
-           -get {thc_zWay "SwitchBinary 16.0"} \
-           -set {thc_zWay "SwitchBinary 16.0"}
-     DefineDevice Sirene,battery -range {0 100} -update 1h \
-           -get {thc_zWay "Battery 16.0"} -gexpr {$Value-0.3}
-    
-     ### Virtual device, stores a scenario ###
-    
-     DefineDevice Surveillance,state \
-           -name Surveillance -group Scenes -type switch \
-           -get {thc_Virtual "Surveillance"} \
-           -set {thc_Virtual "Surveillance"}
-    
-     ### Dummy devices that add elements to the website ###
-    
-     DefineDevice zWay,Links \
-           -type link -data http://192.168.1.21:8083
-     DefineDevice Environment,1_day \
-           -name Environment -group "Graphs 1 day" \
-           -type image -data $::LogDir/thc_env_1d.png
+```
+ ### Devices linked to a physical target ###
+ DefineDevice Sirene,state \
+       -get {thc_zWay "SwitchBinary 16.0"} \
+       -set {thc_zWay "SwitchBinary 16.0"}
+ DefineDevice Sirene,battery -range {0 100} -update 1h \
+       -get {thc_zWay "Battery 16.0"} -gexpr {$Value-0.3}
+ ### Virtual device, stores a scenario ###
+ DefineDevice Surveillance,state \
+       -name Surveillance -group Scenes -type switch \
+       -get {thc_Virtual "Surveillance"} \
+       -set {thc_Virtual "Surveillance"}
+ ### Dummy devices that add elements to the website ###
+ DefineDevice zWay,Links \
+       -type link -data http://192.168.1.21:8083
+ DefineDevice Environment,1_day \
+       -name Environment -group "Graphs 1 day" \
+       -type image -data $::LogDir/thc_env_1d.png
+```
 
 ##### See also
 
@@ -190,7 +193,9 @@ interval.
 
 ##### Examples
 
-     Update {LightCorridor,state Siren,state}
+```
+ Update {LightCorridor,state Siren,state}
+```
 
 ##### See also
 
@@ -216,7 +221,9 @@ the *State* array variable.
 
 ##### Examples
 
-     Set {LightCorridor,state LightCave,state} 1
+```
+ Set {LightCorridor,state LightCave,state} 1
+```
 
 ##### See also
 
@@ -233,7 +240,9 @@ Reset sticky states. Performs a reset of the registered sticky states.
 
 ##### Examples
 
-     ResetStickyStates
+```
+ ResetStickyStates
+```
 
 ##### See also
 
@@ -280,20 +289,22 @@ absolute time definitions, except that the time is prefixed with '+'.
 
 ##### Examples
 
-     DefineJob -tag AlarmOn -time +0 -description "Start the alarm" {
-        Set $Siren 1}
-     DefineJob -tag AlertMail -time +1 -description "Send alert mail" -min_intervall $AlertMailRetriggerT {
-        thc_MailAlert::Send "$Sensor triggered"}
-     DefineJob -tag SirenOff -time +$AlarmSireneOffT -description "Stop the alarm siren" {
-        Set $Siren 0}
-     DefineJob -tag LightOff -time +$AlarmLightOffT -description "Switch off the alarm lights" {
-        thc_RandomLight::Control 0}
-     DefineJob -tag EvalSun -time 01h00m -repeat 24h -init_time +0 -description "Evaluate the sun shine time" {
-        EvaluateSunRiseSunSet}
-     DefineJob -tag CopyPng -time 01h -repeat 24h -description "Backup the PNG file" {
-        file copy -force day_log.png day_log_[clock format $Time -format %Y%m%d_%H%M].png
-     DefineJob -tag GenGraph -repeat 05m -description "Generate activity graph" {}
-     DefineJob -tag GenGraph -repeat 01m -description "1 minute interval RRD log" {}
+```
+ DefineJob -tag AlarmOn -time +0 -description "Start the alarm" {
+    Set $Siren 1}
+ DefineJob -tag AlertMail -time +1 -description "Send alert mail" -min_intervall $AlertMailRetriggerT {
+    thc_MailAlert::Send "$Sensor triggered"}
+ DefineJob -tag SirenOff -time +$AlarmSireneOffT -description "Stop the alarm siren" {
+    Set $Siren 0}
+ DefineJob -tag LightOff -time +$AlarmLightOffT -description "Switch off the alarm lights" {
+    thc_RandomLight::Control 0}
+ DefineJob -tag EvalSun -time 01h00m -repeat 24h -init_time +0 -description "Evaluate the sun shine time" {
+    EvaluateSunRiseSunSet}
+ DefineJob -tag CopyPng -time 01h -repeat 24h -description "Backup the PNG file" {
+    file copy -force day_log.png day_log_[clock format $Time -format %Y%m%d_%H%M].png
+ DefineJob -tag GenGraph -repeat 05m -description "Generate activity graph" {}
+ DefineJob -tag GenGraph -repeat 01m -description "1 minute interval RRD log" {}
+```
 
 ##### See also
 
@@ -316,7 +327,9 @@ Kill one or multiple jobs.
 
 ##### Examples
 
-     KillJob AlarmOn AlrtMail SirenOff LightOff RdmLight
+```
+ KillJob AlarmOn AlrtMail SirenOff LightOff RdmLight
+```
 
 ##### See also
 
@@ -342,8 +355,10 @@ Data returned from the HTTP POST transaction
 
 ##### Examples
 
-     GetUrl "http://ipecho.net/plain"
-     -> 188.60.11.219
+```
+ GetUrl "http://ipecho.net/plain"
+ -> 188.60.11.219
+```
 
 ## Utilities
 
@@ -359,7 +374,9 @@ satisfied. If the provided condition is not true an error is raised.
 
 ##### Examples
 
-     Assert {$Value\<=1.0} "Define: The maximum allowed value is 1.0"
+```
+ Assert {$Value\<=1.0} "Define: The maximum allowed value is 1.0"
+```
 
 ## State recovery
 
@@ -389,7 +406,9 @@ be specified before a recovery command or device is defined.
 
 ##### Examples
 
-     ConfigureRecoveryFile "/var/thc/thc_server.state"
+```
+ ConfigureRecoveryFile "/var/thc/thc_server.state"
+```
 
 ***
 ### Proc: DefineRecoveryCommand
@@ -412,8 +431,10 @@ command.
 
 ##### Examples
 
-     DefineRecoveryCommand DeviceState {Set Surveillance,state 0}
-     DefineRecoveryCommand VariableState {set MyVar 123}
+```
+ DefineRecoveryCommand DeviceState {Set Surveillance,state 0}
+ DefineRecoveryCommand VariableState {set MyVar 123}
+```
 
 ***
 ### Proc: DefineRecoveryDeviceStates
@@ -435,4 +456,6 @@ this command can also be executed once per device.
 
 ##### Examples
 
-     DefineRecoveryDeviceStates Surveillance,state
+```
+ DefineRecoveryDeviceStates Surveillance,state
+```

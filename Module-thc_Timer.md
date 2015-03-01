@@ -34,11 +34,12 @@ Timer job identifier
 
 ##### Examples
 
-     thc_Timer::Define "2015-01-06 08:30" Surveillance,state Off 7d
-     -> timer0
-    
-     thc_Timer::Define 08h30m LightLiving,state Switch 5m "Light switch"
-     -> timer1
+```
+ thc_Timer::Define "2015-01-06 08:30" Surveillance,state Off 7d
+ -> timer0
+ thc_Timer::Define 08h30m LightLiving,state Switch 5m "Light switch"
+ -> timer1
+```
 
 ##### See also
 
@@ -61,8 +62,10 @@ Delete one or multiple timer tasks.
 
 ##### Examples
 
-     thc_Timer::Delete timer15 timer7
-     thc_Timer::Delete 15 7
+```
+ thc_Timer::Delete timer15 timer7
+ thc_Timer::Delete 15 7
+```
 
 ##### See also
 
@@ -93,11 +96,13 @@ Timer task list
 
 ##### Examples
 
-     thc_Timer::List
-     -> {timer2 {Tue Jan 06 08:30:00 CET 2015} Surveillance,state On {} \
-                {Timer 2: Surveillance,state On @ 2015-01-06 08:30, rep=''}} \
-        {timer3 {Tue Jan 06 09:30:00 CET 2015} Surveillance,state Off 3600 \
-                {Timer 3: Surveillance,state Off @ 2015-01-06 09:30, rep='1h'}}
+```
+ thc_Timer::List
+ -> {timer2 {Tue Jan 06 08:30:00 CET 2015} Surveillance,state On {} \
+            {Timer 2: Surveillance,state On @ 2015-01-06 08:30, rep=''}} \
+    {timer3 {Tue Jan 06 09:30:00 CET 2015} Surveillance,state Off 3600 \
+            {Timer 3: Surveillance,state Off @ 2015-01-06 09:30, rep='1h'}}
+```
 
 ##### See also
 

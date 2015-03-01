@@ -16,20 +16,28 @@ it accepts the following HTTP requests:
 The HTTP requests can directly be performed from a web browser, or they can
 be issued by applications. Examples for HTTP requests:
 
-     http://192.168.1.21:8085/help
-     -> help: this help information
-     -> eval \<TclCommand>: Evaluate a Tcl command and returns the result
-     -> download \<File>: Download a file (from a browser)
-     -> show \<File>: Show a file (in a browser)
+```
+ http://192.168.1.21:8085/help
+ -> help: this help information
+ -> eval \<TclCommand>: Evaluate a Tcl command and returns the result
+ -> download \<File>: Download a file (from a browser)
+ -> show \<File>: Show a file (in a browser)
+```
 
-     http://192.168.1.21:8085/eval array get State
-     -> MotionSalon,state 0 Light2nd,state 0 MultiSalon,temp 19.5 MultiSalon,battery 60
+```
+ http://192.168.1.21:8085/eval array get State
+ -> MotionSalon,state 0 Light2nd,state 0 MultiSalon,temp 19.5 MultiSalon,battery 60
+```
 
-     http://192.168.1.21:8085/eval JobsString
-     -> 45s:RrdLog   45s:U_1m      2m:RrdGph1D 42m:RrdGph1W 42m:U_1h     15h:EvalSun  16h:RrdGph1M
+```
+ http://192.168.1.21:8085/eval JobsString
+ -> 45s:RrdLog   45s:U_1m      2m:RrdGph1D 42m:RrdGph1W 42m:U_1h     15h:EvalSun  16h:RrdGph1M
+```
 
-     http://192.168.1.21:8085/file /var/thc/thc.log
-     -> ...
+```
+ http://192.168.1.21:8085/file /var/thc/thc.log
+ -> ...
+```
 
 The HTTP debug server accepts only a single HTTP connection at a time. It
 doesn't provide any security or authentication and should therefore be
@@ -54,7 +62,9 @@ HTTP server socket identifier
 
 ##### Examples
 
-     thc_HttpDServer::Start 8085
+```
+ thc_HttpDServer::Start 8085
+```
 
 ***
 ### Proc: thc_HttpDServer::Stop
@@ -67,4 +77,6 @@ Closes a running HTTP server.
 
 ##### Examples
 
-     thc_HttpDServer::Stop
+```
+ thc_HttpDServer::Stop
+```
