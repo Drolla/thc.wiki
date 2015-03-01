@@ -63,7 +63,7 @@ Closes a running HTTP server.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 

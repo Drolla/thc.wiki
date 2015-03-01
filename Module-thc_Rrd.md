@@ -32,15 +32,20 @@ devices the existing database needs to be deleted manually.
 
 ##### Parameters
 
-|Parameters|Description
-|--:|---
-|-file \<RrdFile>|The name of the RRD database file to open or to create
-|-step \<Step>|Specifies the base interval in seconds with which data will be fed into the RRD. This argument corresponds to the --start parameter of the 'rrdcreate' RRD library command.
-|-rra {StepS NbrRow}|Specifies a round robin archive for MAX and AVERAGE values. The two provided elements of the list specify the step time (in seconds) and the number of rows.
+-file \<RrdFile> - The name of the RRD database file to open or to create
+-step \<Step> - Specifies the base interval in seconds with which data
+
+will be fed into the RRD. This argument corresponds to the --start
+parameter of the 'rrdcreate' RRD library command.
+
+-rra {StepS NbrRow} - Specifies a round robin archive for MAX and AVERAGE
+
+values. The two provided elements of the list specify the step time
+(in seconds) and the number of rows.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -84,7 +89,7 @@ thc_Rrd::Log.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -116,16 +121,27 @@ the website (see \<DefineDevice>).
 
 ##### Parameters
 
+-file \<PictureFile> - The name and path of the graph file to generate.
+
+It is recommended to end this in .png, .svg or .eps.
+
+-type binary|analog - Specifies the type of the plotted values. Analog
+
+values (default) are plotted overlaying. Digital values are
+plotted stacked.
+
+-rrd_arguments \<RrdGraphOptions> - The options provided in this list
+
+are directly forwarded to the rrdgraph command. For details
+consult the rrdgraph documentation.
+
 |Parameters|Description
 |--:|---
-|-file \<PictureFile>|The name and path of the graph file to generate. It is recommended to end this in .png, .svg or .eps.
-|-type binary\|analog|Specifies the type of the plotted values. Analog values (default) are plotted overlaying. Digital values are plotted stacked.
-|-rrd_arguments \<RrdGraphOptions>|The options provided in this list are directly forwarded to the rrdgraph command. For details consult the rrdgraph documentation.
 |\<Device> \<Device> ...|List of devices to plot. A device can be specified by a 2 element list. The first element is in this case the device name, and the second element a scale RPN expression (see references)
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 ##### Plot of binary device states

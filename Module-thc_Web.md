@@ -40,7 +40,7 @@ Closes a running HTTP web server.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 

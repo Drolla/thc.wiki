@@ -5,6 +5,7 @@
 
 Once THC completed the setup tasks it enter forever into the main control loop.
 In an interval defined by *HeartBeatMS* the following sequence is executed:
+
 * The device states and device events are updated
 * The jobs scheduled for the current time are executed
 

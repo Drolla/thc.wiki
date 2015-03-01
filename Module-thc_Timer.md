@@ -57,7 +57,7 @@ Delete one or multiple timer tasks.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -85,7 +85,7 @@ task definitions. Each timer task definition itself is a list composed
 
 ##### Parameters
 
-\-
+-
 
 ##### Returns
 

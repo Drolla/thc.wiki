@@ -46,7 +46,7 @@ inside the configuration file.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -72,7 +72,7 @@ Log a message.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -101,7 +101,9 @@ information whose format depends on the target module.
 
 The state of a registered device is by default updated automatically
 each heartbeat. A slower update rate can be selected via the option
+
 *-update*. The provided update time interval uses the same time syntax
+
 as the absolute time definitions of the \<DefineJob> command. It is
 recommended to use reasonable slow update rates to reduce the
 interactions with the target devices (e.g. "1h" for battery updates,
@@ -134,7 +136,7 @@ images, etc.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -184,7 +186,7 @@ interval.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -210,7 +212,7 @@ the *State* array variable.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -227,7 +229,7 @@ Reset sticky states. Performs a reset of the registered sticky states.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -256,10 +258,8 @@ DefineJob uses the following syntax to specify absolute time and intervals.
 The syntax for relative time definitions is identical to the one for
 absolute time definitions, except that the time is prefixed with '+'.
 
-||Description
-|--:|---
-|+[\<h>h][\<m>m][\<s>s]|Examples: +01h, +02h35m, +03h74m12s
-|+\<s>|Relative time in seconds. Examples: +5
++[\<h>h][\<m>m][\<s>s] - Examples: +01h, +02h35m, +03h74m12s
++\<s> - Relative time in seconds. Examples: +5
 
 ##### Parameters
 
@@ -276,7 +276,7 @@ absolute time definitions, except that the time is prefixed with '+'.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -312,7 +312,7 @@ Kill one or multiple jobs.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -355,7 +355,7 @@ satisfied. If the provided condition is not true an error is raised.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -385,7 +385,7 @@ be specified before a recovery command or device is defined.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -408,7 +408,7 @@ command.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 
@@ -431,7 +431,7 @@ this command can also be executed once per device.
 
 ##### Returns
 
-\-
+-
 
 ##### Examples
 

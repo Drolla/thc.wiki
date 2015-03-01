@@ -27,9 +27,7 @@ THC requires the configuration file *config.tcl* that is usually stored inside t
 
      set HeartBeatMS 1000
 
-||Description
-|--:|---
-|* Specify a log file and a log level (level: 0 - very detailed log, 3|log of important messages, see also \<DefineLog>)
+* Specify a log file and a log level (level: 0 - very detailed log, 3 - log of important messages, see also \<DefineLog>)
 
      DefineLog 1 "/var/thc/thc_server.log" 1
 
