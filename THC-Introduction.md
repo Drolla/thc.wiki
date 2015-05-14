@@ -25,6 +25,6 @@ While the users can perform control operations via the web interface the setup o
 
 * [THC-Getting-started] provides instructions for the installation and configuration of  THC on your own computer.
 * [THC-Basics] provides some basics about the way THC works and how to handle device states and events.
- 
+
 [THC-Basics]: THC-Basics
 [THC-Getting-started]: THC-Getting-started

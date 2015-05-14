@@ -7,9 +7,9 @@
 
 Defines the random control settings for one device
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |Device|Device identifier
 |-time \<OnOffTimeExpressionList>|List of 4 time values {On1, Off1, On2, Off2} that corresponds to the light enable and disable times in the morning and the evening. The time is specified in hours and it can be an expressions (e.g. $SunriseT-0.3)
@@ -17,18 +17,18 @@ Defines the random control settings for one device
 |[-probability_on \<ProbabilityOn>|Value between 0 and 1 that specifies the probability that the light is on. Default: 0.5
 |[-default 0\|1|If set to '1' the device is considered to be switched on if no other devices is on.
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  Define LightSalon,state -time {7.2 $SunriseT-0.3 $SunsetT+0.0 21.5} \
                          -min_intervall 0.30 -probability_on 0.2
 ```
 
-##### See also
+##### See als
 
 [thc_RandomLight::Control]
 
@@ -37,17 +37,17 @@ Defines the random control settings for one device
 
 Applies random settings to the lights
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |[Force]|If define the lights are set to this value (needs to be 0 or 1).
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  DefineJob -tag RdmLight -repeat 1m -description "Random light" {
@@ -58,7 +58,7 @@ Applies random settings to the lights
  thc_RandomLight::Control 0
 ```
 
-##### See also
+##### See als
 
 [thc_RandomLight::Define]
 
@@ -67,8 +67,7 @@ Applies random settings to the lights
 
 Evaluates sun rise and set time. These two times are stored
 respectively inside the variables SunriseT and SunsetT. The
-
-##### following variables need to be defined for the sun time calculation
+following variables need to be defined for the sun time calculation:
 
 ```
  Longitude - Geographical longitude
@@ -76,11 +75,11 @@ respectively inside the variables SunriseT and SunsetT. The
  Zone - Time zone
 ```
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  namespace eval thc_RandomLight {
@@ -92,7 +91,7 @@ respectively inside the variables SunriseT and SunsetT. The
     thc_RandomLight::EvaluateSunRiseSunSet}
 ```
 
-##### See also
+##### See als
 
 [thc_RandomLight::Define]
 

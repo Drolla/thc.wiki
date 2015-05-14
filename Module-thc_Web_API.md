@@ -68,36 +68,24 @@ list are the device identifiers. The values are sub lists composed
 by device attribute names and values. The following attributes are
 provided: 'name', 'type', 'group', 'format'.
 
-##### Parameters
+##### Parameter
 
 \-
 
-##### Returns
+##### Return
 
 Device information in JSON format
 
-##### Examples (HTTP get request)
+##### Examples (HTTP get request
 
 ```
  http://localhost:8080/api/GetDeviceInfo
  -> {
-```
-
-##### >    "Light1stFloor_state"
-
-```
+    "Light1stFloor_state":
       {"name":"Light1stFloor","type":"switch","group":"Light","format":"%s"},
-```
-
-##### >    "Temperature1stFloor_state"
-
-```
+    "Temperature1stFloor_state":
       {"name":"Temperature1stFloor","type":"level","group":"Environment","format":"%sC"},
-```
-
-##### >    "Humidity1stFloor_state"
-
-```
+    "Humidity1stFloor_state":
       {"name":"Humidity1stFloor","type":"level","group":"Environment","format":"%s%%"}
     }
 ```
@@ -110,15 +98,15 @@ waits on a change of a device state (event) and returns then the new
 device states in the JSON format. This returned list contains pairs of
 device identifiers and device states.
 
-##### Parameters
+##### Parameter
 
 \-
 
-##### Returns
+##### Return
 
 Device states in the JSON format
 
-##### Examples (HTTP get request)
+##### Examples (HTTP get request
 
 ```
  http://localhost:8080/api/GetDeviceStatesAfterEvent
@@ -133,15 +121,15 @@ Returns device states. GetDeviceStatesAfterEvent returns then the
 current device states in the JSON format. This returned list contains
 pairs of device identifiers and device states.
 
-##### Parameters
+##### Parameter
 
 \-
 
-##### Returns
+##### Return
 
 Device states in the JSON format
 
-##### Examples (HTTP get request)
+##### Examples (HTTP get request
 
 ```
  http://localhost:8080/api/GetDeviceStates
@@ -155,18 +143,18 @@ Device states in the JSON format
 Set device states. SetDeviceState sets the states of a list of devices
 accordantly to a specified level.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |DeviceId|Device identifier
 |NewState|New state
 
-##### Returns
+##### Return
 
 Device states in the JSON format
 
-##### Examples (HTTP and jQuery get requests)
+##### Examples (HTTP and jQuery get requests
 
 ```
  http://localhost:8080/api/SetDeviceState Light1stFloor_state 1
@@ -181,17 +169,17 @@ Device states in the JSON format
 Get device data. GetDeviceData returns the data attached to a device,
 usually stored in an external file.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |DeviceId|Device identifier
 
-##### Returns
+##### Return
 
 Binary device data
 
-##### Examples (HTTP and jQuery get requests)
+##### Examples (HTTP and jQuery get requests
 
 ```
  http://localhost:8080/api/GetDeviceData Battery,1day

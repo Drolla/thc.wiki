@@ -9,20 +9,20 @@ Sends a mail message. Send sends a mail message to one or to multiple
 destination addresses. To use this command the command *mail* needs to
 be available and configured.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |-to \<ToAddress>|Destination address. Multiple addresses can be specified by repeating this argument
 |[-from \<FromAddress>]|Sender address
 |[-title \<Title>]|Message title
 |Message|Mail message
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  thc_MailAlert::Send -to knopf@vaucher.ch -to 0041791234567@sms.ecall.ch \

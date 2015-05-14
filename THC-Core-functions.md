@@ -37,18 +37,18 @@ beginning of the THC startup, some information will always be sent
 to the standard output, before the new log destination is specified
 inside the configuration file.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |\<LogFile>|Log file name. If the provided log file 'LogFile' is an empty string ('') or 'stdout', the log stream is routed to stdout
 |[\<LogLevel>]|Log level, default: 2
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  DefineLog stdout 1
@@ -58,7 +58,7 @@ inside the configuration file.
  DefineLog "/var/thc/thc_server.log"
 ```
 
-##### See also
+##### See als
 
 [Log]
 
@@ -67,24 +67,24 @@ inside the configuration file.
 
 Log a message.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |\<Text>|Text to log, command, variable and backslash substitution will be performed in the context of the calling scope.
 |[\<Level>]|Log level, default: 3
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  Log {Switch light on: $Device} 2
 ```
 
-##### See also
+##### See als
 
 [DefineLog]
 
@@ -115,14 +115,14 @@ interactions with the target devices (e.g. "1h" for battery updates,
 
 Devices can be defined that have neither a *-get* nor a *-set* command.
 These device are called *dummy* devices. They have no state, and they
-are not considered by THC's state update mechanism and by most THC
+are not considered by the THC state update mechanism and by most THC
 modules. But dummy devices are devices shown by the web access. They
 allow adding to the website non state based elements like links,
 images, etc.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |\<Device>|Device identifier
 |[-get \<GetCommandDefinition>]|'Get' command specification
@@ -138,11 +138,11 @@ images, etc.
 |[-format \<Format>]|Value format, default: %s (used by the modules: thc_Web)
 |[-data \<Data>]    |Associated data information (used by the modules: thc_Web)
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  ### Devices linked to a physical target ###
@@ -164,7 +164,7 @@ images, etc.
        -type image -data $::LogDir/thc_env_1d.png
 ```
 
-##### See also
+##### See als
 
 [Update], [Set], [ResetStickyStates]
 
@@ -179,23 +179,23 @@ Update has usually not to be called by a user script, since it is
 automatically called for each device in the device specific update
 interval.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |\<DeviceList>|Device list
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  Update {LightCorridor,state Siren,state}
 ```
 
-##### See also
+##### See als
 
 [Set]
 
@@ -204,26 +204,26 @@ interval.
 
 Set device state. This command sets the state for one or multiple
 devices. The updated effective states will be stored immediately inside
-the *State* array variable.
+the *NextState* array variable.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |\<DeviceList>|Device list
 |\<NewState>|New state
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  Set {LightCorridor,state LightCave,state} 1
 ```
 
-##### See also
+##### See als
 
 [Update]
 
@@ -232,17 +232,17 @@ the *State* array variable.
 
 Reset sticky states. Performs a reset of the registered sticky states.
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  ResetStickyStates
 ```
 
-##### See also
+##### See als
 
 [DefineDevice]
 
@@ -256,57 +256,120 @@ The following commands allow defining and deleting jobs.
 Registers a new job. A job is a command sequence that is executed
 either at a certain moment or in a certain interval.
 
-DefineJob uses the following syntax to specify absolute time and intervals.
+##### Parameter
 
-||Description
-|--:|---
-|[\<Y>Y][\<M>M][\<D>D][\<W>W][\<h>h][\<m>m][\<s>s]|Specification of years, months, days of the month, week days, hours, minutes and seconds. Each unit can be omitted if it's attributed value is 0. A value can have one or multiple digits. Examples: 01h, 02h35m, 03h74m12s, 09M01D01h, 05W01h30m
-
-The syntax for relative time definitions is identical to the one for
-absolute time definitions, except that the time is prefixed with '+'.
-
-||Description
-|--:|---
-|+[\<h>h][\<m>m][\<s>s]|Examples: +01h, +02h35m, +03h74m12s
-|+\<s>|Relative time in seconds. Examples: +5
-
-##### Parameters
-
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |[-tag \<Tag>]|8-character tag. A long string is reduced to 8 characters. Default: 'j\<JobCounter>'
-|[-time \<Time>]|Job execution time. Absolute and relative time definitions are accepted. Default: "+0" (immediate execution)
-|[-priority \<Priority>]|Priority relative to other jobs that are executed at the time. Highest priority is 0, that should only be used used for state updates. Default: 20
+|[-time \<Time>]|Job execution time. Absolute and relative time definitions are accepted (see 'Time definitions'). Default: "+0" (immediate execution)
 |[-repeat \<Repeat>]|Job repetition. Absolute time definitions are accepted. If a job needs to be continuously run the repeat time has to be set to 0. By default a job is not repeated.
 |[-init_time \<Initial time>]|Optional additional initial job execution. Absolute and relative time definitions are accepted.
-|[-min_intervall \<MinimumIntervall>|Minimal interval. A job will not be executed if the interval is smaller than the specified one. By default there is not minimum interval constraint. Absolute time definitions are accepted.
+|[-min_intervall \<MinimumIntervall>|Minimal interval. A job will not be executed if the interval from the last execution is smaller than the specified one. By default there is not minimum interval constraint. Absolute time definitions are accepted.
+|[-condition \<Condition>]|Condition to execute the job. By default the jobs are executed unconditionally. The condition is evaluated at the top-level in the global namespace.
 |[-description \<Description>]|Job description for logging purposes.
-|\<Command>|Command sequence
+|\<Command>|Command sequence that is executed at the top-level in the global namespace.
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Time definition
+
+DefineJob accepts the following time definition formats :
+
+|Time definition|Description
+|--:|---
+|\<integer>|The provided integer value is interpreted as number of seconds from the epoch time. This is the native manner Tcl handles time, e.g. 'clock scan' returns the time in this format. Examples: 1428751103 (this corresponds to: Apr 11 13:18:23 CEST 2015)
+|[\<h>h][\<m>m][\<s>s]|Specification of a day time in hours, minutes and seconds. Each unit can be omitted if its attributed value is 0. A value can have one or multiple digits (e.g. '5' or '05'). If the provided time is in the past in the current day the corresponding time in the next day is selected. Examples: 01h, 02h35m, 03h74m12s, 09M01D01h, 05W01h30m
+|\<Time/Date string>|Any time/date strings supported by the Tcl command 'clock scan' can be used. Examples: "13:30", "02/25/2015 13:30"
+|+\<RelativeTime>|By prefixing a time definition with '+' the time can be specified relative to the current time. Any formats supported for the interval definitions are also supported for the relative time definitions (see the next section). A job with a relative time of '+0' is executed during the next heartbeat. Example: +01h, +02h35m, +03h74m12s, +5, +0
+
+If the evaluated time is in the past and an interval is defined then the
+time is moved to the next interval occurrence (see also 'Interval updates').
+Otherwise the defined job will be executed immediately during the next
+heartbeat.
+
+##### Interval definitions (also used for relative time definitions
+
+DefineJob accepts the following interval and relative time definition
+formats :
+
+|Interval definitions (also used for relative time definitions|Description
+|--:|---
+|\<integer>|The interval corresponds to the provided integer value in seconds. The value '0' corresponds to the heartbeat period (e.g. the job is executed each heartbeat). Examples: 0, 1, 60, 360
+|[\<Y>Y][\<M>M][\<W>W][\<D>D][\<h>h][\<m>m][\<s>s]|Time interval defined in years, months, weeks, days, hours, minutes and seconds. Each unit can be omitted if its attributed value is 0. A value can have one or multiple digits. Examples: 1D, 1M, 2W, 1D15h, 01h, 02h35m, 03h74m12s, 09M01D01h, 05W01h30m
+|\<'Clock add' string>|Time increment definition list accepted by the Tcl command 'clock add'. Examples: {1 minutes}, {1 days}, {1 hours 30 minutes}
+
+##### Interval update arithmeti
+
+Interval updates are performed by respecting if necessary months lengths
+and daylight saving time changes. The updates follow the following rules:
+
+* *[\<h>h][\<m>m][\<s>s]*: An interval defined in *hours*, *minutes* and
+
+*seconds* is an absolute interval; the next occurrence happens
+exactly the specified interval later.
+A 24 hour interval (e.g. '24h') may therefore lead to different
+day time if a daylight saving time adjustment is happening.
+
+* *[\<Y>Y][\<M>M][\<W>W][\<D>D]*: For interval definitions in *years*,
+
+*months*, *weeks* and *days* it is assured that each occurrence
+falls on the same day time as the original occurrence. If
+necessary the interval is extended or reduced by 1 hour to take
+into account daylight saving time changes.
+
+* *[\<Y>Y][\<M>M]*: For interval definitions in *years* or *months*
+
+each occurrence falls respectively on the same day and same month
+day as the original occurrence.
+If a day doesn't exist (e.g. Feb 31) the last existing day is
+selected (e.g. Feb 28).
+
+##### Example
 
 ```
- DefineJob -tag AlarmOn -time +0 -description "Start the alarm" {
-    Set $Siren 1}
- DefineJob -tag AlertMail -time +1 -description "Send alert mail" -min_intervall $AlertMailRetriggerT {
-    thc_MailAlert::Send "$Sensor triggered"}
- DefineJob -tag SirenOff -time +$AlarmSireneOffT -description "Stop the alarm siren" {
-    Set $Siren 0}
- DefineJob -tag LightOff -time +$AlarmLightOffT -description "Switch off the alarm lights" {
-    thc_RandomLight::Control 0}
- DefineJob -tag EvalSun -time 01h00m -repeat 24h -init_time +0 -description "Evaluate the sun shine time" {
-    EvaluateSunRiseSunSet}
- DefineJob -tag CopyPng -time 01h -repeat 24h -description "Backup the PNG file" {
-    file copy -force day_log.png day_log_[clock format $Time -format %Y%m%d_%H%M].png
- DefineJob -tag GenGraph -repeat 05m -description "Generate activity graph" {}
- DefineJob -tag GenGraph -repeat 01m -description "1 minute interval RRD log" {}
+ # Some definitions
+ set AlarmSireneOffT 3m; # Defines how long the sirens have to run after an intrusion
+ set AlarmRetriggerT 5m; # Defines minimum alarm retrigger interval
+ set AlertMailRetriggerT 45m; # Minimum alert mail retrigger interval
+ # Check if any of the specified intrusion detection devices detected an activity:
+ proc GetSensorEvent {} {
+   foreach Sensor $::SensorDeviceList {
+     if {$::Event($Sensor)==1} {return 1}
+   }
+   return 0
+ }
+ # Disable surveillance: Disable a running siren, disable alert related jobs
+ DefineJob -tag SurvDis -description "Surveillance disabling" -repeat 0 -condition {$Event(Surveillance,state)==0} {
+   Set $SireneDeviceList 0
+   KillJob AlarmOn AlrtMail SirenOff
+ }
+ # Intrusion detection
+ DefineJob -tag Intrusion -description "Intrusion detection" \
+           -repeat 0 -min_intervall $AlarmRetriggerT \
+           -condition {$State(Surveillance,state)==1 && [GetSensorEvent]} {
+   # An intrusion has been detected: Run new jobs to initiate the alarm and to send alert mails/SMS
+   # Run the sirens (next heartbeat)
+   DefineJob -tag AlarmOn -description "Start the alarm" {
+     Set $SireneDeviceList 1
+   }
+   # Send alert mails (2 seconds later)
+   DefineJob -tag AlrtMail -description "Send alert mail" -min_intervall $AlertMailRetriggerT -time +2s {
+     thc_MailAlert::Send \
+       -to MyAlertMail@MyHome.home \
+       -from MySecuritySystem@MyHome.home \
+       -title "Intrusion detected" \
+       "Intrusion detected, [clock format $Time]"
+   }
+   # Stop running sirens automatically after a while
+   DefineJob -tag SirenOff -description "Stop the alarm siren" -time +$AlarmSireneOffT {
+     Set $SireneDeviceList 0
+   }
+ }
 ```
 
-##### See also
+##### See als
 
 [KillJob]
 
@@ -315,23 +378,23 @@ absolute time definitions, except that the time is prefixed with '+'.
 
 Kill one or multiple jobs.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |\<JobTag>|Jobs specified via its tags. This argument can be repeated to kill multiple jobs.
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  KillJob AlarmOn AlrtMail SirenOff LightOff RdmLight
 ```
 
-##### See also
+##### See als
 
 [DefineJob]
 
@@ -340,20 +403,21 @@ Kill one or multiple jobs.
 ***
 ### Proc: GetUrl
 
-Performs a HTTP POST transaction. GetUrl blocks until the operation
-completes. Special URL characters are correctly encoded.
+Performs a HTTP POST transaction. GetUrl performs multiple trials
+if a transaction has a timeout. Special URL characters are correctly
+encoded.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |\<URL>|Uniform resource locator/web address
 
-##### Returns
+##### Return
 
 Data returned from the HTTP POST transaction
 
-##### Examples
+##### Example
 
 ```
  GetUrl "http://ipecho.net/plain"
@@ -368,11 +432,11 @@ Data returned from the HTTP POST transaction
 Assert a condition. This procedure assert that a condition is
 satisfied. If the provided condition is not true an error is raised.
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  Assert {$Value\<=1.0} "Define: The maximum allowed value is 1.0"
@@ -394,17 +458,17 @@ with [DefineRecoveryCommand].
 Defines the recovery file. This file needs to
 be specified before a recovery command or device is defined.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |\<RecoverFile>|Recovery file that stores the device states
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  ConfigureRecoveryFile "/var/thc/thc_server.state"
@@ -418,18 +482,18 @@ recovery file that is executed if THC restarts. Variables can be
 recovered by using 'set' as command.
 command.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |\<RecoveryId>|Recovery identifier
 |[Command]|Recovery command. If omitted a previously defined recovery command will be deleted from the recovery file.
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  DefineRecoveryCommand DeviceState {Set Surveillance,state 0}
@@ -444,17 +508,17 @@ are the devices whose states need to be backed up, and recovered during
 a restart of THC. Instead of providing as arguments multiple devices
 this command can also be executed once per device.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |\<Device>, [\<Device>, ...]|List of devices whose states has to be backed up
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  DefineRecoveryDeviceStates Surveillance,state

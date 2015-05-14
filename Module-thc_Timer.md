@@ -15,12 +15,12 @@ after a restart of THC.
 ***
 ### Proc: thc_Timer::Define
 
-Registers a new timer task. A timer task allows controlling a device's
+Registers a new timer task. A timer task allows controlling a device
 state at a certain time and in a certain interval.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |\<Time>|    Timer time. Absolute and relative time definitions are accepted. Supported formats: See the -time argument of \<DefineJob>.
 |\<Device>|  Device that will be controlled
@@ -28,11 +28,11 @@ state at a certain time and in a certain interval.
 |[\<Repeat>]|Task repetition. Absolute time definitions are accepted. No repetition will be performed if set to "". Supported formats: See the -repeat argument of \<DefineJob>.
 |[\<Description>]|Timer description (for logging purposes).
 
-##### Returns
+##### Return
 
 Timer job identifier
 
-##### Examples
+##### Example
 
 ```
  thc_Timer::Define "2015-01-06 08:30" Surveillance,state Off 7d
@@ -41,7 +41,7 @@ Timer job identifier
  -> timer1
 ```
 
-##### See also
+##### See als
 
 [thc_Timer::Delete], [thc_Timer::List]
 
@@ -50,24 +50,24 @@ Timer job identifier
 
 Delete one or multiple timer tasks.
 
-##### Parameters
+##### Parameter
 
-|Parameters|Description
+|Parameter|Description
 |--:|---
 |TaskTag|Jobs specified by its tags. This argument can be repeated to delete multiple jobs. The 'timer' prefix can be omitted.
 
-##### Returns
+##### Return
 
 \-
 
-##### Examples
+##### Example
 
 ```
  thc_Timer::Delete timer15 timer7
  thc_Timer::Delete 15 7
 ```
 
-##### See also
+##### See als
 
 [thc_Timer::Define], [thc_Timer::List]
 
@@ -76,8 +76,7 @@ Delete one or multiple timer tasks.
 
 List all active timer tasks. The returned result is a list of timer
 task definitions. Each timer task definition itself is a list composed
-
-##### by the following elements
+by the following elements:
 
 * Task identifier
 * Next execution time
@@ -86,15 +85,15 @@ task definitions. Each timer task definition itself is a list composed
 * Repetition
 * Description
 
-##### Parameters
+##### Parameter
 
 \-
 
-##### Returns
+##### Return
 
 Timer task list
 
-##### Examples
+##### Example
 
 ```
  thc_Timer::List
@@ -104,7 +103,7 @@ Timer task list
             {Timer 3: Surveillance,state Off @ 2015-01-06 09:30, rep='1h'}}
 ```
 
-##### See also
+##### See als
 
 [thc_Timer::Define], [thc_Timer::Delete]
 
