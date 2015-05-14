@@ -89,23 +89,23 @@ z-Way server is accessible, and loads then the THC extension to the z-Way
 JavaScript interpreter.
 Init needs to be called before any z-Way devices are declared.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |URL|Full qualified URL to access the z-Way server. The provided URL needs to be composed by the 'http://' prefix, the IP address as well as the port.
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  thc_zWay::Init "http://192.168.1.21:8083"
 ```
 
-##### See als
+##### See also
 
 [z-Way device definitions]
 

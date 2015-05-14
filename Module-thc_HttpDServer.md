@@ -50,17 +50,17 @@ Start the HTTP server. This command starts an HTTP server at the
 specified port. It accepts Tcl commands and scripts, evaluates them,
 and returns the result.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |port|HTTP port
 
-##### Return
+##### Returns
 
 HTTP server socket identifier
 
-##### Example
+##### Examples
 
 ```
  thc_HttpDServer::Start 8085
@@ -71,11 +71,11 @@ HTTP server socket identifier
 
 Closes a running HTTP server.
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  thc_HttpDServer::Stop

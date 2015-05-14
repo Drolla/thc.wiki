@@ -18,9 +18,9 @@ after a restart of THC.
 Registers a new timer task. A timer task allows controlling a device
 state at a certain time and in a certain interval.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |\<Time>|    Timer time. Absolute and relative time definitions are accepted. Supported formats: See the -time argument of \<DefineJob>.
 |\<Device>|  Device that will be controlled
@@ -28,11 +28,11 @@ state at a certain time and in a certain interval.
 |[\<Repeat>]|Task repetition. Absolute time definitions are accepted. No repetition will be performed if set to "". Supported formats: See the -repeat argument of \<DefineJob>.
 |[\<Description>]|Timer description (for logging purposes).
 
-##### Return
+##### Returns
 
 Timer job identifier
 
-##### Example
+##### Examples
 
 ```
  thc_Timer::Define "2015-01-06 08:30" Surveillance,state Off 7d
@@ -41,7 +41,7 @@ Timer job identifier
  -> timer1
 ```
 
-##### See als
+##### See also
 
 [thc_Timer::Delete], [thc_Timer::List]
 
@@ -50,24 +50,24 @@ Timer job identifier
 
 Delete one or multiple timer tasks.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |TaskTag|Jobs specified by its tags. This argument can be repeated to delete multiple jobs. The 'timer' prefix can be omitted.
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  thc_Timer::Delete timer15 timer7
  thc_Timer::Delete 15 7
 ```
 
-##### See als
+##### See also
 
 [thc_Timer::Define], [thc_Timer::List]
 
@@ -85,15 +85,15 @@ by the following elements:
 * Repetition
 * Description
 
-##### Parameter
+##### Parameters
 
 \-
 
-##### Return
+##### Returns
 
 Timer task list
 
-##### Example
+##### Examples
 
 ```
  thc_Timer::List
@@ -103,7 +103,7 @@ Timer task list
             {Timer 3: Surveillance,state Off @ 2015-01-06 09:30, rep='1h'}}
 ```
 
-##### See als
+##### See also
 
 [thc_Timer::Define], [thc_Timer::Delete]
 

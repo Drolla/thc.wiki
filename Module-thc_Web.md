@@ -19,17 +19,17 @@ if necessary (see [Web server API]).
 Starts the HTTP server. This command starts an HTTP web server at the
 specified port.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |port|HTTP port
 
-##### Return
+##### Returns
 
 HTTP server socket identifier
 
-##### Example
+##### Examples
 
 ```
  thc_Web::Start 8087
@@ -40,11 +40,11 @@ HTTP server socket identifier
 
 Closes a running HTTP web server.
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  thc_Web::Stop

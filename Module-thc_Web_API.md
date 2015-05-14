@@ -68,15 +68,15 @@ list are the device identifiers. The values are sub lists composed
 by device attribute names and values. The following attributes are
 provided: 'name', 'type', 'group', 'format'.
 
-##### Parameter
+##### Parameters
 
 \-
 
-##### Return
+##### Returns
 
 Device information in JSON format
 
-##### Examples (HTTP get request
+##### Examples (HTTP get request)
 
 ```
  http://localhost:8080/api/GetDeviceInfo
@@ -98,15 +98,15 @@ waits on a change of a device state (event) and returns then the new
 device states in the JSON format. This returned list contains pairs of
 device identifiers and device states.
 
-##### Parameter
+##### Parameters
 
 \-
 
-##### Return
+##### Returns
 
 Device states in the JSON format
 
-##### Examples (HTTP get request
+##### Examples (HTTP get request)
 
 ```
  http://localhost:8080/api/GetDeviceStatesAfterEvent
@@ -121,15 +121,15 @@ Returns device states. GetDeviceStatesAfterEvent returns then the
 current device states in the JSON format. This returned list contains
 pairs of device identifiers and device states.
 
-##### Parameter
+##### Parameters
 
 \-
 
-##### Return
+##### Returns
 
 Device states in the JSON format
 
-##### Examples (HTTP get request
+##### Examples (HTTP get request)
 
 ```
  http://localhost:8080/api/GetDeviceStates
@@ -143,18 +143,18 @@ Device states in the JSON format
 Set device states. SetDeviceState sets the states of a list of devices
 accordantly to a specified level.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |DeviceId|Device identifier
 |NewState|New state
 
-##### Return
+##### Returns
 
 Device states in the JSON format
 
-##### Examples (HTTP and jQuery get requests
+##### Examples (HTTP and jQuery get requests)
 
 ```
  http://localhost:8080/api/SetDeviceState Light1stFloor_state 1
@@ -169,17 +169,17 @@ Device states in the JSON format
 Get device data. GetDeviceData returns the data attached to a device,
 usually stored in an external file.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |DeviceId|Device identifier
 
-##### Return
+##### Returns
 
 Binary device data
 
-##### Examples (HTTP and jQuery get requests
+##### Examples (HTTP and jQuery get requests)
 
 ```
  http://localhost:8080/api/GetDeviceData Battery,1day

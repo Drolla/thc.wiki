@@ -30,19 +30,19 @@ needs fit exactly the set and order of the defined devices. To add in
 this situation new devices or to change the order of the defined
 devices the existing database needs to be deleted manually.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |-file \<RrdFile>|The name of the RRD database file to open or to create
 |-step \<Step>|Specifies the base interval in seconds with which data will be fed into the RRD. This argument corresponds to the --start parameter of the 'rrdcreate' RRD library command.
 |-rra {StepS NbrRow}|Specifies a round robin archive for MAX and AVERAGE values. The two provided elements of the list specify the step time (in seconds) and the number of rows.
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 The following example opens or creates an RRD database that contains
 3 MAX and AVERAGE archives :
@@ -68,7 +68,7 @@ This example runs the following command under the hood :
     RRA:MAX:0.5:60:8592 RRA:AVERAGE:0.5:60:8592
 ```
 
-##### See als
+##### See also
 
 [thc_Rrd::Log], [thc_Rrd::Graph],
 [rrdcreate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html]
@@ -85,17 +85,17 @@ instead of the instantaneous state. The sticky states has usually to
 be cleared with [ResetStickyStates] after having logged them by
 thc_Rrd::Log.
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  thc_Rrd::Log; ResetStickyStates
 ```
 
-##### See als
+##### See also
 
 [thc_Rrd::Open], [thc_Rrd::Graph], [ResetStickyStates],
 [rrdupdate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html]
@@ -119,20 +119,20 @@ GetDeviceCommand array variable.
 By specifying a dummy device the generated images can be displayed on
 the website (see [DefineDevice]).
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |-file \<PictureFile>|The name and path of the graph file to generate. It is recommended to end this in .png, .svg or .eps.
 |-type binary\|analog|Specifies the type of the plotted values. Analog values (default) are plotted overlaying. Digital values are plotted stacked.
 |-rrd_arguments \<RrdGraphOptions>|The options provided in this list are directly forwarded to the rrdgraph command. For details consult the rrdgraph documentation.
 |\<Device> \<Device> ...|List of devices to plot. A device can be specified by a 2 element list. The first element is in this case the device name, and the second element a scale RPN expression (see references)
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 Plot of binary device states:
 
@@ -189,7 +189,7 @@ Display the generated image in the website: Use a dummy device :
        -type image -data $::LogDir/thc_bat.png
 ```
 
-##### See als
+##### See also
 
 [thc_Rrd::Open], [thc_Rrd::Log],
 [rrdgraph  documentation at http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html],

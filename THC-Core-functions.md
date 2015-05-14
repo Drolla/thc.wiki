@@ -37,18 +37,18 @@ beginning of the THC startup, some information will always be sent
 to the standard output, before the new log destination is specified
 inside the configuration file.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |\<LogFile>|Log file name. If the provided log file 'LogFile' is an empty string ('') or 'stdout', the log stream is routed to stdout
 |[\<LogLevel>]|Log level, default: 2
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  DefineLog stdout 1
@@ -58,7 +58,7 @@ inside the configuration file.
  DefineLog "/var/thc/thc_server.log"
 ```
 
-##### See als
+##### See also
 
 [Log]
 
@@ -67,24 +67,24 @@ inside the configuration file.
 
 Log a message.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |\<Text>|Text to log, command, variable and backslash substitution will be performed in the context of the calling scope.
 |[\<Level>]|Log level, default: 3
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  Log {Switch light on: $Device} 2
 ```
 
-##### See als
+##### See also
 
 [DefineLog]
 
@@ -120,9 +120,9 @@ modules. But dummy devices are devices shown by the web access. They
 allow adding to the website non state based elements like links,
 images, etc.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |\<Device>|Device identifier
 |[-get \<GetCommandDefinition>]|'Get' command specification
@@ -138,11 +138,11 @@ images, etc.
 |[-format \<Format>]|Value format, default: %s (used by the modules: thc_Web)
 |[-data \<Data>]    |Associated data information (used by the modules: thc_Web)
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  ### Devices linked to a physical target ###
@@ -164,7 +164,7 @@ images, etc.
        -type image -data $::LogDir/thc_env_1d.png
 ```
 
-##### See als
+##### See also
 
 [Update], [Set], [ResetStickyStates]
 
@@ -179,23 +179,23 @@ Update has usually not to be called by a user script, since it is
 automatically called for each device in the device specific update
 interval.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |\<DeviceList>|Device list
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  Update {LightCorridor,state Siren,state}
 ```
 
-##### See als
+##### See also
 
 [Set]
 
@@ -206,24 +206,24 @@ Set device state. This command sets the state for one or multiple
 devices. The updated effective states will be stored immediately inside
 the *NextState* array variable.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |\<DeviceList>|Device list
 |\<NewState>|New state
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  Set {LightCorridor,state LightCave,state} 1
 ```
 
-##### See als
+##### See also
 
 [Update]
 
@@ -232,17 +232,17 @@ the *NextState* array variable.
 
 Reset sticky states. Performs a reset of the registered sticky states.
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  ResetStickyStates
 ```
 
-##### See als
+##### See also
 
 [DefineDevice]
 
@@ -256,9 +256,9 @@ The following commands allow defining and deleting jobs.
 Registers a new job. A job is a command sequence that is executed
 either at a certain moment or in a certain interval.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |[-tag \<Tag>]|8-character tag. A long string is reduced to 8 characters. Default: 'j\<JobCounter>'
 |[-time \<Time>]|Job execution time. Absolute and relative time definitions are accepted (see 'Time definitions'). Default: "+0" (immediate execution)
@@ -269,15 +269,15 @@ either at a certain moment or in a certain interval.
 |[-description \<Description>]|Job description for logging purposes.
 |\<Command>|Command sequence that is executed at the top-level in the global namespace.
 
-##### Return
+##### Returns
 
 \-
 
-##### Time definition
+##### Time definitions
 
 DefineJob accepts the following time definition formats :
 
-|Time definition|Description
+|Time definitions|Description
 |--:|---
 |\<integer>|The provided integer value is interpreted as number of seconds from the epoch time. This is the native manner Tcl handles time, e.g. 'clock scan' returns the time in this format. Examples: 1428751103 (this corresponds to: Apr 11 13:18:23 CEST 2015)
 |[\<h>h][\<m>m][\<s>s]|Specification of a day time in hours, minutes and seconds. Each unit can be omitted if its attributed value is 0. A value can have one or multiple digits (e.g. '5' or '05'). If the provided time is in the past in the current day the corresponding time in the next day is selected. Examples: 01h, 02h35m, 03h74m12s, 09M01D01h, 05W01h30m
@@ -289,18 +289,18 @@ time is moved to the next interval occurrence (see also 'Interval updates').
 Otherwise the defined job will be executed immediately during the next
 heartbeat.
 
-##### Interval definitions (also used for relative time definitions
+##### Interval definitions (also used for relative time definitions)
 
 DefineJob accepts the following interval and relative time definition
 formats :
 
-|Interval definitions (also used for relative time definitions|Description
+|Interval definitions (also used for relative time definitions)|Description
 |--:|---
 |\<integer>|The interval corresponds to the provided integer value in seconds. The value '0' corresponds to the heartbeat period (e.g. the job is executed each heartbeat). Examples: 0, 1, 60, 360
 |[\<Y>Y][\<M>M][\<W>W][\<D>D][\<h>h][\<m>m][\<s>s]|Time interval defined in years, months, weeks, days, hours, minutes and seconds. Each unit can be omitted if its attributed value is 0. A value can have one or multiple digits. Examples: 1D, 1M, 2W, 1D15h, 01h, 02h35m, 03h74m12s, 09M01D01h, 05W01h30m
 |\<'Clock add' string>|Time increment definition list accepted by the Tcl command 'clock add'. Examples: {1 minutes}, {1 days}, {1 hours 30 minutes}
 
-##### Interval update arithmeti
+##### Interval update arithmetic
 
 Interval updates are performed by respecting if necessary months lengths
 and daylight saving time changes. The updates follow the following rules:
@@ -326,7 +326,7 @@ day as the original occurrence.
 If a day doesn't exist (e.g. Feb 31) the last existing day is
 selected (e.g. Feb 28).
 
-##### Example
+##### Examples
 
 ```
  # Some definitions
@@ -369,7 +369,7 @@ selected (e.g. Feb 28).
  }
 ```
 
-##### See als
+##### See also
 
 [KillJob]
 
@@ -378,23 +378,23 @@ selected (e.g. Feb 28).
 
 Kill one or multiple jobs.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |\<JobTag>|Jobs specified via its tags. This argument can be repeated to kill multiple jobs.
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  KillJob AlarmOn AlrtMail SirenOff LightOff RdmLight
 ```
 
-##### See als
+##### See also
 
 [DefineJob]
 
@@ -407,17 +407,17 @@ Performs a HTTP POST transaction. GetUrl performs multiple trials
 if a transaction has a timeout. Special URL characters are correctly
 encoded.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |\<URL>|Uniform resource locator/web address
 
-##### Return
+##### Returns
 
 Data returned from the HTTP POST transaction
 
-##### Example
+##### Examples
 
 ```
  GetUrl "http://ipecho.net/plain"
@@ -432,11 +432,11 @@ Data returned from the HTTP POST transaction
 Assert a condition. This procedure assert that a condition is
 satisfied. If the provided condition is not true an error is raised.
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  Assert {$Value\<=1.0} "Define: The maximum allowed value is 1.0"
@@ -458,17 +458,17 @@ with [DefineRecoveryCommand].
 Defines the recovery file. This file needs to
 be specified before a recovery command or device is defined.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |\<RecoverFile>|Recovery file that stores the device states
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  ConfigureRecoveryFile "/var/thc/thc_server.state"
@@ -482,18 +482,18 @@ recovery file that is executed if THC restarts. Variables can be
 recovered by using 'set' as command.
 command.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |\<RecoveryId>|Recovery identifier
 |[Command]|Recovery command. If omitted a previously defined recovery command will be deleted from the recovery file.
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  DefineRecoveryCommand DeviceState {Set Surveillance,state 0}
@@ -508,17 +508,17 @@ are the devices whose states need to be backed up, and recovered during
 a restart of THC. Instead of providing as arguments multiple devices
 this command can also be executed once per device.
 
-##### Parameter
+##### Parameters
 
-|Parameter|Description
+|Parameters|Description
 |--:|---
 |\<Device>, [\<Device>, ...]|List of devices whose states has to be backed up
 
-##### Return
+##### Returns
 
 \-
 
-##### Example
+##### Examples
 
 ```
  DefineRecoveryDeviceStates Surveillance,state
