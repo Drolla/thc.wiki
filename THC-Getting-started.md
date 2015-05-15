@@ -13,11 +13,11 @@ To use the mail alert module, the Unix 'mail' command needs to be available.
 
 ## Installing THC
 
-The full THC package should be stored at a location from where the THC program can be executed. On Unix derived systems this may be /opt, but it can also be another location. The THC main program (bin/thc.tcl) needs to be executable (e.g. Unix: chmod 775 bin/thc.tcl).
+The full THC package should be stored at a location from where the THC program can be executed. On Unix derived systems this may be /opt, but it can also be another location. The THC main program (bin/thc.tcl) needs to be executable (e.g. Run on Unix: _chmod 775 bin/thc.tcl_).
 
 On Unix derived systems THC can be configured as service to start it automatically each time the system boots.
 
-See also: [THC installation on a Raspberry]
+See also: [Target Raspberry installation]
 
 ## Configuring THC
 
@@ -129,6 +129,6 @@ If you started a web server you can now open in your preferred web browser the T
 [DefineDevice]: DefineDevice
 [DefineJob]: DefineJob
 [DefineLog]: DefineLog
-[THC installation on a Raspberry]: THC installation on a Raspberry
+[Target Raspberry installation]: Target-Raspberry-installation
 [THC-Basics]: THC-Basics
 [thc_zWay::Init]: thc_zWay::Init
