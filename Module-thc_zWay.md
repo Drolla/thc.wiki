@@ -1,5 +1,3 @@
-
-
 # z-Way/Razberry interface
 
 ## Setup, configuration and initialization
@@ -40,7 +38,7 @@ z-Way devices are defined with the global [DefineDevice] command. The
 way:
 
 ```
- {thc_zWay {[zWaveCommandGroup] [DeviceIdentifyer]}}
+ {thc_zWay {[zWaveCommandGroup] \<DeviceIdentifyer>}}
 ```
 
 The device identifier is provided by the z-Way configuration utility. The
@@ -115,8 +113,8 @@ JavaScript z-Way extension used by THC. The thc_zWay module loads loads
 an extension to the z-Way server which provides additional functions
 accessible via the z-Way HTTP interface.
 
-[DefineDevice]: DefineDevice
+[DefineDevice]: THC-Core-functions#proc-definedevice
 [Get]: Get
-[Set]: Set
-[thc_zWay::Init]: thc_zWay::Init
-[z-Way device definitions]: z-Way device definitions
+[Set]: THC-Core-functions#proc-set
+[thc_zWay::Init]: #proc-thc_zwayinit
+[z-Way device definitions]: #z-way-device-definitions

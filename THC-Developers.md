@@ -1,4 +1,3 @@
-
 # Developer information
 
 This page provides information for developers that write THC modules or that
@@ -11,11 +10,11 @@ Modules that have multiple files should have a dedicated sub-folder that is
 placed inside *modules*.
 
 For that modules are automatically loaded during initialization, the module
-Tcl names has to follow the following name convention: thc_[ModuleName].tcl.
+Tcl names has to follow the following name convention: thc_\<ModuleName>.tcl.
 The name of dedicated module sub-directories need to follow the following
-convention: thc_[ModuleName].
+convention: thc_\<ModuleName>.
 
-Modules should use their dedicated namespace thc_[ModuleName]. Target interface
+Modules should use their dedicated namespace thc_\<ModuleName>. Target interface
 modules allow accessing devices of a specific target via the following standard
 functions:
 
@@ -86,6 +85,5 @@ list of 'set' command specifications:
  thc_zWay::Set {"SwitchBinary 8.1" "SwitchBinary 9.2"} 1
 ```
 
-[DefineDevice]: DefineDevice
-[ModuleName]: ModuleName
-[Set]: Set
+[DefineDevice]: THC-Core-functions#proc-definedevice
+[Set]: THC-Core-functions#proc-set

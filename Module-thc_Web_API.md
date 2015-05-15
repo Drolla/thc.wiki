@@ -1,5 +1,3 @@
-
-
 # Web server API
 
 Both components of the [Web interface], the web server as well as the web
@@ -233,6 +231,6 @@ thc_Web::HttpdMimeType. Example:
 
 : set thc_Web::HttpdMimeType(.mp4) "audio/mp4"
 
-[Web interface]: Web interface
-[Web server command set extension]: Web server command set extension
-[Web server commands]: Web server commands
+[Web interface]: Module-thc_Web#web-interface
+[Web server command set extension]: #web-server-command-set-extension
+[Web server commands]: #web-server-commands

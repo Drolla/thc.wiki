@@ -1,4 +1,3 @@
-
 # THC installation on a Raspberry
 
 These are the instruction about the the THC installation on a Raspberry running

@@ -1,5 +1,3 @@
-
-
 # Status logging and graph generation
 
 ## Introduction
@@ -71,7 +69,7 @@ This example runs the following command under the hood :
 ##### See also
 
 [thc_Rrd::Log], [thc_Rrd::Graph],
-[rrdcreate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html]
+RrdCreate documentation on [http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html]
 
 ***
 ### Proc: thc_Rrd::Log
@@ -98,7 +96,7 @@ thc_Rrd::Log.
 ##### See also
 
 [thc_Rrd::Open], [thc_Rrd::Graph], [ResetStickyStates],
-[rrdupdate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html]
+RrdUpdate documentation on [http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html]
 
 ***
 ### Proc: thc_Rrd::Graph
@@ -192,15 +190,15 @@ Display the generated image in the website: Use a dummy device :
 ##### See also
 
 [thc_Rrd::Open], [thc_Rrd::Log],
-[rrdgraph  documentation at http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html],
-[rrd rpn documentation at http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html]
+RrdGraph  documentation on [http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html],
+Rrd RPN documentation on [http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html]
 
-[DefineDevice]: DefineDevice
-[ResetStickyStates]: ResetStickyStates
-[rrd rpn documentation at http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html]: rrd rpn documentation at http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html
-[rrdcreate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html]: rrdcreate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html
-[rrdgraph  documentation at http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html]: rrdgraph  documentation at http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html
-[rrdupdate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html]: rrdupdate documentation at http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html
-[thc_Rrd::Graph]: thc_Rrd::Graph
-[thc_Rrd::Log]: thc_Rrd::Log
-[thc_Rrd::Open]: thc_Rrd::Open
+[DefineDevice]: THC-Core-functions#proc-definedevice
+[ResetStickyStates]: THC-Core-functions#proc-resetstickystates
+[http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html]: http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html
+[http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html]: http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html
+[http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html]: http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html
+[http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html]: http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html
+[thc_Rrd::Graph]: #proc-thc_rrdgraph
+[thc_Rrd::Log]: #proc-thc_rrdlog
+[thc_Rrd::Open]: #proc-thc_rrdopen

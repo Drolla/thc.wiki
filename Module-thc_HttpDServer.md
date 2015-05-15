@@ -1,5 +1,3 @@
-
-
 # HTTP debug server
 
 This module provides a tiny HTTP server that allows taking control over the
@@ -81,4 +79,4 @@ Closes a running HTTP server.
  thc_HttpDServer::Stop
 ```
 
-[thc_HttpDServer::Start]: thc_HttpDServer::Start
+[thc_HttpDServer::Start]: #proc-thc_httpdserverstart

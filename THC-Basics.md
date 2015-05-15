@@ -1,9 +1,8 @@
-
 # THC - Basics
 
 ## Main control loop
 
-Once THC completed the setup tasks it enter forever into the main control loop.
+Once THC completed the setup phase it enter forever into the main control loop.
 In an interval defined by *HeartBeatMS* the following sequence is executed:
 
 * The device states and device events are updated
@@ -68,5 +67,5 @@ the instantaneous state, for devices that have a sticky state. Example:
     ResetStickyStates }
 ```
 
-[DefineDevice]: DefineDevice
-[thc_Rrd::Log]: thc_Rrd::Log
+[DefineDevice]: THC-Core-functions#proc-definedevice
+[thc_Rrd::Log]: Module-thc_Rrd#proc-thc_rrdlog

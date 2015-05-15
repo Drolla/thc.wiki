@@ -1,5 +1,3 @@
-
-
 # OpenWeatherMap
 
 ## Introduction and setup
@@ -25,7 +23,9 @@ The following current weather parameters are available :
 The definition of an OpenWeatherMap devices requires the declaration of the
 'get' command, using the following syntax:
 
-: {thc_OpenWeatherMap {[Location] [WeatherParameter]}}
+```
+ {thc_OpenWeatherMap {[Location] \<WeatherParameter>}}
+```
 
 ##### Examples
 
@@ -34,5 +34,3 @@ The definition of an OpenWeatherMap devices requires the declaration of the
     -name Bern -group Environment -format "%sC" -range {-30 50} -update 10m \
     -get {thc_OpenWeatherMap {"Bern,ch" "temp"}}
 
-[Location]: Location
-[WeatherParameter]: WeatherParameter

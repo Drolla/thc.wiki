@@ -1,5 +1,3 @@
-
-
 # THC RRD database manipulation utility
 
 RrdManip.tcl allows manipulating Rrd databases used by THC. It requires that
@@ -15,20 +13,20 @@ have execution privileges to run it.
 ```
 
 ```
- RrdManip.tcl add    [RrdDatabaseFile] [Device1] [Device2] ...
+ RrdManip.tcl add    [RrdDatabaseFile] \<Device1> [Device2] ...
 ```
 
 ```
- RrdManip.tcl rename [RrdDatabaseFile] [Device1OldName] [Device1NewName] \
-                                       [Device2OldName] [Device2NewName] ...
+ RrdManip.tcl rename [RrdDatabaseFile] \<Device1OldName> [Device1NewName] \
+                                       [Device2OldName] \<Device2NewName> ...
 ```
 
 ```
- RrdManip.tcl remove [RrdDatabaseFile] [Device1] [Device2] ...
+ RrdManip.tcl remove [RrdDatabaseFile] \<Device1> [Device2] ...
 ```
 
 ```
- RrdManip.tcl modif [RrdDatabaseFile] [Device] [Expression]
+ RrdManip.tcl modif [RrdDatabaseFile] \<Device> [Expression]
  (the expression has to refer the original value with '$Value')
 ```
 

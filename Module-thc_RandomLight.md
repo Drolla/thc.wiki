@@ -1,5 +1,3 @@
-
-
 # Random light control
 
 ***
@@ -95,5 +93,5 @@ following variables need to be defined for the sun time calculation:
 
 [thc_RandomLight::Define]
 
-[thc_RandomLight::Control]: thc_RandomLight::Control
-[thc_RandomLight::Define]: thc_RandomLight::Define
+[thc_RandomLight::Control]: #proc-thc_randomlightcontrol
+[thc_RandomLight::Define]: #proc-thc_randomlightdefine

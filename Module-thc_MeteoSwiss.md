@@ -1,5 +1,3 @@
-
-
 # MeteoSwiss
 
 ## Introduction and setup
@@ -23,7 +21,9 @@ The following current weather parameters are available :
 The definition of an MeteoSwiss devices requires the declaration of the
 'get' command, using the following syntax:
 
-: {thc_MeteoSwiss {[LocationAbbreviation] [WeatherParameter]}}
+```
+ {thc_MeteoSwiss {[LocationAbbreviation] \<WeatherParameter>}}
+```
 
 ##### Examples
 
@@ -32,5 +32,3 @@ The definition of an MeteoSwiss devices requires the declaration of the
     -name Bern -group Environment -format "%sC" -range {-30 50} -update 10m \
     -get {thc_MeteoSwiss {"BER" "temperature"}}
 
-[LocationAbbreviation]: LocationAbbreviation
-[WeatherParameter]: WeatherParameter

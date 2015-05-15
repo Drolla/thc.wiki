@@ -1,5 +1,3 @@
-
-
 # THC - Core functions
 
 ## Introduction
@@ -203,8 +201,10 @@ interval.
 ### Proc: Set
 
 Set device state. This command sets the state for one or multiple
-devices. The updated effective states will be stored immediately inside
-the *NextState* array variable.
+devices. The updated effective states will be stored inside
+the *NextState* array variable. The state change will be applied
+beginning of the next heartbeat cycle (e.g. the *State* array
+variable will be updated).
 
 ##### Parameters
 
@@ -524,14 +524,14 @@ this command can also be executed once per device.
  DefineRecoveryDeviceStates Surveillance,state
 ```
 
-[ConfigureRecoveryFile]: ConfigureRecoveryFile
-[DefineDevice]: DefineDevice
-[DefineJob]: DefineJob
-[DefineLog]: DefineLog
-[DefineRecoveryCommand]: DefineRecoveryCommand
-[DefineRecoveryDeviceStates]: DefineRecoveryDeviceStates
-[KillJob]: KillJob
-[Log]: Log
-[ResetStickyStates]: ResetStickyStates
-[Set]: Set
-[Update]: Update
+[ConfigureRecoveryFile]: #proc-configurerecoveryfile
+[DefineDevice]: #proc-definedevice
+[DefineJob]: #proc-definejob
+[DefineLog]: #proc-definelog
+[DefineRecoveryCommand]: #proc-definerecoverycommand
+[DefineRecoveryDeviceStates]: #proc-definerecoverydevicestates
+[KillJob]: #proc-killjob
+[Log]: #proc-log
+[ResetStickyStates]: #proc-resetstickystates
+[Set]: #proc-set
+[Update]: #proc-update

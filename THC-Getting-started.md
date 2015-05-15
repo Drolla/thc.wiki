@@ -1,11 +1,10 @@
-
 # THC - Getting started
 
-This document provides instructions for the installation and configuration of THC on your own computer.
+This document provides instructions for the installation and configuration of THC on your computer.
 
 ## Requirements
 
-THC requires that Tcl 8.5 or above is installed on the target system. The TK extension is not required to run THC.
+THC requires that Tcl 8.5 or above is installed on the target system. The Tk extension is not required to run THC.
 
 To log device states and to plot graphs either the standalone RRD tools or the RRD package for Tcl needs to be installed.
 
@@ -13,7 +12,7 @@ To use the mail alert module, the Unix 'mail' command needs to be available.
 
 ## Installing THC
 
-The full THC package should be stored at a location from where the THC program can be executed. On Unix derived systems this may be /opt, but it can also be another location. The THC main program (bin/thc.tcl) needs to be executable (e.g. Unix: chmod 775 bin/thc.tcl).
+The full THC package should be stored at a location from where the THC program can be executed. On Unix derived systems this may be /opt, but it can also be another location. The THC main program (bin/thc.tcl) needs to be executable (e.g. Run on Unix: _chmod 775 bin/thc.tcl_).
 
 On Unix derived systems THC can be configured as service to start it automatically each time the system boots.
 
@@ -74,18 +73,17 @@ THC requires the configuration file *config.tcl* that is usually stored inside t
 * Automation tasks/jobs definitions (see [DefineJob])
 
 ```
- DefineJob -tag Surv -description "Surveillance" {
-    if {$Event(Surveillance,state)==1} {
-       Set {Sirene,state LightSalon,state} 1
-       Log "Alarm on" 1
-       DefineJob -tag SirenOff -description "Stop the alarm siren" -time +3m {
-          Set Sirene,state 0
-          Log "Alarm siren stopped" 1
-       }
-       DefineJob -tag LightOff -description "Switch off the alarm lights" -time +45m {
-          Set LightSalon,state 0
-          Log "Alarm lights turned off" 1
-       }
+ DefineJob -tag Surv -description "Alarm detection" \
+           -condition {$Event(Alarm,state)==1} {
+    Set {Sirene,state LightSalon,state} 1
+    Log "Alarm on" 1
+    DefineJob -tag SirenOff -description "Stop the alarm siren" -time +3m {
+       Set Sirene,state 0
+       Log "Alarm siren stopped" 1
+    }
+    DefineJob -tag LightOff -description "Switch off the alarm lights" -time +45m {
+       Set LightSalon,state 0
+       Log "Alarm lights turned off" 1
     }
 ```
 
@@ -99,10 +97,10 @@ Make sure the THC main program is executable (on Unix like systems). If the Tcl 
  [THC_ROOT_DIR]/bin/thc.tcl [Options]
 ```
 
-Otherwise mention explicitly the Tcl interpreter command :
+Otherwise mention in the command line explicitly the Tcl interpreter command :
 
 ```
- [TclInterpreter] [THC_ROOT_DIR]/bin/thc.tcl [Options]
+ [TclInterpreter] \<THC_ROOT_DIR>/bin/thc.tcl [Options]
 ```
 
 The options have to be pairs of THC internal variable names prefixed with '-' and the corresponding variable initialization values. The following variables may be changed :
@@ -120,15 +118,15 @@ Example :
 
 ## Go test THC!
 
-If you started a web server you can now open in your preferred web browser the THC website. The default web interface should be compatible with any newer browsers. To point your browser to the THC website, enter as URL :
+If you started in your configuration file a web server you can now open in your preferred web browser the THC website. The default web interface should be compatible with any newer browsers. To point your browser to the THC website, enter as URL :
 
 ```
- http://[ThcInstallHost]:[ThcPort]
+ http://[ThcInstallHost]:\<ThcPort>
 ```
 
-[DefineDevice]: DefineDevice
-[DefineJob]: DefineJob
-[DefineLog]: DefineLog
-[THC installation on a Raspberry]: THC installation on a Raspberry
+[DefineDevice]: THC-Core-functions#proc-definedevice
+[DefineJob]: THC-Core-functions#proc-definejob
+[DefineLog]: THC-Core-functions#proc-definelog
+[THC installation on a Raspberry]: Target-Raspberry-installation#thc-installation-on-a-raspberry
 [THC-Basics]: THC-Basics
-[thc_zWay::Init]: thc_zWay::Init
+[thc_zWay::Init]: Module-thc_zWay#proc-thc_zwayinit

@@ -1,5 +1,3 @@
-
-
 # Job timer
 
 ## Introduction
@@ -107,8 +105,8 @@ Timer task list
 
 [thc_Timer::Define], [thc_Timer::Delete]
 
-[ConfigureRecoveryFile]: ConfigureRecoveryFile
-[Web interface]: Web interface
-[thc_Timer::Define]: thc_Timer::Define
-[thc_Timer::Delete]: thc_Timer::Delete
-[thc_Timer::List]: thc_Timer::List
+[ConfigureRecoveryFile]: THC-Core-functions#proc-configurerecoveryfile
+[Web interface]: Module-thc_Web#web-interface
+[thc_Timer::Define]: #proc-thc_timerdefine
+[thc_Timer::Delete]: #proc-thc_timerdelete
+[thc_Timer::List]: #proc-thc_timerlist
