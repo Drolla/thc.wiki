@@ -10,21 +10,8 @@ The web server provided by the module [Web interface] responds to *get*
 requests. It return either files or results from the commands provided
 by the _thc_Web::API_ namespace.
 
-* File requests: The URL has to point to an existing file inside the web
-
-home directory 'modules/thc_Web/www_simple/'. The master HTML file *index.html*
-will be returned if the URL is an empty string. If 'gzip' encoding is
-accepted, and an equivalent compressed file with the ending '.gz' is
-available, this compressed file will be returned.
-
-* Command requests: If an URL starts with /api/ the tail string will be
-
-considered as command that will be executed and whose result will be
-returned. Command and arguments have to be separated by spaces (Tcl
-syntax). The web server support all commands that are part of the
-namespace _thc_Web::API_. An initial commands set is provided by this
-sub module (see [Web server commands]), but it can be extended if
-necessary (see [Web server command set extension]).
+* File requests: The URL has to point to an existing file inside the web home directory 'modules/thc_Web/www_simple/'. The master HTML file *index.html* will be returned if the URL is an empty string. If 'gzip' encoding is accepted, and an equivalent compressed file with the ending '.gz' is available, this compressed file will be returned.
+* Command requests: If an URL starts with /api/ the tail string will be considered as command that will be executed and whose result will be returned. Command and arguments have to be separated by spaces (Tcl syntax). The web server support all commands that are part of the namespace _thc_Web::API_. An initial commands set is provided by this sub module (see \<Web server commands>), but it can be extended if necessary (see \<Web server command set extension>).
 
 The following lines provides some command request examples.
 
