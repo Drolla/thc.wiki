@@ -127,7 +127,7 @@ If you started a web server you can now open in your preferred web browser the T
 ```
 
 [DefineDevice]: DefineDevice
-[DefineJob]: DefineJob
+[DefineJob]: THC-Core-functions
 [DefineLog]: DefineLog
 [Target Raspberry installation]: Target-Raspberry-installation
 [THC-Basics]: THC-Basics
