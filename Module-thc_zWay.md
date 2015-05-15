@@ -26,7 +26,7 @@ automation directory.
 *THC configuration (config.tcl)*
 
 - Initialize the interface with the [thc_zWay::Init] command
-- Declare the Z-Wave devices with [DefineDevice] (see [z-Way device definitions])
+- Declare the Z-Wave devices with [DefineDevice], see [z-Way device definitions]
 
 Once this setup is completed the declared Z-Wave devices are accessible via
 the global [Get] and [Set] commands.
@@ -78,6 +78,7 @@ provides some convenience command groups:
  DefineDevice MultiCave,temp     -get {thc_zWay "SensorMultilevel 23.0.1"} -update 1m
  DefineDevice MultiCave,hum      -get {thc_zWay "SensorMultilevel 23.0.5"} -update 1m
  DefineDevice MultiCave,battery  -get {thc_zWay "Battery 23"} -update 1h
+```
 
 ***
 ### Proc: thc_zWay::Init

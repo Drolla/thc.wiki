@@ -31,4 +31,5 @@ The definition of an MeteoSwiss devices requires the declaration of the
  DefineDevice Bern,temp \
     -name Bern -group Environment -format "%sC" -range {-30 50} -update 10m \
     -get {thc_MeteoSwiss {"BER" "temperature"}}
+```
 
