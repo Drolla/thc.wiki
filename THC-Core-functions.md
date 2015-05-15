@@ -12,7 +12,7 @@ These functions are completed with additional ones provided by modules.
 THC provides continuously information about ongoing activities activities,
 scheduled and executed jobs, and eventually encountered failures. The level
 of detail as well as the log destination is specified with the command
-[DefineLog]. The command [Log] is available to log a message. It is used by
+[DefineLog](#proc-definelog). The command [Log] is available to log a message. It is used by
 THC itself and by the provided extension modules, but it can also be used
 inside the user scripts and jobs.
 
