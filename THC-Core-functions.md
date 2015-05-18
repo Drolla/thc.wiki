@@ -254,7 +254,8 @@ The following commands allow defining and deleting jobs.
 ### Proc: DefineJob
 
 Registers a new job. A job is a command sequence that is executed
-either at a certain moment or in a certain interval.
+either at a certain moment or in a certain interval. If a job with
+the same tag already exists it will be replaced by the new job.
 
 ##### Parameters
 

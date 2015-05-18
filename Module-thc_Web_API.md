@@ -17,28 +17,28 @@ The following lines provides some command request examples.
 
 ##### Classic URL
 
-: 192.168.1.123/api/GetDeviceStates MyLight
-:
-: localhost/api/SetDeviceState MyLight 0
-:
-: 192.168.1.123/api/GetDeviceInfo
+```
+ 192.168.1.123/api/GetDeviceStates MyLight
+ localhost/api/SetDeviceState MyLight 0
+ 192.168.1.123/api/GetDeviceInfo
+```
 
 ##### Javascript/jQuery
 
-: $.get("/api/SetDeviceState "+DeviceId+" 0");
-:
-: $.getJSON('/api/GetDeviceInfo', function(DevicesInfo) {
-:    BuildGui(DevicesInfo);
-: });
-:
-: setInterval(function() {
-:    $.ajax({
-:       url: "/api/GetDeviceStates",
-:       success: function(data) {
-:          UpdateStates(data);
-:       },
-:       dataType: "json"});
-:    }, 2000);
+```
+ $.get("/api/SetDeviceState "+DeviceId+" 0");
+ $.getJSON('/api/GetDeviceInfo', function(DevicesInfo) {
+    BuildGui(DevicesInfo);
+ });
+ setInterval(function() {
+    $.ajax({
+       url: "/api/GetDeviceStates",
+       success: function(data) {
+          UpdateStates(data);
+       },
+       dataType: "json"});
+    }, 2000);
+```
 
 ## Web server commands
 
@@ -181,23 +181,27 @@ can for example be made inside the THC configuration file. The web server
 commands need to return a list with 2 elements; The first one is the HTTP
 response MIME type, the second one is the HTTP response itself.
 
-: namespace eval thc_Web::API {
-:    proc GetDateTime {
-:       return [list text/plain \
-:                    [clock format $::Time -format {%A, %Y.%m.%d, %H:%M:%S}]]
-:    }
-: }
+```
+ namespace eval thc_Web::API {
+    proc GetDateTime {
+       return [list text/plain \
+                    [clock format $::Time -format {%A, %Y.%m.%d, %H:%M:%S}]]
+    }
+ }
+```
 
 Instead of returning an explicit MIME type together with a raw data chunk an
 API command can also return a list composed by the keyword 'file' and a file
 path. The web server will in this case return the MIME type related to the
 file extension together with the file content.
 
-: namespace eval thc_Web::API {
-:    proc GetLogo {
-:       return [list file "/opt/mystuff/mylogo.gif"]
-:    }
-: }
+```
+ namespace eval thc_Web::API {
+    proc GetLogo {
+       return [list file "/opt/mystuff/mylogo.gif"]
+    }
+ }
+```
 
 The web server is recognizes the following file extensions :
 
@@ -216,7 +220,9 @@ If a file extension is not recognized the MIME type 'text/plain' is returned.
 Additional MIME types can be declared via the array variable
 thc_Web::HttpdMimeType. Example:
 
-: set thc_Web::HttpdMimeType(.mp4) "audio/mp4"
+```
+ set thc_Web::HttpdMimeType(.mp4) "audio/mp4"
+```
 
 [Web interface]: Module-thc_Web#web-interface
 [Web server command set extension]: #web-server-command-set-extension
