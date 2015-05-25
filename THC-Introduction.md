@@ -20,10 +20,12 @@ A web interface provides an optimal experience on desktop and mobile devices :
 
 While the users can perform control operations via the web interface the setup of THC is made via a configuration file that is based on Tcl syntax. THC is in fact entirely programmed in Tcl. Having some basic knowledge of this scripting language is an advantage for the creation of the configuration file.
 
-##### What next
+### Next steps
 
 * [THC - Getting started] provides instructions for the installation and configuration of  THC on your own computer.
 * [THC - Basics] provides some basics about the way THC works and how to handle device states and events.
+* [THC - Core functions] provides documentation for the THC core functions.
 
 [THC - Basics]: THC-Basics#thc---basics
+[THC - Core functions]: THC-Core-functions#thc---core-functions
 [THC - Getting started]: THC-Getting-started#thc---getting-started

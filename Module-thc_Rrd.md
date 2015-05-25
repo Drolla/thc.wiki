@@ -5,9 +5,9 @@
 This module implements an interface to the RRD database. It provides
 functions to log and plot device states.
 
-It requires the Tcl package 'Rrd' or the standalone Rrdtool. If both the
-package and the standalone tool are not available all thc_Rrd commands are
-simply ignored.
+It requires the Tcl package 'Rrd' or the standalone tool 'Rrdtool'. If
+both the package and the standalone tool are not available all thc_Rrd
+commands are simply ignored by THC.
 
 ## RRD module commands
 
@@ -34,7 +34,7 @@ devices the existing database needs to be deleted manually.
 |--:|---
 |-file \<RrdFile>|The name of the RRD database file to open or to create
 |-step \<Step>|Specifies the base interval in seconds with which data will be fed into the RRD. This argument corresponds to the --start parameter of the 'rrdcreate' RRD library command.
-|-rra {StepS NbrRow}|Specifies a round robin archive for MAX and AVERAGE values. The two provided elements of the list specify the step time (in seconds) and the number of rows.
+|-rra {StepS NbrRow}|Specifies a round robin archive for MAX and AVERAGE values. The two provided elements of the list specify the step time (in seconds) and the number of rows. This argument can be repeated to specify multiple round robin archives.
 
 ##### Returns
 
