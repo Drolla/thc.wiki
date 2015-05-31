@@ -103,12 +103,6 @@ Init needs to be called before any z-Way devices are declared.
 
 [z-Way device definitions]
 
-## z-Way JavaScript extension
-
-JavaScript z-Way extension used by THC. The thc_zWay module loads loads
-an extension to the z-Way server which provides additional functions
-accessible via the z-Way HTTP interface.
-
 [DefineDevice]: THC-Core-functions#proc-definedevice
 [Get]: Get
 [Set]: THC-Core-functions#proc-set
