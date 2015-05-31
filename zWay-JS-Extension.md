@@ -217,10 +217,10 @@ Device state
 
 [Get]
 
-[Configure_TagReader]: #proc-configure_tagreader
-[Get]: #proc-get
+[Configure_TagReader]: Configure_TagReader
+[Get]: Get
 [Get_Control]: Get_Control
-[Set]: #proc-set
-[Set_Virtual]: #proc-set_virtual
-[TagReader_LearnLastCode]: #proc-tagreader_learnlastcode
-[TagReader_ResetCode]: #proc-tagreader_resetcode
+[Set]: THC-Core-functions#proc-set
+[Set_Virtual]: Set_Virtual
+[TagReader_LearnLastCode]: TagReader_LearnLastCode
+[TagReader_ResetCode]: TagReader_ResetCode

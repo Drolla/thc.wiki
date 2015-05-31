@@ -12,7 +12,7 @@ following setup needs to be performed.
 
 - The z-Way server needs to be installed and running on the target system.
 - The Z-Wave devices need to be included into the Z-Wave network controlled by the z-Way server.
-- The THC-z-Way interface script (thc_zWay.js) needs to be stored in the z-Way automation directory.
+- The THC-z-Way interface script (thc_zWay.js, see [z-Way extension for THC]) needs to be stored in the z-Way automation directory.
 
 *THC server setup*
 
@@ -108,3 +108,4 @@ Init needs to be called before any z-Way devices are declared.
 [Set]: THC-Core-functions#proc-set
 [thc_zWay::Init]: #proc-thc_zwayinit
 [z-Way device definitions]: #z-way-device-definitions
+[z-Way extension for THC]: zWay-JS-Extension#z-way-extension-for-thc

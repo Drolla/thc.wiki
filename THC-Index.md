@@ -19,6 +19,7 @@
   * [Virtual devices](Module-thc_Virtual#virtual-devices)
   * [Web interface](Module-thc_Web#web-interface)
   * [Web server API](Module-thc_Web_API#web-server-api)
+  * [z-Way extension for THC](zWay-JS-Extension#z-way-extension-for-thc)
   * [z-Way/Razberry interface](Module-thc_zWay#z-way/razberry-interface)
 
 ## Procedures
