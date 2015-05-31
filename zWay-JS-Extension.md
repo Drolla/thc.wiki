@@ -7,7 +7,7 @@ via the z-Way HTTP interface.
 This file is automatically loaded to the z-Way server by the thc_zWay module.
 
 ***
-### Proc: Get_Virtual
+### Function: Get_Virtual
 
 Returns the virtual device state
 
@@ -33,7 +33,7 @@ Virtual device status
 [Set_Virtual]
 
 ***
-### Proc: Set_Virtual
+### Function: Set_Virtual
 
 Sets the virtual device state
 
@@ -60,7 +60,7 @@ Virtual device status
 [Get_Control]
 
 ***
-### Proc: Configure_TagReader
+### Function: Configure_TagReader
 
 Configures audible notification for tag reader.
 This function binds the alarm notification to a binary switch Set(1)
@@ -92,7 +92,7 @@ Configure_TagReader defines the following bindings (for device 22)
 ```
 
 ***
-### Proc: TagReader_LearnLastCode
+### Function: TagReader_LearnLastCode
 
 Learn the tag reader the last entered code. The tag reader will afterwards
 accept the new code as a valid one.
@@ -127,7 +127,7 @@ Information string if the code learning was successful or not
 [Configure_TagReader], [TagReader_ResetCode]
 
 ***
-### Proc: TagReader_ResetCode
+### Function: TagReader_ResetCode
 
 Reset one or all codes a tag reader knows. If no UserId is defined all
 codes are reset, otherwise only the code assigned to the UserId.
@@ -157,7 +157,7 @@ the command to perform the reset.
 [Configure_TagReader], [TagReader_LearnLastCode]
 
 ***
-### Proc: Get
+### Function: Get
 
 Get status from devices
 
@@ -187,7 +187,7 @@ Device statuses
 [Set]
 
 ***
-### Proc: Set
+### Function: Set
 
 Set status for devices
 
