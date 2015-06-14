@@ -127,7 +127,7 @@ images, etc.
 |[-set \<SetCommandDefinition>]|'Set' command specification
 |[-update \<UpdateInterval>]|Update interval, same syntax as for \<DefineJob>, default: 0 (continuous update)
 |[-sticky 0\|1]|Defines sticky behaviour, default: 0
-|[-range \<ValidValueRange>]|Valid range specification. This is a list of a min and of a max value. Data outside of the specified range will be set to unknown ("").
+|[-range \<Range>]  |Valid range specification. This is a list of a min and of a max value. Data outside of the specified range will be set to unknown ("").
 |[-inverse 0\|1]    |Performs logic state inversion, '' is defined if state is not numerical.
 |[-gexpr \<GetExpr>]|Performs an expression evaluation with the obtained value. The originally obtained value is accessed via the variable 'Value' (e.g. $Value-2.0).
 |[-name \<Name>]    |Nice device name (used by the modules: thc_Rrd, thc_Web)
@@ -146,7 +146,12 @@ images, etc.
  ### Devices linked to a physical target ###
  DefineDevice Sirene,state \
        -get {thc_zWay "SwitchBinary 16.0"} \
-       -set {thc_zWay "SwitchBinary 16.0"}
+       -set {thc_zWay "SwitchBinary 16.0"} \
+       -type switch
+ DefineDevice Dimmer,state \
+       -get {thc_zWay "SwitchMultilevel 16.0"} \
+       -set {thc_zWay "SwitchMultilevel 16.0"} \
+       -type level -range {0 100}
  DefineDevice Sirene,battery -range {0 100} -update 1h \
        -get {thc_zWay "Battery 16.0"} -gexpr {$Value-0.3}
  ### Virtual device, stores a scenario ###

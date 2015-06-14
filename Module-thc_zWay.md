@@ -47,6 +47,7 @@ following command groups are supported by the thc_zWay interface module:
 - SensorBinary
 - Battery
 - SensorMultilevel
+- SwitchMultilevel
 
 In addition to the standard Z-Wave command groups the thc_zWay interface
 provides some convenience command groups:
@@ -55,7 +56,7 @@ provides some convenience command groups:
 |--:|---
 |Virtual|Allows accessing virtual devices from the z-way automation system.
 |TagReader|Provides info about the last event of the BeNEXT tag reader. The \<Get> command returns a list of 2-3 elements. The first one corresponds to the last event time, the second one is one of the following event names: 'lock', 'unlock', 'tamper', 'wrongcode'. In case the event is 'wrongcode' the 3rd element corresponds to this wrong code.
-|Control|Allows implementing on the z-Way server control states
+|Control|Allows implementing control states (=variables) on the z-Way server.
 
 ##### Examples
 
