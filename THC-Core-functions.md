@@ -401,6 +401,7 @@ encoded.
 |Parameters|Description
 |--:|---
 |\<URL>|Uniform resource locator/web address
+|\<SafeMode>|If set to 1 (default) no error is generated in case of a connection problem.
 
 ##### Returns
 

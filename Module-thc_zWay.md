@@ -65,6 +65,9 @@ provides some convenience command groups:
                                  -set {thc_zWay "Virtual DummyDevice_bn_5"}
  DefineDevice LightCave,state    -get {thc_zWay "SwitchBinary 20.1"} \
                                  -set {thc_zWay "SwitchBinary 20.1"}
+ DefineDevice LightLiv2,state    -type level \
+                                 -get {thc_zWay "SwitchMultilevel 12.2"} \
+                                 -set {thc_zWay "SwitchMultilevel 12.2"}
  DefineDevice Sirene,state       -get {thc_zWay "SwitchBinary 16.0"} \
                                  -set {thc_zWay "SwitchBinary 16.0"}
  DefineDevice Sirene,battery     -get {thc_zWay "Battery 16.0"} -update 1h
