@@ -39,7 +39,7 @@ inside the configuration file.
 
 |Parameters|Description
 |--:|---
-|\<LogFile>|Log file name. If the provided log file 'LogFile' is an empty string ('') or 'stdout', the log stream is routed to stdout
+|\<LogFile>|Log file name. If the provided log file 'LogFile' is an empty string ('') or 'stdout', the log stream is routed to stdout.
 |[\<LogLevel>]|Log level, default: 2
 
 ##### Returns
@@ -392,20 +392,30 @@ Kill one or multiple jobs.
 ***
 ### Proc: GetUrl
 
-Performs a HTTP POST transaction. GetUrl performs multiple trials
-if a transaction has a timeout. Special URL characters are correctly
-encoded.
+Performs HTTP transactions. This command performs HTTP transactions
+using the http::geturl command that is extended by following features:
+
+* The URL query string is URL encoded
+* Multiple trials are performed in case of timeouts (10 trials per default)
+* Errors can optionally be caught
+
+GetUrl performs by default non-persistent HTTP 1.1 GET requests using a
+timeout time of 5s, but these settings can be changed via the options.
 
 ##### Parameters
 
 |Parameters|Description
 |--:|---
 |\<URL>|Uniform resource locator/web address
-|\<SafeMode>|If set to 1 (default) no error is generated in case of a connection problem.
+|[-noerror 0\|1]|If set to 1 (default) no error is generated in case of a connection error.
+|[-nbrtrials \<NbrTrials>]|Defines the number of trials in case of connection timeouts. Default is 10.
+|[-timeout \<TimeoutMS>]|Option forwarded to http::geturl. Default is 5000. Allows defining the timeout in milliseconds.
+
+All other options defined with key-value pairs are forwarded to the http::geturl command.
 
 ##### Returns
 
-Data returned from the HTTP POST transaction
+Data returned from the HTTP transaction
 
 ##### Examples
 
