@@ -99,9 +99,9 @@ its state is recorded and set via the global commands [Update] and
 [Set], which call the commands specified respectively with the *-get*
 and *-set* command definition parameters.
 
-A command definition is a list containing as first element the target
-module that supports the device, and as second element detailed device
-information whose format depends on the target module.
+A command definition is a list with a first element that specifies the
+target module and with one or multiple additional elements that specify
+the device details.
 
 The state of a registered device is by default updated automatically
 each heartbeat. A slower update rate can be selected via the option
@@ -154,6 +154,11 @@ images, etc.
        -type level -range {0 100}
  DefineDevice Sirene,battery -range {0 100} -update 1h \
        -get {thc_zWay "Battery 16.0"} -gexpr {$Value-0.3}
+ ### Device that acts on multiple physical targets ###
+ DefineDevice DoubleSwitch,state \
+       -get {thc_zWay "SwitchBinary 8.0"} \
+       -set {thc_zWay "SwitchBinary 8.0" "SwitchBinary 8.1" "SwitchBinary 8.2"} \
+       -type switch
  ### Virtual device, stores a scenario ###
  DefineDevice Surveillance,state \
        -name Surveillance -group Scenes -type switch \
