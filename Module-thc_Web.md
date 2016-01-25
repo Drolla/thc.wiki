@@ -21,7 +21,7 @@ specified port.
 
 |Parameters|Description
 |--:|---
-|port|HTTP port
+|Port|HTTP port
 
 ##### Returns
 
