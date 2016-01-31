@@ -420,13 +420,21 @@ All other options defined with key-value pairs are forwarded to the http::geturl
 
 ##### Returns
 
-Data returned from the HTTP transaction
+List of the following 3 elements :
+
+|Returns|Description
+|--:|---
+|Status code|HTTP status code (e.g. 200, 400, ...)
+|Status text|HTTP status text (e.g. OK, Bad Request, ...)
+|Response body|HTTP response body
 
 ##### Examples
 
 ```
  GetUrl "http://ipecho.net/plain"
- -> 188.60.11.219
+ -> {200 OK 188.60.11.219}
+ GetUrl "http://www.google.com/hello"
+ -> {404 {Not Found} {[html]\<body>\<h1>404 Not Found\</h1>[/body]\</html>}}
 ```
 
 ## Utilities
