@@ -68,8 +68,17 @@ and make the main THC program file executable :
  sudo chmod 775 /opt/thc/bin/thc.tcl
 ```
 
-Edit the configuration file in the THC home directory (config.tcl). Create the
-log directory if necessary (e.g. /var/thc).
+Edit the configuration file _config.tcl_ in the THC home directory. See [Configuring THC].
+
+```
+ nano /opt/thc/config.tcl
+```
+
+Create the log directory if necessary (default log directory is /var/thc).
+
+```
+ sudo mkdir /var/thc
+```
 
 ##### Setup THC as a service
 
@@ -119,3 +128,4 @@ Execute the following command
  sudo /opt/vc/bin/tvservice -o
 ```
 
+[Configuring THC]: THC-Getting-started#configuring-thc
