@@ -7,7 +7,7 @@ Sends a mail message. Send sends a mail message to one or to multiple
 destination addresses. To use this command the command *mail* needs to
 be available and configured.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
@@ -16,11 +16,11 @@ be available and configured.
 |[-title \<Title>]|Message title
 |Message|Mail message
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  thc_MailAlert::Send -to knopf@vaucher.ch -to 0041791234567@sms.ecall.ch \

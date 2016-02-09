@@ -6,7 +6,7 @@ Tcl 8.5 or above is installed as well as the Rrd tools.
 RrdManip.tcl is stored inside the modules/thc_Rrd directory. It needs to
 have execution privileges to run it.
 
-##### Syntax
+#### Syntax
 
 ```
  RrdManip.tcl list   [RrdDatabaseFile]
@@ -30,14 +30,14 @@ have execution privileges to run it.
  (the expression has to refer the original value with '$Value')
 ```
 
-##### Description
+#### Description
 
 RrdManip.tcl can _list_, _add_, _rename_ or _remove_ devices from/to an existing THC
 RRD database, as well as modify stored device values. The provided device
 names are converted into RRD conform names (e.g. device names truncated to 19
 characters, ',' replaced by '_').
 
-##### Examples
+#### Examples
 
 ```
  chmod 777 /opt/thc/modules/thc_Rrd/RrdManip.tcl

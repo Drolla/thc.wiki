@@ -35,18 +35,18 @@ beginning of the THC startup, some information will always be sent
 to the standard output, before the new log destination is specified
 inside the configuration file.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |\<LogFile>|Log file name. If the provided log file 'LogFile' is an empty string ('') or 'stdout', the log stream is routed to stdout.
 |[\<LogLevel>]|Log level, default: 2
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  DefineLog stdout 1
@@ -56,7 +56,7 @@ inside the configuration file.
  DefineLog "/var/thc/thc_server.log"
 ```
 
-##### See also
+#### See also
 
 [Log]
 
@@ -65,24 +65,24 @@ inside the configuration file.
 
 Log a message.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |\<Text>|Text to log, command, variable and backslash substitution will be performed in the context of the calling scope.
 |[\<Level>]|Log level, default: 3
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  Log {Switch light on: $Device} 2
 ```
 
-##### See also
+#### See also
 
 [DefineLog]
 
@@ -118,7 +118,7 @@ modules. But dummy devices are devices shown by the web access. They
 allow adding to the website non state based elements like links,
 images, etc.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
@@ -136,11 +136,11 @@ images, etc.
 |[-format \<Format>]|Value format, default: %s (used by the modules: thc_Web)
 |[-data \<Data>]|Associated data information (used by the modules: thc_Web)
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  ### Devices linked to a physical target ###
@@ -172,7 +172,7 @@ images, etc.
        -type image -data $::LogDir/thc_env_1d.png
 ```
 
-##### See also
+#### See also
 
 [Update], [Set], [ResetStickyStates]
 
@@ -187,23 +187,23 @@ Update has usually not to be called by a user script, since it is
 automatically called for each device in the device specific update
 interval.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |\<DeviceList>|Device list
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  Update {LightCorridor,state Siren,state}
 ```
 
-##### See also
+#### See also
 
 [Set]
 
@@ -216,24 +216,24 @@ the *NextState* array variable. The state change will be applied
 beginning of the next heartbeat cycle (e.g. the *State* array
 variable will be updated).
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |\<DeviceList>|Device list
 |\<NewState>|New state
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  Set {LightCorridor,state LightCave,state} 1
 ```
 
-##### See also
+#### See also
 
 [Update]
 
@@ -242,17 +242,17 @@ variable will be updated).
 
 Reset sticky states. Performs a reset of the registered sticky states.
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  ResetStickyStates
 ```
 
-##### See also
+#### See also
 
 [DefineDevice]
 
@@ -267,7 +267,7 @@ Registers a new job. A job is a command sequence that is executed
 either at a certain moment or in a certain interval. If a job with
 the same tag already exists it will be replaced by the new job.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
@@ -280,11 +280,11 @@ the same tag already exists it will be replaced by the new job.
 |[-description \<Description>]|Job description for logging purposes.
 |\<Command>|Command sequence that is executed at the top-level in the global namespace.
 
-##### Returns
+#### Returns
 
 \-
 
-##### Time definitions
+#### Time definitions
 
 DefineJob accepts the following time definition formats :
 
@@ -300,7 +300,7 @@ time is moved to the next interval occurrence (see also 'Interval updates').
 Otherwise the defined job will be executed immediately during the next
 heartbeat.
 
-##### Interval definitions (also used for relative time definitions)
+#### Interval definitions (also used for relative time definitions)
 
 DefineJob accepts the following interval and relative time definition
 formats :
@@ -311,16 +311,18 @@ formats :
 |[\<Y>Y][\<M>M][\<W>W][\<D>D][\<h>h][\<m>m][\<s>s]|Time interval defined in years, months, weeks, days, hours, minutes and seconds. Each unit can be omitted if its attributed value is 0. A value can have one or multiple digits. Examples: 1D, 1M, 2W, 1D15h, 01h, 02h35m, 03h74m12s, 09M01D01h, 05W01h30m
 |\<'Clock add' string>|Time increment definition list accepted by the Tcl command 'clock add'. Examples: {1 minutes}, {1 days}, {1 hours 30 minutes}
 
-##### Interval update arithmetic
+#### Interval update arithmetic
 
 Interval updates are performed by respecting if necessary months lengths
-and daylight saving time changes. The updates follow the following rules:
+and daylight saving time changes. The updates follow the following rules :
 
-* *[\<h>h][\<m>m][\<s>s]*: An interval defined in *hours*, *minutes* and *seconds* is an absolute interval; the next occurrence happens exactly the specified interval later. A 24 hour interval (e.g. '24h') may therefore lead to different day time if a daylight saving time adjustment is happening.
-* *[\<Y>Y][\<M>M][\<W>W][\<D>D]*: For interval definitions in *years*, *months*, *weeks* and *days* it is assured that each occurrence falls on the same day time as the original occurrence. If necessary the interval is extended or reduced by 1 hour to take into account daylight saving time changes.
-* *[\<Y>Y][\<M>M]*: For interval definitions in *years* or *months* each occurrence falls respectively on the same day and same month day as the original occurrence. If a day doesn't exist (e.g. Feb 31) the last existing day is selected (e.g. Feb 28).
+|Interval update arithmetic|Description
+|--:|---
+|[\<h>h][\<m>m][\<s>s]|An interval defined in *hours*, *minutes* and *seconds* is an absolute interval; the next occurrence happens exactly the specified interval later. A 24 hour interval (e.g. '24h') may therefore lead to different day time if a daylight saving time adjustment is happening.
+|[\<Y>Y][\<M>M][\<W>W][\<D>D]|For interval definitions in *years*, *months*, *weeks* and *days* it is assured that each occurrence falls on the same day time as the original occurrence. If necessary the interval is extended or reduced by 1 hour to take into account daylight saving time changes.
+|[\<Y>Y][\<M>M]|For interval definitions in *years* or *months* each occurrence falls respectively on the same day and same month day as the original occurrence. If a day doesn't exist (e.g. Feb 31) the last existing day is selected (e.g. Feb 28).
 
-##### Examples
+#### Examples
 
 ```
  # Some definitions
@@ -363,7 +365,7 @@ and daylight saving time changes. The updates follow the following rules:
  }
 ```
 
-##### See also
+#### See also
 
 [KillJob]
 
@@ -372,23 +374,23 @@ and daylight saving time changes. The updates follow the following rules:
 
 Kill one or multiple jobs.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |\<JobTag>|Jobs specified via its tags. This argument can be repeated to kill multiple jobs.
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  KillJob AlarmOn AlrtMail SirenOff LightOff RdmLight
 ```
 
-##### See also
+#### See also
 
 [DefineJob]
 
@@ -407,7 +409,7 @@ using the http::geturl command that is extended by following features:
 GetUrl performs by default non-persistent HTTP 1.1 GET requests using a
 timeout time of 5s, but these settings can be changed via the options.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
@@ -418,7 +420,7 @@ timeout time of 5s, but these settings can be changed via the options.
 
 All other options defined with key-value pairs are forwarded to the http::geturl command.
 
-##### Returns
+#### Returns
 
 List of the following 3 elements :
 
@@ -428,7 +430,7 @@ List of the following 3 elements :
 |Status text|HTTP status text (e.g. OK, Bad Request, ...)
 |Response body|HTTP response body
 
-##### Examples
+#### Examples
 
 ```
  GetUrl "http://ipecho.net/plain"
@@ -445,11 +447,11 @@ List of the following 3 elements :
 Assert a condition. This procedure assert that a condition is
 satisfied. If the provided condition is not true an error is raised.
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  Assert {$Value\<=1.0} "Define: The maximum allowed value is 1.0"
@@ -471,17 +473,17 @@ with [DefineRecoveryCommand].
 Defines the recovery file. This file needs to
 be specified before a recovery command or device is defined.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |\<RecoverFile>|Recovery file that stores the device states
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  ConfigureRecoveryFile "/var/thc/thc_server.state"
@@ -495,18 +497,18 @@ recovery file that is executed if THC restarts. Variables can be
 recovered by using 'set' as command.
 command.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |\<RecoveryId>|Recovery identifier
 |[Command]|Recovery command. If omitted a previously defined recovery command will be deleted from the recovery file.
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  DefineRecoveryCommand DeviceState {Set Surveillance,state 0}
@@ -521,17 +523,17 @@ are the devices whose states need to be backed up, and recovered during
 a restart of THC. Instead of providing as arguments multiple devices
 this command can also be executed once per device.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |\<Device>, [\<Device>, ...]|List of devices whose states has to be backed up
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  DefineRecoveryDeviceStates Surveillance,state

@@ -25,7 +25,7 @@ The definition of an MeteoSwiss devices requires the declaration of the
  {thc_MeteoSwiss {[LocationAbbreviation] \<WeatherParameter>}}
 ```
 
-##### Examples
+#### Examples
 
 ```
  DefineDevice Bern,temp \

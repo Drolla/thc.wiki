@@ -58,7 +58,7 @@ provides some convenience command groups:
 |TagReader|Provides info about the last event of the BeNEXT tag reader. The \<Get> command returns a list of 2-3 elements. The first one corresponds to the last event time, the second one is one of the following event names: 'lock', 'unlock', 'tamper', 'wrongcode'. In case the event is 'wrongcode' the 3rd element corresponds to this wrong code.
 |Control|Allows implementing control states (=variables) on the z-Way server.
 
-##### Examples
+#### Examples
 
 ```
  thc_zWay::Init "http://192.168.1.21:8083" -user admain -password admin
@@ -92,7 +92,7 @@ of a user registered by the z-Way server needs to be provided.
 
 Init needs to be called before any z-Way devices are declared.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
@@ -100,17 +100,17 @@ Init needs to be called before any z-Way devices are declared.
 |[-user \<UserName>]|User name for authentication (z-Way 2.1.1 or above)
 |[-password \<UserName>]|Password for authentication (z-Way 2.1.1 or above)
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  thc_zWay::Init "http://192.168.1.21:8083" -user admain -password admin
 ```
 
-##### See also
+#### See also
 
 [z-Way device definitions]
 

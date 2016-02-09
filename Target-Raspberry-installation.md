@@ -5,7 +5,7 @@ with the Raspbian/Debian Wheezy operating system.
 
 ## THC installation
 
-##### Install Tcl
+#### Install Tcl
 
 Run the following command to install Tcl without graphical extension (Tk)
 
@@ -20,7 +20,7 @@ the following command
  sudo apt-get install tk
 ```
 
-##### Install the RRDTool library for Tcl
+#### Install the RRDTool library for Tcl
 
 Run the following command to install the RRDTool library for Tcl
 
@@ -35,7 +35,7 @@ the RRD databases
  sudo apt-get install rrdtool
 ```
 
-##### Install mail send support
+#### Install mail send support
 
 For details see http://rpi.tnet.com/project/faqs/smtp.
 Run the following command
@@ -56,7 +56,7 @@ Check with the command 'mail' that the mail settings are correct
  mail [MailDestinationAddress] ...
 ```
 
-##### Install THC
+#### Install THC
 
 Download a fresh THC package copy from GitHub, unzip and copy it into /opt/thc
 and make the main THC program file executable :
@@ -80,7 +80,7 @@ Create the log directory if necessary (default log directory is /var/thc).
  sudo mkdir /var/thc
 ```
 
-##### Setup THC as a service
+#### Setup THC as a service
 
 Copy the THC service start/stop script from the Razberry target into /etc/init.d,
 make it executable, and register it:
@@ -107,7 +107,7 @@ this version. THC has been successfully tested with z-Way v1.5.0, 1.5.1, 2.0.1,
 
 ## Others
 
-##### Configure static IP address
+#### Configure static IP address
 
 Dhcpcd based configuration (Raspbian Wheezy 2015-05-05 and further, Raspbian Jessie 2015-09-24 and further).
 See http://raspberrypi.stackexchange.com/questions/37920/how-do-i-set-up-networking-wifi-static-ip
@@ -120,7 +120,7 @@ Add to the end of the file /etc/dhcpcd.conf the following lines
  static domain_name_servers=[DnsServerAddress]   (f.e: 192.168.1.1)
 ```
 
-##### Disable TV output (HDMI)
+#### Disable TV output (HDMI)
 
 Execute the following command
 

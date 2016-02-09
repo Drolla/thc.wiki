@@ -27,7 +27,7 @@ The definition of an OpenWeatherMap devices requires the declaration of the
  {thc_OpenWeatherMap {[Location] \<WeatherParameter>}}
 ```
 
-##### Examples
+#### Examples
 
 ```
  DefineDevice Bern,temp \

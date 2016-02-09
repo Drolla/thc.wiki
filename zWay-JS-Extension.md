@@ -11,24 +11,24 @@ This file is automatically loaded to the z-Way server by the thc_zWay module.
 
 Returns the virtual device state
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |NI|Virtual device identifier
 
-##### Returns
+#### Returns
 
 Virtual device status
 
-##### Examples
+#### Examples
 
 ```
  http://192.168.1.21:8083/JS/Run/Get_Virtual("DummyDevice_bn_5")
  -> 1
 ```
 
-##### See also
+#### See also
 
 [Set_Virtual]
 
@@ -37,25 +37,25 @@ Virtual device status
 
 Sets the virtual device state
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |NI|Virtual device identifier
 |state|New state
 
-##### Returns
+#### Returns
 
 Virtual device status
 
-##### Examples
+#### Examples
 
 ```
  http://192.168.1.21:8083/JS/Run/Set_Virtual("DummyDevice_bn_5",1)
  -> 1
 ```
 
-##### See also
+#### See also
 
 [Get_Control]
 
@@ -74,17 +74,17 @@ Configure_TagReader defines the following bindings (for device 22)
  http://192.168.1.21:8083/JS/Run/zway.devices[22].Alarm.data[6][6].status.bind( function() {zway.devices[22].SwitchBinary.Set(true); });
 ```
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |NI|device identifier
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  http://192.168.1.21:8083/JS/Run/Configure_TagReader(22)
@@ -104,25 +104,25 @@ The following code learning sequence should be applied :
 * Wakeup the tag reader. This can happen by entering a valid or invalid code. The tag reader will receive from the controller the command to learn the new code.
 * Try now using the new code or the new RFID tag. The tag reader will recognize it as valid.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |NI|Device identifier
 |UserId|User identifier (code storage location)
 
-##### Returns
+#### Returns
 
 Information string if the code learning was successful or not
 
-##### Examples
+#### Examples
 
 ```
  http://192.168.1.21:8083/JS/Run/TagReader_LearnLastCode(22, 2)
  -> OK, registered code 52,52,52,52,52,52,0,0,0,0
 ```
 
-##### See also
+#### See also
 
 [Configure_TagReader], [TagReader_ResetCode]
 
@@ -134,25 +134,25 @@ codes are reset, otherwise only the code assigned to the UserId.
 After running this command the tag reader needs to be waked up to receive
 the command to perform the reset.
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |NI|Device identifier
 |UserId|User identifier (code storage location, optional)
 
-##### Returns
+#### Returns
 
 \-
 
-##### Examples
+#### Examples
 
 ```
  http://192.168.1.21:8083/JS/Run/TagReader_ResetCode(22) -> resets all codes
  http://192.168.1.21:8083/JS/Run/TagReader_ResetCode(22,3) -> resets the UserId specific code
 ```
 
-##### See also
+#### See also
 
 [Configure_TagReader], [TagReader_LearnLastCode]
 
@@ -161,17 +161,17 @@ the command to perform the reset.
 
 Get status from devices
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |DeviceList|List of devices organized in an array. Each array element represents a device. A device is itself described by an array composed by the zWave command class, and the device identifier. The device identifier is provided by the zWay configuration utility. The identifier is composed by the device number, the instance number, and the data record. All numbers are separated by a dot (.).
 
-##### Returns
+#### Returns
 
 Device statuses
 
-##### Examples
+#### Examples
 
 ```
  http://192.168.1.21:8083/JS/Run/Get([["Control","Surveillance"],["SwitchBinary",7.1],["SensorBinary",2],["TagReader",22],["Battery",22],["SensorMultilevel","5.0.1"]])
@@ -182,7 +182,7 @@ Device statuses
  -> [0,0,0]
 ```
 
-##### See also
+#### See also
 
 [Set]
 
@@ -191,18 +191,18 @@ Device statuses
 
 Set status for devices
 
-##### Parameters
+#### Parameters
 
 |Parameters|Description
 |--:|---
 |DeviceList|List of devices organized in an array. Each array element represents a device. A device is itself described by an array composed by the zWave command class, and the device identifier. The device identifier is provided by the zWay configuration utility. The identifier is composed by the device number, the instance number, and the data record. All numbers are separated by a dot (.).
 |State|Device status, usually 0 or 1
 
-##### Returns
+#### Returns
 
 Device state
 
-##### Examples
+#### Examples
 
 ```
  http://192.168.1.21:8083/JS/Run/Set([["Control","Surveillance"]],1)
@@ -213,7 +213,7 @@ Device state
  -> [1]
 ```
 
-##### See also
+#### See also
 
 [Get]
 

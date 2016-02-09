@@ -9,7 +9,7 @@ device is a device that is not attached to any physical device. Virtual
 devices allow keeping control states like scenes. Virtual devices are
 initialized to 0.
 
-##### Examples
+#### Examples
 
 ```
  DefineDevice Surveillance,state -get {thc_Virtual "Surveillance"} \
