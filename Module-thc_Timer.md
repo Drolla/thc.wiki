@@ -20,9 +20,9 @@ state at a certain time and in a certain interval.
 
 |Parameters|Description
 |--:|---
-|\<Time>|    Timer time. Absolute and relative time definitions are accepted. Supported formats: See the -time argument of \<DefineJob>.
-|\<Device>|  Device that will be controlled
-|\<Command>| Device control command. Allowed commands are: 'On', 'Off', 'Switch', 'Set \<Value>'. The commands are case insensitive.
+|\<Time>|Timer time. Absolute and relative time definitions are accepted. Supported formats: See the -time argument of \<DefineJob>.
+|\<Device>|Device that will be controlled
+|\<Command>|Device control command. Allowed commands are: 'On', 'Off', 'Switch', 'Set \<Value>'. The commands are case insensitive.
 |[\<Repeat>]|Task repetition. Absolute time definitions are accepted. No repetition will be performed if set to "". Supported formats: See the -repeat argument of \<DefineJob>.
 |[\<Description>]|Timer description (for logging purposes).
 
