@@ -127,14 +127,14 @@ images, etc.
 |[-set \<SetCommandDefinition>]|'Set' command specification
 |[-update \<UpdateInterval>]|Update interval, same syntax as for \<DefineJob>, default: 0 (continuous update)
 |[-sticky 0\|1]|Defines sticky behaviour, default: 0
-|[-range \<Range>]  |Valid range specification. This is a list of a min and of a max value. Data outside of the specified range will be set to unknown ("").
-|[-inverse 0\|1]    |Performs logic state inversion, '' is defined if state is not numerical.
+|[-range \<Range>]|Valid range specification. This is a list of a min and of a max value. Data outside of the specified range will be set to unknown ("").
+|[-inverse 0\|1]|Performs logic state inversion, '' is defined if state is not numerical.
 |[-gexpr \<GetExpr>]|Performs an expression evaluation with the obtained value. The originally obtained value is accessed via the variable 'Value' (e.g. $Value-2.0).
-|[-name \<Name>]    |Nice device name (used by the modules: thc_Rrd, thc_Web)
-|[-type \<Type>]    |Device type (used by the modules: thc_Web)
-|[-group \<Group>]  |Device group (used by the modules: thc_Web)
+|[-name \<Name>]|Nice device name (used by the modules: thc_Rrd, thc_Web)
+|[-type \<Type>]|Device type (used by the modules: thc_Web)
+|[-group \<Group>]|Device group (used by the modules: thc_Web)
 |[-format \<Format>]|Value format, default: %s (used by the modules: thc_Web)
-|[-data \<Data>]    |Associated data information (used by the modules: thc_Web)
+|[-data \<Data>]|Associated data information (used by the modules: thc_Web)
 
 ##### Returns
 
