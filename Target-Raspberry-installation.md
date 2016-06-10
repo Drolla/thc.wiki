@@ -3,7 +3,7 @@
 These are the instruction about the the THC installation on a Raspberry running
 with the Raspbian/Debian Wheezy operating system.
 
-## THC installation
+### THC installation
 
 #### Install Tcl
 
@@ -92,7 +92,7 @@ make it executable, and register it:
  sudo update-rc.d thc.sh defaults 98 02
 ```
 
-## zWay/Razberry installation
+### zWay/Razberry installation
 
 To download the latest Z-Way version for your RaZberry, execute the following
 line:
@@ -105,7 +105,7 @@ Avoid using z-Way version 1.7; performance issues have been observed with
 this version. THC has been successfully tested with z-Way v1.5.0, 1.5.1, 2.0.1,
 2.1.1, 2.2.0.
 
-## Others
+### Others
 
 #### Configure static IP address
 

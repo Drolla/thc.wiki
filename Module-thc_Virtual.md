@@ -2,7 +2,7 @@
 
 ## Setup, configuration and initialization
 
-## Introduction
+### Introduction
 
 The thc_Virtual module implements virtual devices for THC. A virtual
 device is a device that is not attached to any physical device. Virtual

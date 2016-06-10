@@ -3,7 +3,7 @@
 This page provides information for developers that write THC modules or that
 contribute to the evolution of THC.
 
-## Modules
+### Modules
 
 Single Tcl file modules can directly be stored inside the folder *modules*.
 Modules that have multiple files should have a dedicated sub-folder that is

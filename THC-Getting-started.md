@@ -2,7 +2,7 @@
 
 This document provides instructions for the installation and configuration of THC on your computer.
 
-## Requirements
+### Requirements
 
 THC requires that Tcl 8.5 or above is installed on the target system. The Tk extension is not required to run THC.
 
@@ -10,7 +10,7 @@ To log device states and to plot graphs either the standalone RRD tools or the R
 
 To use the mail alert module, the Unix 'mail' command needs to be available.
 
-## Installing THC
+### Installing THC
 
 The full THC package should be stored at a location from where the THC program can be executed. On Unix derived systems this may be /opt, but it can also be another location. The THC main program (bin/thc.tcl) needs to be executable (e.g. Run on Unix: _chmod 775 bin/thc.tcl_).
 
@@ -18,7 +18,7 @@ On Unix derived systems THC can be configured as service to start it automatical
 
 See also: [THC installation on a Raspberry]
 
-## Configuring THC
+### Configuring THC
 
 THC requires the configuration file *config.tcl* that is usually stored inside the THC main directory. This configuration file declares devices and automation tasks (jobs). Configuration file template and example files are placed in the THC main directory. They provide good starting points to write a customized configuration file. Read also the [THC-Basics] documentation to get some basics about the way to handle device states and events. This information is required for the declaration of jobs.
 
@@ -89,7 +89,7 @@ THC requires the configuration file *config.tcl* that is usually stored inside t
 
 Please refer to the documentation of the different extension modules to get information about module specific configurations.
 
-## Start THC
+### Start THC
 
 Before you run THC make sure that the THC main program is executable (on Unix like systems) and that the log directory exists (e.g. /var/thc). If the Tcl interpreter executable is named 'tclsh' THC can be directly launched with the following command :
 
@@ -116,7 +116,7 @@ Example :
  tclsh thc.tcl -DebugScript HtcDebug.tcl
 ```
 
-## Go test THC!
+### Go test THC!
 
 If you started in your configuration file a web server you can now open in your preferred web browser the THC website. The default web interface should be compatible with any newer browsers. To point your browser to the THC website, enter as URL :
 

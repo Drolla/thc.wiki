@@ -1,6 +1,6 @@
 # THC - Basics
 
-## Main control loop
+### Main control loop
 
 Once THC completed the setup phase it enter forever into the main control loop.
 In an interval defined by *HeartBeatMS* the following sequence is executed:
@@ -8,7 +8,7 @@ In an interval defined by *HeartBeatMS* the following sequence is executed:
 * The device states and device events are updated
 * The jobs scheduled for the current time are executed
 
-## Device states and events
+### Device states and events
 
 Each heartbeat interval the device states and device events are updated. The
 device state is available for custom scripts and tasks via the *State* array

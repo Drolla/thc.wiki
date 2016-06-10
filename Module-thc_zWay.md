@@ -2,7 +2,7 @@
 
 ## Setup, configuration and initialization
 
-## z-Way interface setup
+### z-Way interface setup
 
 The thc_zWay module implements the interface to the z-Way/Razberry Z-Wave
 controller. To include Z-Wave devices controlled via z-Way/Razberry, the
@@ -26,7 +26,7 @@ following setup needs to be performed.
 Once this setup is completed the declared Z-Wave devices are accessible via
 the global [Get] and [Set] commands.
 
-## z-Way device definitions
+### z-Way device definitions
 
 z-Way devices are defined with the global [DefineDevice] command. The
 'Set' and 'Get' command specifiers need to be composed in the following
