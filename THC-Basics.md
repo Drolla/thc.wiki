@@ -15,7 +15,7 @@ device state is available for custom scripts and tasks via the *State* array
 variable:
 
 ```
- State([DeviceName])
+ State(<DeviceName>)
 ```
 
 Example:

@@ -9,24 +9,24 @@ have execution privileges to run it.
 #### Syntax
 
 ```
- RrdManip.tcl list   [RrdDatabaseFile]
+ RrdManip.tcl list   <RrdDatabaseFile>
 ```
 
 ```
- RrdManip.tcl add    [RrdDatabaseFile] \<Device1> [Device2] ...
+ RrdManip.tcl add    <RrdDatabaseFile> <Device1> <Device2> ...
 ```
 
 ```
- RrdManip.tcl rename [RrdDatabaseFile] \<Device1OldName> [Device1NewName] \
-                                       [Device2OldName] \<Device2NewName> ...
+ RrdManip.tcl rename <RrdDatabaseFile> <Device1OldName> <Device1NewName> \
+                                       <Device2OldName> <Device2NewName> ...
 ```
 
 ```
- RrdManip.tcl remove [RrdDatabaseFile] \<Device1> [Device2] ...
+ RrdManip.tcl remove <RrdDatabaseFile> <Device1> <Device2> ...
 ```
 
 ```
- RrdManip.tcl modif [RrdDatabaseFile] \<Device> [Expression]
+ RrdManip.tcl modif <RrdDatabaseFile> <Device> <Expression>
  (the expression has to refer the original value with '$Value')
 ```
 
@@ -41,6 +41,7 @@ characters, ',' replaced by '_').
 
 ```
  chmod 777 /opt/thc/modules/thc_Rrd/RrdManip.tcl
+
  /opt/thc/modules/thc_Rrd/RrdManip.tcl list   /var/thc/thc.rrd
  /opt/thc/modules/thc_Rrd/RrdManip.tcl add    /var/thc/thc.rrd Light,Living Light,Cellar
  /opt/thc/modules/thc_Rrd/RrdManip.tcl rename /var/thc/thc.rrd Light,Cellar Light,Basement

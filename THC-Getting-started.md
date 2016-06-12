@@ -54,16 +54,19 @@ THC requires the configuration file *config.tcl* that is usually stored inside t
  	    -name Surveillance -group Scenes -type switch \
  	    -get {thc_Virtual "Surveillance"} \
  	    -set {thc_Virtual "Surveillance"}
+
  # Z-Way devices
  DefineDevice MotionSalon,state  -get {thc_zWay "SensorBinary 12"} -sticky 1
  DefineDevice Sirene,state       -get {thc_zWay "SwitchBinary 16.0"} \
                                  -set {thc_zWay "SwitchBinary 16.0"}
  DefineDevice LightSalon,state   -get {thc_zWay "SwitchBinary 8.1"} \
                                  -set {thc_zWay "SwitchBinary 8.1"}
+
  # OpenWeatherMap devices
  DefineDevice ChauxDeFonds,temp \
         -name Bern -group Environment -format "%sC" -range {-30 50} -update 10m \
         -get {thc_OpenWeatherMap {"Bern,ch" "temp"}}
+
  # OpenWeatherMap devices
  DefineDevice ChauxDeFonds,chx_hum \
         -name "Humidity Chaux-de-Fonds" -group Environment -format "%s%%" -update 10m \
@@ -77,10 +80,12 @@ THC requires the configuration file *config.tcl* that is usually stored inside t
            -condition {$Event(Alarm,state)==1} {
     Set {Sirene,state LightSalon,state} 1
     Log "Alarm on" 1
+
     DefineJob -tag SirenOff -description "Stop the alarm siren" -time +3m {
        Set Sirene,state 0
        Log "Alarm siren stopped" 1
     }
+
     DefineJob -tag LightOff -description "Switch off the alarm lights" -time +45m {
        Set LightSalon,state 0
        Log "Alarm lights turned off" 1
@@ -94,13 +99,13 @@ Please refer to the documentation of the different extension modules to get info
 Before you run THC make sure that the THC main program is executable (on Unix like systems) and that the log directory exists (e.g. /var/thc). If the Tcl interpreter executable is named 'tclsh' THC can be directly launched with the following command :
 
 ```
- [THC_ROOT_DIR]/bin/thc.tcl [Options]
+ <THC_ROOT_DIR>/bin/thc.tcl [Options]
 ```
 
 Otherwise mention in the command line explicitly the Tcl interpreter command :
 
 ```
- [TclInterpreter] \<THC_ROOT_DIR>/bin/thc.tcl [Options]
+ <TclInterpreter> <THC_ROOT_DIR>/bin/thc.tcl [Options]
 ```
 
 The options have to be pairs of THC internal variable names prefixed with '-' and the corresponding variable initialization values. The following variables may be changed :
@@ -121,7 +126,7 @@ Example :
 If you started in your configuration file a web server you can now open in your preferred web browser the THC website. The default web interface should be compatible with any newer browsers. To point your browser to the THC website, enter as URL :
 
 ```
- http://[ThcInstallHost]:\<ThcPort>
+ http://<ThcInstallHost>:<ThcPort>
 ```
 
 [DefineDevice]: THC-Core-functions#proc-definedevice

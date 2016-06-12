@@ -35,6 +35,7 @@ Timer job identifier
 ```
  thc_Timer::Define "2015-01-06 08:30" Surveillance,state Off 7d
  -> timer0
+
  thc_Timer::Define 08h30m LightLiving,state Switch 5m "Light switch"
  -> timer1
 ```

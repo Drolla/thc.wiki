@@ -144,6 +144,7 @@ images, etc.
 
 ```
  ### Devices linked to a physical target ###
+
  DefineDevice Sirene,state \
        -get {thc_zWay "SwitchBinary 16.0"} \
        -set {thc_zWay "SwitchBinary 16.0"} \
@@ -154,17 +155,23 @@ images, etc.
        -type level -range {0 100}
  DefineDevice Sirene,battery -range {0 100} -update 1h \
        -get {thc_zWay "Battery 16.0"} -gexpr {$Value-0.3}
+
  ### Device that acts on multiple physical targets ###
+
  DefineDevice DoubleSwitch,state \
        -get {thc_zWay "SwitchBinary 8.0"} \
        -set {thc_zWay "SwitchBinary 8.0" "SwitchBinary 8.1" "SwitchBinary 8.2"} \
        -type switch
+
  ### Virtual device, stores a scenario ###
+
  DefineDevice Surveillance,state \
        -name Surveillance -group Scenes -type switch \
        -get {thc_Virtual "Surveillance"} \
        -set {thc_Virtual "Surveillance"}
+
  ### Dummy devices that add elements to the website ###
+
  DefineDevice zWay,Links \
        -type link -data http://192.168.1.21:8083
  DefineDevice Environment,1_day \
@@ -329,6 +336,7 @@ and daylight saving time changes. The updates follow the following rules :
  set AlarmSireneOffT 3m; # Defines how long the sirens have to run after an intrusion
  set AlarmRetriggerT 5m; # Defines minimum alarm retrigger interval
  set AlertMailRetriggerT 45m; # Minimum alert mail retrigger interval
+
  # Check if any of the specified intrusion detection devices detected an activity:
  proc GetSensorEvent {} {
    foreach Sensor $::SensorDeviceList {
@@ -336,20 +344,24 @@ and daylight saving time changes. The updates follow the following rules :
    }
    return 0
  }
+
  # Disable surveillance: Disable a running siren, disable alert related jobs
  DefineJob -tag SurvDis -description "Surveillance disabling" -repeat 0 -condition {$Event(Surveillance,state)==0} {
    Set $SireneDeviceList 0
    KillJob AlarmOn AlrtMail SirenOff
  }
+
  # Intrusion detection
  DefineJob -tag Intrusion -description "Intrusion detection" \
            -repeat 0 -min_intervall $AlarmRetriggerT \
            -condition {$State(Surveillance,state)==1 && [GetSensorEvent]} {
    # An intrusion has been detected: Run new jobs to initiate the alarm and to send alert mails/SMS
+
    # Run the sirens (next heartbeat)
    DefineJob -tag AlarmOn -description "Start the alarm" {
      Set $SireneDeviceList 1
    }
+
    # Send alert mails (2 seconds later)
    DefineJob -tag AlrtMail -description "Send alert mail" -min_intervall $AlertMailRetriggerT -time +2s {
      thc_MailAlert::Send \
@@ -358,6 +370,7 @@ and daylight saving time changes. The updates follow the following rules :
        -title "Intrusion detected" \
        "Intrusion detected, [clock format $Time]"
    }
+
    # Stop running sirens automatically after a while
    DefineJob -tag SirenOff -description "Stop the alarm siren" -time +$AlarmSireneOffT {
      Set $SireneDeviceList 0
@@ -435,8 +448,9 @@ List of the following 3 elements :
 ```
  GetUrl "http://ipecho.net/plain"
  -> {200 OK 188.60.11.219}
+
  GetUrl "http://www.google.com/hello"
- -> {404 {Not Found} {[html]\<body>\<h1>404 Not Found\</h1>[/body]\</html>}}
+ -> {404 {Not Found} {<html><body><h1>404 Not Found</h1></body></html>}}
 ```
 
 ## Utilities
@@ -454,7 +468,7 @@ satisfied. If the provided condition is not true an error is raised.
 #### Examples
 
 ```
- Assert {$Value\<=1.0} "Define: The maximum allowed value is 1.0"
+ Assert {$Value<=1.0} "Define: The maximum allowed value is 1.0"
 ```
 
 ## State recovery

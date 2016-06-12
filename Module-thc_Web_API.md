@@ -19,7 +19,9 @@ The following lines provides some command request examples.
 
 ```
  192.168.1.123/api/GetDeviceStates MyLight
+
  localhost/api/SetDeviceState MyLight 0
+
  192.168.1.123/api/GetDeviceInfo
 ```
 
@@ -27,9 +29,11 @@ The following lines provides some command request examples.
 
 ```
  $.get("/api/SetDeviceState "+DeviceId+" 0");
+
  $.getJSON('/api/GetDeviceInfo', function(DevicesInfo) {
     BuildGui(DevicesInfo);
  });
+
  setInterval(function() {
     $.ajax({
        url: "/api/GetDeviceStates",
@@ -168,9 +172,9 @@ Binary device data
 
 ```
  http://localhost:8080/api/GetDeviceData Battery,1day
- -> \<\<[Binary device data>]>
+ -> <<<Binary device data>>>
  $.get("/api/GetDeviceData "+DeviceId);
- -> \<\<[Binary device data>]>
+ -> <<<Binary device data>>>
 ```
 
 ## Web server command set extension

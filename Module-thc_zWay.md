@@ -33,7 +33,7 @@ z-Way devices are defined with the global [DefineDevice] command. The
 way:
 
 ```
- {thc_zWay {[zWaveCommandGroup] \<DeviceIdentifyer>}}
+ {thc_zWay {<zWaveCommandGroup> <DeviceIdentifyer>}}
 ```
 
 The device identifier is provided by the z-Way configuration utility. The
@@ -62,19 +62,25 @@ provides some convenience command groups:
 
 ```
  thc_zWay::Init "http://192.168.1.21:8083" -user admain -password admin
+
  DefineDevice Surveillance,state -get {thc_zWay "Virtual DummyDevice_bn_5"} \
                                  -set {thc_zWay "Virtual DummyDevice_bn_5"}
+
  DefineDevice LightCave,state    -get {thc_zWay "SwitchBinary 20.1"} \
                                  -set {thc_zWay "SwitchBinary 20.1"}
+
  DefineDevice LightLiv2,state    -type level \
                                  -get {thc_zWay "SwitchMultilevel 12.2"} \
                                  -set {thc_zWay "SwitchMultilevel 12.2"}
+
  DefineDevice Sirene,state       -get {thc_zWay "SwitchBinary 16.0"} \
                                  -set {thc_zWay "SwitchBinary 16.0"}
  DefineDevice Sirene,battery     -get {thc_zWay "Battery 16.0"} -update 1h
+
  DefineDevice TagReader1,state   -get {thc_zWay "TagReader 22"} \
                                  -set {thc_zWay "SwitchBinary 22"}
  DefineDevice TagReader1,battery -get {thc_zWay "Battery 22"} -update 1h
+
  DefineDevice MultiCave,temp     -get {thc_zWay "SensorMultilevel 23.0.1"} -update 1m
  DefineDevice MultiCave,hum      -get {thc_zWay "SensorMultilevel 23.0.5"} -update 1m
  DefineDevice MultiCave,battery  -get {thc_zWay "Battery 23"} -update 1h

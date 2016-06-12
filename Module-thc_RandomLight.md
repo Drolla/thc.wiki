@@ -84,6 +84,7 @@ following variables need to be defined for the sun time calculation:
    set Longitude 6.8250
    set Latitude 47.1013
    set Zone 2 }
+
  DefineJob -tag EvalSun -time 01h -repeat 24h -init_time +0 \
            -description "Evaluate the sun shine time" {
     thc_RandomLight::EvaluateSunRiseSunSet}

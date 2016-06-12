@@ -53,7 +53,7 @@ Configure the SMTP settings inside /etc/ssmtp/ssmtp.conf
 Check with the command 'mail' that the mail settings are correct
 
 ```
- mail [MailDestinationAddress] ...
+ mail <MailDestinationAddress> ...
 ```
 
 #### Install THC
@@ -115,9 +115,9 @@ Add to the end of the file /etc/dhcpcd.conf the following lines
 
 ```
  interface eth0
- static ip_address=[IpAddress]/24                (f.e: 192.168.1.21)
- static routers=[RouterAddress]                  (f.e: 192.168.1.1)
- static domain_name_servers=[DnsServerAddress]   (f.e: 192.168.1.1)
+ static ip_address=<IpAddress>/24                (f.e: 192.168.1.21)
+ static routers=<RouterAddress>                  (f.e: 192.168.1.1)
+ static domain_name_servers=<DnsServerAddress>   (f.e: 192.168.1.1)
 ```
 
 #### Disable TV output (HDMI)

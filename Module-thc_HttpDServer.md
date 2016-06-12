@@ -19,9 +19,9 @@ be issued by applications. Examples for HTTP requests:
 ```
  http://192.168.1.21:8085/help
  -> help: This help information
- -> eval [TclCommand]: Evaluate a Tcl command and returns the result
- -> download [File]: Download a file (from a browser)
- -> show [File]: Show a file (in a browser)
+ -> eval <TclCommand>: Evaluate a Tcl command and returns the result
+ -> download <File>: Download a file (from a browser)
+ -> show <File>: Show a file (in a browser)
 ```
 
 ```
