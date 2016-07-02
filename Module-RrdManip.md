@@ -30,6 +30,10 @@ have execution privileges to run it.
  (the expression has to refer the original value with '$Value')
 ```
 
+```
+ RrdManip.tcl range <RrdDatabaseFile> <Device> <LowLimit> <HighLimit>
+```
+
 #### Description
 
 RrdManip.tcl can _list_, _add_, _rename_ or _remove_ devices from/to an existing THC
@@ -47,5 +51,6 @@ characters, ',' replaced by '_').
  /opt/thc/modules/thc_Rrd/RrdManip.tcl rename /var/thc/thc.rrd Light,Cellar Light,Basement
  /opt/thc/modules/thc_Rrd/RrdManip.tcl remove /var/thc/thc.rrd Light,Living Light,Basement
  /opt/thc/modules/thc_Rrd/RrdManip.tcl modif  /var/thc/thc.rrd Temp,Living '$Value+0.3'
+ /opt/thc/modules/thc_Rrd/RrdManip.tcl range  /var/thc/thc.rrd Temp,Living 10 35
 ```
 
