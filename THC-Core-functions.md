@@ -282,7 +282,7 @@ the same tag already exists it will be replaced by the new job.
 |[-time \<Time>]|Job execution time. Absolute and relative time definitions are accepted (see 'Time definitions'). Default: "+0" (immediate execution)
 |[-repeat \<Repeat>]|Job repetition. Absolute time definitions are accepted. If a job needs to be continuously run the repeat time has to be set to 0. By default a job is not repeated.
 |[-init_time \<Initial time>]|Optional additional initial job execution. Absolute and relative time definitions are accepted.
-|[-min_intervall \<MinimumIntervall>|Minimal interval. A job will not be executed if the interval from the last execution is smaller than the specified one. By default there is not minimum interval constraint. Absolute time definitions are accepted.
+|[-min_interval \<MinimumInterval>|Minimal interval. A job will not be executed if the interval from the last execution is smaller than the specified one. By default there is not minimum interval constraint. Absolute time definitions are accepted.
 |[-condition \<Condition>]|Condition to execute the job. By default the jobs are executed unconditionally. The condition is evaluated at the top-level in the global namespace.
 |[-description \<Description>]|Job description for logging purposes.
 |\<Command>|Command sequence that is executed at the top-level in the global namespace.
@@ -353,7 +353,7 @@ and daylight saving time changes. The updates follow the following rules :
 
  # Intrusion detection
  DefineJob -tag Intrusion -description "Intrusion detection" \
-           -repeat 0 -min_intervall $AlarmRetriggerT \
+           -repeat 0 -min_interval $AlarmRetriggerT \
            -condition {$State(Surveillance,state)==1 && [GetSensorEvent]} {
    # An intrusion has been detected: Run new jobs to initiate the alarm and to send alert mails/SMS
 
@@ -363,7 +363,7 @@ and daylight saving time changes. The updates follow the following rules :
    }
 
    # Send alert mails (2 seconds later)
-   DefineJob -tag AlrtMail -description "Send alert mail" -min_intervall $AlertMailRetriggerT -time +2s {
+   DefineJob -tag AlrtMail -description "Send alert mail" -min_interval $AlertMailRetriggerT -time +2s {
      thc_MailAlert::Send \
        -to MyAlertMail@MyHome.home \
        -from MySecuritySystem@MyHome.home \
