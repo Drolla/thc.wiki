@@ -70,8 +70,10 @@ following variables need to be defined for the sun time calculation:
 ```
  Longitude - Geographical longitude
  Latitude - Geographical latitude
- Zone - Time zone
+ Zone - Time zone in hours (e.g. +2). If set to 'auto' or '' the time
 ```
+
+zone will be automatically evaluated
 
 #### Returns
 
@@ -83,7 +85,7 @@ following variables need to be defined for the sun time calculation:
  namespace eval thc_RandomLight {
    set Longitude 6.8250
    set Latitude 47.1013
-   set Zone 2 }
+   set Zone auto }
 
  DefineJob -tag EvalSun -time 01h -repeat 24h -init_time +0 \
            -description "Evaluate the sun shine time" {
