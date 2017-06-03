@@ -59,7 +59,7 @@ arguments have to correspond to valid Tcl time expressions.
  /opt/thc/modules/thc_Rrd/RrdManip.tcl modif  /var/thc/thc.rrd Temp,Living '$Value+0.3' \
                                               -from {Jun 27 06:01:00 CEST 2016}
  /opt/thc/modules/thc_Rrd/RrdManip.tcl range  /var/thc/thc.rrd Temp,Living 10 35 \
-                                              -from {2016-06-27 06:01:00 CEST} \
-                                              -to {2016-06-27 07:00:00 CEST}
+                                              -from "2016-06-27 06:01:00 CEST" \
+                                              -to "2016-06-27 07:00:00 CEST"
 ```
 
