@@ -18,17 +18,8 @@ response is delayed.
 |Parameters|Description
 |--:|---
 |-method \<DeliveryMethod>|Mail delivery method. Has to be 'custom', 'direct_sync' or 'direct_async' (default)
-
-|Parameters|Description
-|--:|---
 |[-custom_command \<CustomCommand>]|Specifies the custom mail command that will be called if the custom delivery method is selected. The argument list of the custom command and the use of the Unix mail command 'mail' is shown in the example below.
-
-|Parameters|Description
-|--:|---
 |[-direct_args \<Direct delivery arguments>]|Arguments transferred to smtp::sendmessage if one of the direct mail delivery methods is selected
-
-|Parameters|Description
-|--:|---
 |-debug 0\|1|If set to 1 some additional log information are displayed that help debugging the email delivery method. Default: 0
 
 #### Returns
@@ -54,7 +45,7 @@ response is delayed.
     regsub -all "\"" $Title "\\\"" Title
 
     # Call the Unix mail command to send the message
-    exec bash -c "echo \"$Message\" | mail -s $Title -r $From $RecipientList"
+    exec bash -c "echo \"$Message\" | mail -s \"$Title\" -r $From $RecipientList"
  }
 ```
 
