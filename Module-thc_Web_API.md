@@ -71,11 +71,11 @@ Device information in JSON format
  http://localhost:8080/api/GetDeviceInfo
  -> {
     "Light1stFloor_state":
-      {"name":"Light1stFloor","type":"switch","range":"","group":"Light","format":"%s"},
+      {"name":"Light1stFloor","type":"switch","range":"","step":"","group":"Light","format":"%s"},
     "Temperature1stFloor_state":
-      {"name":"Temperature1stFloor","type":"level","range":"","group":"Environment","format":"%sC"},
+      {"name":"Temperature1stFloor","type":"level","range":"","step":"","group":"Environment","format":"%sC"},
     "Humidity1stFloor_state":
-      {"name":"Humidity1stFloor","type":"level","range":"","group":"Environment","format":"%s%%"}
+      {"name":"Humidity1stFloor","type":"level","range":"","step":"","group":"Environment","format":"%s%%"}
     }
 ```
 

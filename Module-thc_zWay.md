@@ -86,8 +86,8 @@ provides some convenience command groups:
  DefineDevice MultiCave,hum      -get {thc_zWay "SensorMultilevel 23.0.5"} -update 1m
  DefineDevice MultiCave,battery  -get {thc_zWay "Battery 23"} -update 1h
 
- DefineDevice FourLevelFan,state -get {thc_zWay "SwitchBinary 33.1.2"} \
-                                 -set {thc_zWay "SwitchBinary 33.1.2"}
+ DefineDevice FourLevelFan,state -get {thc_zWay "SwitchMultiBinary 33.1.2"} \
+                                 -set {thc_zWay "SwitchMultiBinary 33.1.2"}
 ```
 
 ***

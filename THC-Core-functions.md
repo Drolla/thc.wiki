@@ -126,8 +126,9 @@ images, etc.
 |[-get \<GetCommandDefinition>]|'Get' command specification
 |[-set \<SetCommandDefinition>]|'Set' command specification
 |[-update \<UpdateInterval>]|Update interval, same syntax as for \<DefineJob>, default: 0 (continuous update)
-|[-sticky 0\|1]|Defines sticky behaviour, default: 0
+|[-sticky 0\|1]|Defines sticky behavior, default: 0
 |[-range \<Range>]|Valid range specification. This is a list of a min and of a max value. Data outside of the specified range will be set to unknown ("").
+|[-step \<Step>]|Step size (used by the modules: thc_Web)
 |[-inverse 0\|1]|Performs logic state inversion, '' is defined if state is not numerical.
 |[-gexpr \<GetExpr>]|Performs an expression evaluation with the obtained value. The originally obtained value is accessed via the variable 'Value' (e.g. $Value-2.0).
 |[-name \<Name>]|Nice device name (used by the modules: thc_Rrd, thc_Web)
@@ -401,6 +402,32 @@ Kill one or multiple jobs.
 
 ```
  KillJob AlarmOn AlrtMail SirenOff LightOff RdmLight
+```
+
+#### See also
+
+[DefineJob]
+
+***
+### Proc: JobsString
+
+Returns the currently scheduled jobs in form of a formatted string.
+Useful for debugging.
+
+#### Parameters
+
+|Parameters|Description
+|--:|---
+|[WithPermanentJobs]|Adds permanent jobs to the generated string if set to 1. Default: 0.
+
+#### Returns
+
+\-
+
+#### Examples
+
+```
+ JobsString
 ```
 
 #### See also

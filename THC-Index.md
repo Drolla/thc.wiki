@@ -32,6 +32,7 @@
 
 #### C
 
+  * [Configure](Module-thc_MailAlert#proc-thc_mailalertconfigure), thc_MailAlert
   * [ConfigureRecoveryFile](THC-Core-functions#proc-configurerecoveryfile)
   * [Control](Module-thc_RandomLight#proc-thc_randomlightcontrol), thc_RandomLight
 
@@ -62,6 +63,10 @@
 #### I
 
   * [Init](Module-thc_zWay#proc-thc_zwayinit), thc_zWay
+
+#### J
+
+  * [JobsString](THC-Core-functions#proc-jobsstring)
 
 #### K
 
