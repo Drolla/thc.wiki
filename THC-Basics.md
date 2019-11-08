@@ -69,4 +69,4 @@ the instantaneous state, for devices that have a sticky state. Example:
 
 [thc::DefineDevice]: THC-Core-functions#proc-thcdefinedevice
 [thc::ResetStickyStates]: THC-Core-functions#proc-thcresetstickystates
-[thc::Rrd::Log]: Module-thc_Rrd#proc-thcrrdlog
+[thc::Rrd::Log]: Module-thc_Rrd#proc-thc::rrd::log
