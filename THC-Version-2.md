@@ -25,7 +25,7 @@ THC 2 provides a dedicated function to define the heartbeat of the system.
 #### THC 2
 
 ```
- thc::DefineHeartBeatMS 1000
+ thc::DefineHeartBeat 1000 MS
 ```
 
 ### THC core namespace change
