@@ -23,7 +23,7 @@ See also: [THC installation on a Raspberry]
 * Heartbeat definition: The heartbeat defines the update interval in milliseconds. The default update interval is 1000ms.
 
 ```
- thc::DefineHeartBeatMS 1000
+ thc::DefineHeartBeat 1000 MS
 ```
 
 * Specify a log file and a log level (level: 0 - very detailed log, 3 - log of important messages, see also [thc::DefineLog])
