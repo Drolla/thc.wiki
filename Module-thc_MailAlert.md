@@ -3,7 +3,7 @@
 This module provides functions to send mail alerts.
 
 ***
-### Proc: thc_MailAlert::Configure
+### Proc: thc::MailAlert::Configure
 
 Configures the mail delivery method. Mails can be delivered either via
 a custom mail procedure (method=custom), or using the Tcl smtp
@@ -30,14 +30,17 @@ response is delayed.
 
 ```
  # 1)
- thc_MailAlert::Configure -method direct_async
-    -direct_args {-servers mail.my_host.com -ports 25}
+ package require tls
+ thc::MailAlert::Configure \
+    -method direct_async \
+    -direct_args {-servers mail.my_host.com -ports 25
+                  -username my_name@my_host.xyz -password my_pw_123
+                  -usetls 1}
 
  # 2)
- thc_MailAlert::Configure {*}{
-    -method custom
+ thc::MailAlert::Configure \
+    -method custom \
     -custom_command mail_custom_send
- }
 
  proc mail_custom_send {Title Message RecipientList From} {
     # Backslash double quotes
@@ -51,10 +54,10 @@ response is delayed.
 
 #### See also
 
-[thc_MailAlert::Send]
+[thc::MailAlert::Send]
 
 ***
-### Proc: thc_MailAlert::Send
+### Proc: thc::MailAlert::Send
 
 Sends a mail message. Send sends a mail message to one or to multiple
 destination addresses. To use this command the command *mail* needs to
@@ -76,14 +79,14 @@ be available and configured.
 #### Examples
 
 ```
- thc_MailAlert::Send -to knopf@vaucher.ch -to 0041791234567@sms.ecall.ch \
+ thc::MailAlert::Send -to knopf@vaucher.ch -to 0041791234567@sms.ecall.ch \
                      -from myhome.vaucher@bluewin.ch -title "Alarm alert" \
                      "Sensor $Sensor triggered"
 ```
 
 #### See also
 
-[thc_MailAlert::Configure]
+[thc::MailAlert::Configure]
 
-[thc_MailAlert::Configure]: #proc-thc_mailalertconfigure
-[thc_MailAlert::Send]: #proc-thc_mailalertsend
+[thc::MailAlert::Configure]: #proc-thcmailalertconfigure
+[thc::MailAlert::Send]: #proc-thcmailalertsend

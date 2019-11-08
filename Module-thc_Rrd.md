@@ -12,7 +12,7 @@ commands are simply ignored by THC.
 ## RRD module commands
 
 ***
-### Proc: thc_Rrd::Open
+### Proc: thc::Rrd::Open
 
 Creates or opens an RRD database. This command is a wrapper of the RRDTool
 create function, using a simplified syntax. If the database doesn't
@@ -46,7 +46,7 @@ The following example opens or creates an RRD database that contains
 3 MAX and AVERAGE archives :
 
 ```
- thc_Rrd::Open -file /var/thc/thc.rrd -step 60 \
+ thc::Rrd::Open -file /var/thc/thc.rrd -step 60 \
     -rra [list 1 [expr 26*60]] \
     -rra [list 5 [expr 33*24*12]] \
     -rra [list 60 [expr 358*24]]
@@ -55,7 +55,7 @@ The following example opens or creates an RRD database that contains
 This example runs the following command under the hood :
 
 ```
- Rrd::create /var/thc/thc.rrd --step 60 --start 1409169540 \
+ thc::Rrd::create /var/thc/thc.rrd --step 60 --start 1409169540 \
     DS:Surveillance_state:GAUGE:120:U:U \
     DS:MotionSalon_state:GAUGE:120:U:U \
     DS:LightSalon_state:GAUGE:120:U:U \
@@ -68,11 +68,11 @@ This example runs the following command under the hood :
 
 #### See also
 
-[thc_Rrd::Log], [thc_Rrd::Graph],
+[thc::Rrd::Log], [thc::Rrd::Graph],
 RrdCreate documentation on [http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html]
 
 ***
-### Proc: thc_Rrd::Log
+### Proc: thc::Rrd::Log
 
 Logs the devices states. This command calls the RRDTool update
 function. The states of all declared devices is written to the opened
@@ -80,8 +80,8 @@ RRD database.
 
 For devices that have a sticky state, this sticky state is written
 instead of the instantaneous state. The sticky states has usually to
-be cleared with [ResetStickyStates] after having logged them by
-thc_Rrd::Log.
+be cleared with [thc::ResetStickyStates] after having logged them by
+thc::Rrd::Log.
 
 #### Returns
 
@@ -90,16 +90,16 @@ thc_Rrd::Log.
 #### Examples
 
 ```
- thc_Rrd::Log; ResetStickyStates
+ thc::Rrd::Log; thc::ResetStickyStates
 ```
 
 #### See also
 
-[thc_Rrd::Open], [thc_Rrd::Graph], [ResetStickyStates],
+[thc::Rrd::Open], [thc::Rrd::Graph], [thc::ResetStickyStates],
 RrdUpdate documentation on [http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html]
 
 ***
-### Proc: thc_Rrd::Graph
+### Proc: thc::Rrd::Graph
 
 Generates a graph picture. This command calls the RRDTool graph
 function. The -type option allows specifying if the graphs have to be
@@ -115,7 +115,7 @@ built with the 'array names' command that is applied on the
 GetDeviceCommand array variable.
 
 By specifying a dummy device the generated images can be displayed on
-the website (see [DefineDevice]).
+the website (see [thc::DefineDevice]).
 
 #### Parameters
 
@@ -135,7 +135,7 @@ the website (see [DefineDevice]).
 Plot of binary device states:
 
 ```
- thc_Rrd::Graph \
+ thc::Rrd::Graph \
    -file $::LogDir/thc.png \
    -type binary \
    -rrd_arguments [list \
@@ -152,7 +152,7 @@ Plot of binary device states:
 Plot of analog device states :
 
 ```
- thc_Rrd::Graph \
+ thc::Rrd::Graph \
    -file $::LogDir/thc_bat.png \
    -type analog \
    -rrd_arguments [list \
@@ -167,7 +167,7 @@ Plot of analog device states :
 Plot two analog device states with different scales :
 
 ```
- thc_Rrd::Graph \
+ thc::Rrd::Graph \
    -file $::LogDir/thc_env.png \
    -type analog \
    -rrd_arguments [list \
@@ -182,23 +182,23 @@ Plot two analog device states with different scales :
 Display the generated image in the website: Use a dummy device :
 
 ```
- DefineDevice Battery,26hours \
+ thc::DefineDevice Battery,26hours \
        -name Battery -group "Graphs 26 hours" \
        -type image -data $::LogDir/thc_bat.png
 ```
 
 #### See also
 
-[thc_Rrd::Open], [thc_Rrd::Log],
+[thc::Rrd::Open], [thc::Rrd::Log],
 RrdGraph  documentation on [http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html],
 Rrd RPN documentation on [http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html]
 
-[DefineDevice]: THC-Core-functions#proc-definedevice
-[ResetStickyStates]: THC-Core-functions#proc-resetstickystates
 [http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html]: http://http://oss.oetiker.ch/rrdtool/doc/rrdgraph_rpn.en.html
 [http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html]: http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html
 [http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html]: http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html
 [http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html]: http://oss.oetiker.ch/rrdtool/doc/rrdupdate.en.html
-[thc_Rrd::Graph]: #proc-thc_rrdgraph
-[thc_Rrd::Log]: #proc-thc_rrdlog
-[thc_Rrd::Open]: #proc-thc_rrdopen
+[thc::DefineDevice]: THC-Core-functions#proc-thcdefinedevice
+[thc::ResetStickyStates]: THC-Core-functions#proc-thcresetstickystates
+[thc::Rrd::Graph]: #proc-thcrrdgraph
+[thc::Rrd::Log]: #proc-thcrrdlog
+[thc::Rrd::Open]: #proc-thcrrdopen

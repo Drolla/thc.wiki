@@ -7,10 +7,10 @@ with the Raspbian/Debian Wheezy operating system.
 
 #### Install Tcl
 
-Run the following command to install Tcl without graphical extension (Tk)
+Run the following command to install Tcl 8.5 without graphical extension (Tk)
 
 ```
- sudo apt-get install tcl
+ sudo apt-get install tcl8.5
 ```
 
 Optionally you can also install the graphical extension/toolkit Tk by running
@@ -29,7 +29,7 @@ Run the following command to install the RRDTool library for Tcl
 ```
 
 You can also install the standalone RRDTools. This provides tools to manipulate
-the RRD databases
+the RRD databases:
 
 ```
  sudo apt-get install rrdtool
@@ -62,8 +62,8 @@ Download a fresh THC package copy from GitHub, unzip and copy it into /opt/thc
 and make the main THC program file executable :
 
 ```
- wget -q -O thc-master.zip https://github.com/Drolla/thc/archive/master.zip
- sudo unzip -d /opt thc-master.zip
+ wget -q -O /tmp/thc-master.zip https://github.com/Drolla/thc/archive/master.zip
+ sudo unzip -d /opt /tmp/thc-master.zip
  sudo mv /opt/thc-master /opt/thc
  sudo chmod 775 /opt/thc/bin/thc.tcl
 ```
@@ -71,13 +71,13 @@ and make the main THC program file executable :
 Edit the configuration file _config.tcl_ in the THC home directory. See [Configuring THC].
 
 ```
- nano /opt/thc/config.tcl
+ sudo nano /opt/thc/config.tcl
 ```
 
 Create the log directory if necessary (default log directory is /var/thc).
 
 ```
- sudo mkdir /var/thc
+ sudo mkdir -p /var/thc
 ```
 
 #### Setup THC as a service
@@ -92,7 +92,7 @@ make it executable, and register it:
  sudo update-rc.d thc.sh defaults 98 02
 ```
 
-### zWay/Razberry installation
+### z-Way/Razberry installation
 
 To download the latest Z-Way version for your RaZberry, execute the following
 line:
@@ -103,29 +103,15 @@ line:
 
 Avoid using z-Way version 1.7; performance issues have been observed with
 this version. THC has been successfully tested with z-Way v1.5.0, 1.5.1, 2.0.1,
-2.1.1, 2.2.0.
+2.1.1, 2.2.0, 2.3.8, 3.01
 
-### Others
-
-#### Configure static IP address
-
-Dhcpcd based configuration (Raspbian Wheezy 2015-05-05 and further, Raspbian Jessie 2015-09-24 and further).
-See http://raspberrypi.stackexchange.com/questions/37920/how-do-i-set-up-networking-wifi-static-ip
-Add to the end of the file /etc/dhcpcd.conf the following lines
+#### Install the THC extension for z-Way
 
 ```
- interface eth0
- static ip_address=<IpAddress>/24                (f.e: 192.168.1.21)
- static routers=<RouterAddress>                  (f.e: 192.168.1.1)
- static domain_name_servers=<DnsServerAddress>   (f.e: 192.168.1.1)
+ sudo cp /opt/thc/modules/thc_zWay/thc_zWay.js /opt/z-way-server/automation
 ```
 
-#### Disable TV output (HDMI)
-
-Execute the following command
-
-```
- sudo /opt/vc/bin/tvservice -o
-```
+See also [thc_zWay] for more details regarding the THC setup for z-Way/Razberry.
 
 [Configuring THC]: THC-Getting-started#configuring-thc
+[thc_zWay]: thc_zWay

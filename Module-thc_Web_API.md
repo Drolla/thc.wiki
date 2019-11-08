@@ -8,10 +8,10 @@ information about the web server.
 
 The web server provided by the module [Web interface] responds to *get*
 requests. It return either files or results from the commands provided
-by the _thc_Web::API_ namespace.
+by the _thc::Web::API_ namespace.
 
 * File requests: The URL has to point to an existing file inside the web home directory 'modules/thc_Web/www_simple/'. The master HTML file *index.html* will be returned if the URL is an empty string. If 'gzip' encoding is accepted, and an equivalent compressed file with the ending '.gz' is available, this compressed file will be returned.
-* Command requests: If an URL starts with /api/ the tail string will be considered as command that will be executed and whose result will be returned. Command and arguments have to be separated by spaces (Tcl syntax). The web server support all commands that are part of the namespace _thc_Web::API_. An initial commands set is provided by this sub module (see \<Web server commands>), but it can be extended if necessary (see \<Web server command set extension>).
+* Command requests: If an URL starts with /api/ the tail string will be considered as command that will be executed and whose result will be returned. Command and arguments have to be separated by spaces (Tcl syntax). The web server support all commands that are part of the namespace _thc::Web::API_. An initial commands set is provided by this sub module (see \<Web server commands>), but it can be extended if necessary (see \<Web server command set extension>).
 
 The following lines provides some command request examples.
 
@@ -49,7 +49,7 @@ The following lines provides some command request examples.
 This section provides the list of the standard web server commands.
 
 ***
-### Proc: thc_Web::API::GetDeviceInfo
+### Proc: thc::Web::API::GetDeviceInfo
 
 Returns device information. GetDeviceInfo returns information about all
 available devices in the JSON format. The keys of the returned main
@@ -80,7 +80,7 @@ Device information in JSON format
 ```
 
 ***
-### Proc: thc_Web::API::GetDeviceStatesAfterEvent
+### Proc: thc::Web::API::GetDeviceStatesAfterEvent
 
 Waits on event and returns device states. GetDeviceStatesAfterEvent
 waits on a change of a device state (event) and returns then the new
@@ -104,7 +104,7 @@ Device states in the JSON format
 ```
 
 ***
-### Proc: thc_Web::API::GetDeviceStates
+### Proc: thc::Web::API::GetDeviceStates
 
 Returns device states. GetDeviceStatesAfterEvent returns then the
 current device states in the JSON format. This returned list contains
@@ -127,7 +127,7 @@ Device states in the JSON format
 ```
 
 ***
-### Proc: thc_Web::API::SetDeviceState
+### Proc: thc::Web::API::SetDeviceState
 
 Set device states. SetDeviceState sets the states of a list of devices
 accordantly to a specified level.
@@ -153,7 +153,7 @@ Device states in the JSON format
 ```
 
 ***
-### Proc: thc_Web::API::GetDeviceData
+### Proc: thc::Web::API::GetDeviceData
 
 Get device data. GetDeviceData returns the data attached to a device,
 usually stored in an external file.
@@ -180,13 +180,13 @@ Binary device data
 ## Web server command set extension
 
 The initial web server command set can be extended by defining additional
-commands inside the namespace *thc_Web::API*. Such command definitions
+commands inside the namespace *thc::Web::API*. Such command definitions
 can for example be made inside the THC configuration file. The web server
 commands need to return a list with 2 elements; The first one is the HTTP
 response MIME type, the second one is the HTTP response itself.
 
 ```
- namespace eval thc_Web::API {
+ namespace eval ::thc::Web::API {
     proc GetDateTime {
        return [list text/plain \
                     [clock format $::Time -format {%A, %Y.%m.%d, %H:%M:%S}]]
@@ -200,7 +200,7 @@ path. The web server will in this case return the MIME type related to the
 file extension together with the file content.
 
 ```
- namespace eval thc_Web::API {
+ namespace eval ::thc::Web::API {
     proc GetLogo {
        return [list file "/opt/mystuff/mylogo.gif"]
     }
@@ -222,10 +222,10 @@ The web server is recognizes the following file extensions :
 
 If a file extension is not recognized the MIME type 'text/plain' is returned.
 Additional MIME types can be declared via the array variable
-thc_Web::HttpdMimeType. Example:
+thc::Web::HttpdMimeType. Example:
 
 ```
- set thc_Web::HttpdMimeType(.mp4) "audio/mp4"
+ set thc::Web::HttpdMimeType(.mp4) "audio/mp4"
 ```
 
 [Web interface]: Module-thc_Web#web-interface

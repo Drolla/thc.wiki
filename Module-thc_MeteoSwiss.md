@@ -28,7 +28,7 @@ The definition of an MeteoSwiss devices requires the declaration of the
 #### Examples
 
 ```
- DefineDevice Bern,temp \
+ thc::DefineDevice Bern,temp \
     -name Bern -group Environment -format "%sC" -range {-30 50} -update 10m \
     -get {thc_MeteoSwiss {"BER" "temperature"}}
 ```

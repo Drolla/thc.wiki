@@ -3,7 +3,9 @@
 ## Introduction and setup
 
 The thc_OpenWeatherMap module implements THC devices that get data from the
-OpenWeatherMap site.
+OpenWeatherMap site. A registration is required to use the OpenWeatherMap
+service. The API key obtained during the registration process needs to be
+declared with the [thc::OpenWeatherMap::Configure] command.
 
 To get weather data you need first to know a location recognized by
 OpenWeatherMap. The location can either be defined via the city name, the
@@ -30,8 +32,34 @@ The definition of an OpenWeatherMap devices requires the declaration of the
 #### Examples
 
 ```
- DefineDevice Bern,temp \
+ thc::OpenWeatherMap::Configure \
+    -api_key 1234567890abcd
+
+ thc::DefineDevice Bern,temp \
     -name Bern -group Environment -format "%sC" -range {-30 50} -update 10m \
     -get {thc_OpenWeatherMap {"Bern,ch" "temp"}}
 ```
 
+***
+### Proc: thc::OpenWeatherMap::Configure
+
+Configures the OpenWeatherMap access.
+
+#### Parameters
+
+|Parameters|Description
+|--:|---
+|[-api_key \<API_Key>]|OpenWeatherMap API Key.
+
+#### Returns
+
+\-
+
+#### Examples
+
+```
+ thc::OpenWeatherMap::Configure \
+    -api_key 1234567890abcd
+```
+
+[thc::OpenWeatherMap::Configure]: #proc-thcopenweathermapconfigure

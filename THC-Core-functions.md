@@ -10,9 +10,9 @@ These functions are completed with additional ones provided by modules.
 THC provides continuously information about ongoing activities activities,
 scheduled and executed jobs, and eventually encountered failures. The level
 of detail as well as the log destination is specified with the command
-[DefineLog]. The command [Log] is available to log a message. It is used by
-THC itself and by the provided extension modules, but it can also be used
-inside the user scripts and jobs.
+[thc::DefineLog]. The command [thc::Log] is available to log a message. It
+is used by THC itself and by the provided extension modules, but it can also
+be used inside the user scripts and jobs.
 
 The level of detail is defined by the log level which is specified in the
 following way:
@@ -25,7 +25,7 @@ following way:
 |3|Logs only important commands and errors
 
 ***
-### Proc: DefineLog
+### Proc: thc::DefineLog
 
 Configures the activity logging. DefineLog opens the log file and
 specifies the level of details that will be logged.
@@ -49,19 +49,19 @@ inside the configuration file.
 #### Examples
 
 ```
- DefineLog stdout 1
+ thc::DefineLog stdout 1
 ```
 
 ```
- DefineLog "/var/thc/thc_server.log"
+ thc::DefineLog "/var/thc/thc_server.log"
 ```
 
 #### See also
 
-[Log]
+[thc::Log]
 
 ***
-### Proc: Log
+### Proc: thc::Log
 
 Log a message.
 
@@ -79,24 +79,24 @@ Log a message.
 #### Examples
 
 ```
- Log {Switch light on: $Device} 2
+ thc::Log {Switch light on: $Device} 2
 ```
 
 #### See also
 
-[DefineLog]
+[thc::DefineLog]
 
 ## Device control
 
 The following group of commands allows controlling the different devices.
 
 ***
-### Proc: DefineDevice
+### Proc: thc::DefineDevice
 
 Registers a device. This command registers a device with all
 the information relevant for the device. Once the device is registered
-its state is recorded and set via the global commands [Update] and
-[Set], which call the commands specified respectively with the *-get*
+its state is recorded and set via the global commands [thc::Update] and
+[thc::Set], which call the commands specified respectively with the *-get*
 and *-set* command definition parameters.
 
 A command definition is a list with a first element that specifies the
@@ -106,7 +106,7 @@ the device details.
 The state of a registered device is by default updated automatically
 each heartbeat. A slower update rate can be selected via the option
 *-update*. The provided update time interval uses the same time syntax
-as the absolute time definitions of the [DefineJob] command. It is
+as the absolute time definitions of the [thc::DefineJob] command. It is
 recommended to use reasonable slow update rates to reduce the
 interactions with the target devices (e.g. "1h" for battery updates,
 "10m" for weather data updates, etc.).
@@ -146,46 +146,46 @@ images, etc.
 ```
  ### Devices linked to a physical target ###
 
- DefineDevice Sirene,state \
+ thc::DefineDevice Sirene,state \
        -get {thc_zWay "SwitchBinary 16.0"} \
        -set {thc_zWay "SwitchBinary 16.0"} \
        -type switch
- DefineDevice Dimmer,state \
+ thc::DefineDevice Dimmer,state \
        -get {thc_zWay "SwitchMultilevel 16.0"} \
        -set {thc_zWay "SwitchMultilevel 16.0"} \
        -type level -range {0 100}
- DefineDevice Sirene,battery -range {0 100} -update 1h \
+ thc::DefineDevice Sirene,battery -range {0 100} -update 1h \
        -get {thc_zWay "Battery 16.0"} -gexpr {$Value-0.3}
 
  ### Device that acts on multiple physical targets ###
 
- DefineDevice DoubleSwitch,state \
+ thc::DefineDevice DoubleSwitch,state \
        -get {thc_zWay "SwitchBinary 8.0"} \
        -set {thc_zWay "SwitchBinary 8.0" "SwitchBinary 8.1" "SwitchBinary 8.2"} \
        -type switch
 
  ### Virtual device, stores a scenario ###
 
- DefineDevice Surveillance,state \
+ thc::DefineDevice Surveillance,state \
        -name Surveillance -group Scenes -type switch \
        -get {thc_Virtual "Surveillance"} \
        -set {thc_Virtual "Surveillance"}
 
  ### Dummy devices that add elements to the website ###
 
- DefineDevice zWay,Links \
+ thc::DefineDevice zWay,Links \
        -type link -data http://192.168.1.21:8083
- DefineDevice Environment,1_day \
+ thc::DefineDevice Environment,1_day \
        -name Environment -group "Graphs 1 day" \
        -type image -data $::LogDir/thc_env_1d.png
 ```
 
 #### See also
 
-[Update], [Set], [ResetStickyStates]
+[thc::Update], [thc::Set], [thc::ResetStickyStates]
 
 ***
-### Proc: Update
+### Proc: thc::Update
 
 Update device states. The device states will be stored inside the State
 array variable. A new state will be set to '' if getting the device
@@ -208,17 +208,17 @@ interval.
 #### Examples
 
 ```
- Update {LightCorridor,state Siren,state}
+ thc::Update {LightCorridor,state Siren,state}
 ```
 
 #### See also
 
-[Set]
+[thc::Set]
 
 ***
-### Proc: Set
+### Proc: thc::Set
 
-Set device state. This command sets the state for one or multiple
+Set device states. This command sets the state for one or multiple
 devices. The updated effective states will be stored inside
 the *NextState* array variable. The state change will be applied
 beginning of the next heartbeat cycle (e.g. the *State* array
@@ -238,15 +238,42 @@ variable will be updated).
 #### Examples
 
 ```
- Set {LightCorridor,state LightCave,state} 1
+ thc::Set {LightCorridor,state LightCellar,state} 1
 ```
 
 #### See also
 
-[Update]
+[thc::Update], [thc::Get]
 
 ***
-### Proc: ResetStickyStates
+### Proc: thc::Get
+
+Get device states. This command returns the state for one or multiple
+devices.
+
+#### Parameters
+
+|Parameters|Description
+|--:|---
+|\<DeviceList>|Device list
+
+#### Returns
+
+\-
+
+#### Examples
+
+```
+ thc::Get {LightCorridor,state LightCellar,state}
+    {1 0}
+```
+
+#### See also
+
+[thc::Set]
+
+***
+### Proc: thc::ResetStickyStates
 
 Reset sticky states. Performs a reset of the registered sticky states.
 
@@ -257,19 +284,19 @@ Reset sticky states. Performs a reset of the registered sticky states.
 #### Examples
 
 ```
- ResetStickyStates
+ thc::ResetStickyStates
 ```
 
 #### See also
 
-[DefineDevice]
+[thc::DefineDevice]
 
 ## Job handling
 
 The following commands allow defining and deleting jobs.
 
 ***
-### Proc: DefineJob
+### Proc: thc::DefineJob
 
 Registers a new job. A job is a command sequence that is executed
 either at a certain moment or in a certain interval. If a job with
@@ -340,22 +367,22 @@ and daylight saving time changes. The updates follow the following rules :
 
  # Check if any of the specified intrusion detection devices detected an activity:
  proc GetSensorEvent {} {
-   foreach Sensor $::SensorDeviceList {
-     if {$::Event($Sensor)==1} {return 1}
+   foreach Sensor $SensorDeviceList {
+     if {$thc::Event($Sensor)==1} {return 1}
    }
    return 0
  }
 
  # Disable surveillance: Disable a running siren, disable alert related jobs
- DefineJob -tag SurvDis -description "Surveillance disabling" -repeat 0 -condition {$Event(Surveillance,state)==0} {
+ thc::DefineJob -tag SurvDis -description "Surveillance disabling" -repeat 0 -condition {$Event(Surveillance,state)==0} {
    Set $SireneDeviceList 0
    KillJob AlarmOn AlrtMail SirenOff
  }
 
  # Intrusion detection
- DefineJob -tag Intrusion -description "Intrusion detection" \
+ thc::DefineJob -tag Intrusion -description "Intrusion detection" \
            -repeat 0 -min_interval $AlarmRetriggerT \
-           -condition {$State(Surveillance,state)==1 && [GetSensorEvent]} {
+           -condition {$thc::State(Surveillance,state)==1 && [GetSensorEvent]} {
    # An intrusion has been detected: Run new jobs to initiate the alarm and to send alert mails/SMS
 
    # Run the sirens (next heartbeat)
@@ -381,10 +408,10 @@ and daylight saving time changes. The updates follow the following rules :
 
 #### See also
 
-[KillJob]
+[thc::KillJob]
 
 ***
-### Proc: KillJob
+### Proc: thc::KillJob
 
 Kill one or multiple jobs.
 
@@ -401,15 +428,15 @@ Kill one or multiple jobs.
 #### Examples
 
 ```
- KillJob AlarmOn AlrtMail SirenOff LightOff RdmLight
+ thc::KillJob AlarmOn AlrtMail SirenOff LightOff RdmLight
 ```
 
 #### See also
 
-[DefineJob]
+[thc::DefineJob]
 
 ***
-### Proc: JobsString
+### Proc: thc::JobsString
 
 Returns the currently scheduled jobs in form of a formatted string.
 Useful for debugging.
@@ -427,17 +454,67 @@ Useful for debugging.
 #### Examples
 
 ```
- JobsString
+ thc::JobsString
 ```
 
 #### See also
 
-[DefineJob]
+[thc::DefineJob]
+
+## Utilities
+
+***
+### Proc: thc::Assert
+
+Assert a condition. This procedure assert that a condition is
+satisfied. If the provided condition is not true an error is raised.
+
+#### Parameters
+
+|Parameters|Description
+|--:|---
+|\<Condition>|Logic condition that needs to be satisfied
+|\<Message>|Error message
+
+#### Returns
+
+\-
+
+#### Examples
+
+```
+ thc::Assert {$Value<=1.0} "Define: The maximum allowed value is 1.0"
+```
+
+## Time handling
+
+***
+### Proc: thc::DefineHeartBeat
+
+Defines the heart beat. This procedure defines the heart beat rate that
+is the interval in which THC updates the device states.
+
+#### Parameters
+
+|Parameters|Description
+|--:|---
+|\<HeartBeat>|Heart beat value
+|[Unit]|Unit, accepted units are S and MS, default=MS
+
+#### Returns
+
+\-
+
+#### Examples
+
+```
+ thc::DefineHeartBeat 1000 ms
+```
 
 ## HTTP communication
 
 ***
-### Proc: GetUrl
+### Proc: thc::GetUrl
 
 Performs HTTP transactions. This command performs HTTP transactions
 using the http::geturl command that is extended by following features:
@@ -473,29 +550,11 @@ List of the following 3 elements :
 #### Examples
 
 ```
- GetUrl "http://ipecho.net/plain"
+ thc::GetUrl "http://ipecho.net/plain"
  -> {200 OK 188.60.11.219}
 
- GetUrl "http://www.google.com/hello"
+ thc::GetUrl "http://www.google.com/hello"
  -> {404 {Not Found} {<html><body><h1>404 Not Found</h1></body></html>}}
-```
-
-## Utilities
-
-***
-### Proc: Assert
-
-Assert a condition. This procedure assert that a condition is
-satisfied. If the provided condition is not true an error is raised.
-
-#### Returns
-
-\-
-
-#### Examples
-
-```
- Assert {$Value<=1.0} "Define: The maximum allowed value is 1.0"
 ```
 
 ## State recovery
@@ -503,16 +562,16 @@ satisfied. If the provided condition is not true an error is raised.
 State backup and restore mechanism. THC allows setting up a backup/restore
 mechanism that allows restoring important device states, variables, etc
 after a crash once THC is restarted. To use this mechanism a backup file
-needs to be specified first with [ConfigureRecoveryFile]. Then, devices whose
-states should be restored can be declared with [DefineRecoveryDeviceStates].
+needs to be specified first with [thc::ConfigureRecoveryFile]. Then, devices whose
+states should be restored can be declared with [thc::DefineRecoveryDeviceStates].
 The restoration of custom settings and variables is defined
-with [DefineRecoveryCommand].
+with [thc::DefineRecoveryCommand].
 
 ***
-### Proc: ConfigureRecoveryFile
+### Proc: thc::ConfigureRecoveryFile
 
-Defines the recovery file. This file needs to
-be specified before a recovery command or device is defined.
+Defines the recovery file. This file needs to be specified before
+a recovery command or device is defined.
 
 #### Parameters
 
@@ -527,11 +586,11 @@ be specified before a recovery command or device is defined.
 #### Examples
 
 ```
- ConfigureRecoveryFile "/var/thc/thc_server.state"
+ thc::ConfigureRecoveryFile "/var/thc/thc_server.state"
 ```
 
 ***
-### Proc: DefineRecoveryCommand
+### Proc: thc::DefineRecoveryCommand
 
 Defines a recovery command. The defined command will be added to the
 recovery file that is executed if THC restarts. Variables can be
@@ -552,12 +611,12 @@ command.
 #### Examples
 
 ```
- DefineRecoveryCommand DeviceState {Set Surveillance,state 0}
- DefineRecoveryCommand VariableState {set MyVar 123}
+ thc::DefineRecoveryCommand DeviceState {Set Surveillance,state 0}
+ thc::DefineRecoveryCommand VariableState {set MyVar 123}
 ```
 
 ***
-### Proc: DefineRecoveryDeviceStates
+### Proc: thc::DefineRecoveryDeviceStates
 
 Defines device states that have to be backed up. The provided arguments
 are the devices whose states need to be backed up, and recovered during
@@ -577,17 +636,18 @@ this command can also be executed once per device.
 #### Examples
 
 ```
- DefineRecoveryDeviceStates Surveillance,state
+ thc::DefineRecoveryDeviceStates Surveillance,state
 ```
 
-[ConfigureRecoveryFile]: #proc-configurerecoveryfile
-[DefineDevice]: #proc-definedevice
-[DefineJob]: #proc-definejob
-[DefineLog]: #proc-definelog
-[DefineRecoveryCommand]: #proc-definerecoverycommand
-[DefineRecoveryDeviceStates]: #proc-definerecoverydevicestates
-[KillJob]: #proc-killjob
-[Log]: #proc-log
-[ResetStickyStates]: #proc-resetstickystates
-[Set]: #proc-set
-[Update]: #proc-update
+[thc::ConfigureRecoveryFile]: #proc-thcconfigurerecoveryfile
+[thc::DefineDevice]: #proc-thcdefinedevice
+[thc::DefineJob]: #proc-thcdefinejob
+[thc::DefineLog]: #proc-thcdefinelog
+[thc::DefineRecoveryCommand]: #proc-thcdefinerecoverycommand
+[thc::DefineRecoveryDeviceStates]: #proc-thcdefinerecoverydevicestates
+[thc::Get]: #proc-thcget
+[thc::KillJob]: #proc-thckilljob
+[thc::Log]: #proc-thclog
+[thc::ResetStickyStates]: #proc-thcresetstickystates
+[thc::Set]: #proc-thcset
+[thc::Update]: #proc-thcupdate

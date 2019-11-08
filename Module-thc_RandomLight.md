@@ -1,7 +1,35 @@
 # Random light control
 
 ***
-### Proc: thc_RandomLight::Define
+### Proc: thc::RandomLight::Configure
+
+Configures the geographical location and time zone.
+
+#### Parameters
+
+|Parameters|Description
+|--:|---
+|[-longitude \<Longitude>|Geographical longitude
+|[-latitude \<Latitude>|Geographical latitude
+|[-zone \<Zone>]|Time zone in hours (e.g. +2). If set to 'auto' or '' the time zone will be automatically evaluated. Default: 'auto'
+
+#### Returns
+
+\-
+
+#### Examples
+
+```
+ thc::RandomLight::Configure \
+    -longitude 6.8250 -latitude 47.1013 -zone "auto"
+```
+
+#### See also
+
+[thc::RandomLight::Define]
+
+***
+### Proc: thc::RandomLight::Define
 
 Defines the random control settings for one device
 
@@ -22,16 +50,17 @@ Defines the random control settings for one device
 #### Examples
 
 ```
- Define LightSalon,state -time {7.2 $SunriseT-0.3 $SunsetT+0.0 21.5} \
-                         -min_interval 0.30 -probability_on 0.2
+ thc::RandomLight::Define LightSalon,state \
+            -time {7.2 $SunriseT-0.3 $SunsetT+0.0 21.5} \
+            -min_interval 0.30 -probability_on 0.2
 ```
 
 #### See also
 
-[thc_RandomLight::Control]
+[thc::RandomLight::Control]
 
 ***
-### Proc: thc_RandomLight::Control
+### Proc: thc::RandomLight::Control
 
 Applies random settings to the lights
 
@@ -48,30 +77,25 @@ Applies random settings to the lights
 #### Examples
 
 ```
- DefineJob -tag RdmLight -repeat 1m -description "Random light" {
-    thc_RandomLight::Control}
+ thc::DefineJob -tag RdmLight -repeat 1m -description "Random light" {
+    thc::RandomLight::Control }
 ```
 
 ```
- thc_RandomLight::Control 0
+ thc::RandomLight::Control 0
 ```
 
 #### See also
 
-[thc_RandomLight::Define]
+[thc::RandomLight::Define]
 
 ***
-### Proc: thc_RandomLight::EvaluateSunRiseSunSet
+### Proc: thc::RandomLight::EvaluateSunRiseSunSet
 
 Evaluates sun rise and set time. These two times are stored
 respectively inside the variables SunriseT and SunsetT. The
-following variables need to be defined for the sun time calculation:
-
-||Description
-|--:|---
-|Longitude|Geographical longitude
-|Latitude|Geographical latitude
-|Zone|Time zone in hours (e.g. +2). If set to 'auto' or '' the time zone will be automatically evaluated
+geographical location and time zone has to be defined to use this
+function.
 
 #### Returns
 
@@ -80,19 +104,18 @@ following variables need to be defined for the sun time calculation:
 #### Examples
 
 ```
- namespace eval thc_RandomLight {
-   set Longitude 6.8250
-   set Latitude 47.1013
-   set Zone auto }
+ ::thc::RandomLight::Configure \
+                        -longitude 6.8250 -latitude 47.1013 -zone auto
 
- DefineJob -tag EvalSun -time 01h -repeat 24h -init_time +0 \
-           -description "Evaluate the sun shine time" {
-    thc_RandomLight::EvaluateSunRiseSunSet}
+ thc::DefineJob -tag EvalSun -time 01h -repeat 24h -init_time +0 \
+                -description "Evaluate the sun shine time" {
+    thc::RandomLight::EvaluateSunRiseSunSet }
 ```
 
 #### See also
 
-[thc_RandomLight::Define]
+[thc::RandomLight::Configure] \<thc::RandomLight::Define>
 
-[thc_RandomLight::Control]: #proc-thc_randomlightcontrol
-[thc_RandomLight::Define]: #proc-thc_randomlightdefine
+[thc::RandomLight::Configure]: #proc-thcrandomlightconfigure
+[thc::RandomLight::Control]: #proc-thcrandomlightcontrol
+[thc::RandomLight::Define]: #proc-thcrandomlightdefine

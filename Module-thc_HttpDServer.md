@@ -10,7 +10,7 @@ doesn't provide any security or authentication and should therefore be
 disabled in an insecure environment.
 
 ***
-### Proc: thc_HttpDServer::Start
+### Proc: thc::HttpDServer::Start
 
 Start the HTTP server. This command starts an HTTP server at the
 specified port. It accepts Tcl commands, evaluates them,
@@ -29,11 +29,11 @@ HTTP server socket identifier
 #### Examples
 
 ```
- thc_HttpDServer::Start 8085
+ thc::HttpDServer::Start 8085
 ```
 
 ***
-### Proc: thc_HttpDServer::Stop
+### Proc: thc::HttpDServer::Stop
 
 Closes a running HTTP server.
 
@@ -44,6 +44,6 @@ Closes a running HTTP server.
 #### Examples
 
 ```
- thc_HttpDServer::Stop
+ thc::HttpDServer::Stop
 ```
 
