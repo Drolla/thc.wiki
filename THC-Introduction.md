@@ -30,8 +30,8 @@ Start exploring the documentation resources for THC.
 * [THC - Developers] provides information for developers that write THC modules or that contribute to the evolution of THC.
 * [THC - Version 2] provides information about the internal changes from THC version 1 to 2 and a migration guide for the user configuation scripts.
 
-[THC - Basics]: THC-Basics#thc---basics
-[THC - Core functions]: THC-Core-functions#thc---core-functions
-[THC - Developers]: THC-Developers#thc---developers
-[THC - Getting started]: THC-Getting-started#thc---getting-started
-[THC - Version 2]: THC-Version-2#thc---version-2
+[THC - Basics]: THC - Basics
+[THC - Core functions]: THC - Core functions
+[THC - Developers]: THC - Developers
+[THC - Getting started]: THC - Getting started
+[THC - Version 2]: THC - Version 2

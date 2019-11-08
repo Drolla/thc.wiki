@@ -129,8 +129,8 @@ If you started in your configuration file a web server you can now open in your 
  http://<ThcInstallHost>:<ThcPort>
 ```
 
-[THC installation on a Raspberry]: Target-Raspberry-installation#thc-installation-on-a-raspberry
-[thc::DefineDevice]: THC-Core-functions#proc-thcdefinedevice
-[thc::DefineJob]: THC-Core-functions#proc-thcdefinejob
-[thc::DefineLog]: THC-Core-functions#proc-thcdefinelog
-[thc::zWay::Init]: Module-thc_zWay#proc-thczwayinit
+[THC installation on a Raspberry]: THC installation on a Raspberry
+[thc::DefineDevice]: thc::DefineDevice
+[thc::DefineJob]: thc::DefineJob
+[thc::DefineLog]: thc::DefineLog
+[thc::zWay::Init]: thc::zWay::Init

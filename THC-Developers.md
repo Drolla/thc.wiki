@@ -59,4 +59,4 @@ When the states of all devices are updated every heartbeat, the 'Get' command of
  thc::zWay::Set {"SwitchBinary 8.1" "SwitchBinary 9.2"} 1
 ```
 
-[thc::DefineDevice]: THC-Core-functions#proc-thcdefinedevice
+[thc::DefineDevice]: thc::DefineDevice

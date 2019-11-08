@@ -48,5 +48,5 @@ Closes a running HTTP web server.
  thc::Web::Stop
 ```
 
-[Web server API]: Module-thc_Web_API#web-server-api
+[Web server API]: Web server API
 [thc::Web::Start]: #proc-thcwebstart
