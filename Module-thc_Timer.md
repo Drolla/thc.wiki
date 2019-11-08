@@ -106,7 +106,7 @@ Timer task list
 
 [thc::Timer::Define], [thc::Timer::Delete]
 
-[Web interface]: Web interface
+[Web interface]: Module-thc_Web#web-interface
 [thc::ConfigureRecoveryFile]: THC-Core-functions#proc-thcconfigurerecoveryfile
 [thc::Timer::Define]: #proc-thctimerdefine
 [thc::Timer::Delete]: #proc-thctimerdelete

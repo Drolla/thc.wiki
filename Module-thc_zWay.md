@@ -129,4 +129,4 @@ Init needs to be called before any z-Way devices are declared.
 [thc::Set]: THC-Core-functions#proc-thcset
 [thc::zWay::Init]: #proc-thczwayinit
 [z-Way device definitions]: #z-way-device-definitions
-[z-Way extension for THC]: z-Way extension for THC
+[z-Way extension for THC]: zWay-JS-Extension#z-way-extension-for-thc
