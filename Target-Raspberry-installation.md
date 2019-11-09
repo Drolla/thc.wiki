@@ -37,7 +37,7 @@ the RRD databases:
 
 #### Install mail send support
 
-For details see https://raspberry-projects.com/pi/software_utilities/email/ssmtp-to-send-emails
+For details see https://raspberry-projects.com/pi/software_utilities/email/ssmtp-to-send-emails.
 Run the following command
 
 ```
