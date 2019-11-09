@@ -18,7 +18,7 @@ See also: [THC installation on a Raspberry]
 
 ### Configuring THC
 
-#### THC requires the configuration file *config.tcl* that is usually stored inside the THC main directory. This configuration file declares devices and automation tasks (jobs). An example configuration file is placed in the THC main directory. It provides a good starting point to write a customized configuration file. Read also the [THC-Basics] documentation to get some basics about the way to handle device states and events. This information is required for the declaration of jobs. The configuration file contains the following information
+THC requires the configuration file *config.tcl* that is usually stored inside the THC main directory. This configuration file declares devices and automation tasks (jobs). An example configuration file is placed in the THC main directory. It provides a good starting point to write a customized configuration file. Read also the [THC-Basics] documentation to get some basics about the way to handle device states and events. This information is required for the declaration of jobs.
 
 * Heartbeat definition: The heartbeat defines the update interval in milliseconds. The default update interval is 1000ms.
 
@@ -130,6 +130,7 @@ If you started in your configuration file a web server you can now open in your 
 ```
 
 [THC installation on a Raspberry]: Target-Raspberry-installation#thc-installation-on-a-raspberry
+[THC-Basics]: THC-Basics
 [thc::DefineDevice]: THC-Core-functions#proc-thcdefinedevice
 [thc::DefineJob]: THC-Core-functions#proc-thcdefinejob
 [thc::DefineLog]: THC-Core-functions#proc-thcdefinelog
