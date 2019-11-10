@@ -16,6 +16,7 @@
   * [THC - Getting started](THC-Getting-started#thc---getting-started)
   * [THC - Introduction](THC-Introduction#thc---introduction)
   * [THC - Version 2](THC-Version-2#thc---version-2)
+  * [THC installation on a Raspberry PI](Target-Raspberry-installation#thc-installation-on-a-raspberry-pi)
   * [THC installation on a Raspberry](Target-Raspberry-installation#thc-installation-on-a-raspberry)
   * [THC RRD database manipulation utility](Tool-RrdManip#thc-rrd-database-manipulation-utility)
   * [Virtual devices](Module-thc_Virtual#virtual-devices)

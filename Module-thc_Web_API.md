@@ -207,7 +207,7 @@ file extension together with the file content.
  }
 ```
 
-The web server is recognizes the following file extensions :
+The web server recognizes the following file extensions :
 
 - .txt - text/plain
 - .htm - text/html .html text/html
