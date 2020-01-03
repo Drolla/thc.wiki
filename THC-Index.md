@@ -20,6 +20,7 @@
   * [THC installation on a Raspberry](Target-Raspberry-installation#thc-installation-on-a-raspberry)
   * [THC RRD database manipulation utility](Tool-RrdManip#thc-rrd-database-manipulation-utility)
   * [Virtual devices](Module-thc_Virtual#virtual-devices)
+  * [Wave Plus Bridge interface](Module-thc_WavePlusBridge#wave-plus-bridge-interface)
   * [Web interface](Module-thc_Web#web-interface)
   * [Web server API](Module-thc_Web_API#web-server-api)
   * [z-Way extension for THC](zWay-JS-Extension#z-way-extension-for-thc)
@@ -37,6 +38,7 @@
   * [Configure](Module-thc_MailAlert#proc-thcmailalertconfigure), thc::MailAlert
   * [Configure](Module-thc_OpenWeatherMap#proc-thcopenweathermapconfigure), thc::OpenWeatherMap
   * [Configure](Module-thc_RandomLight#proc-thcrandomlightconfigure), thc::RandomLight
+  * [Configure](Module-thc_WavePlusBridge#proc-thcwaveplusbridgeconfigure), thc::WavePlusBridge
   * [ConfigureRecoveryFile](THC-Core-functions#proc-thcconfigurerecoveryfile), thc
   * [Control](Module-thc_RandomLight#proc-thcrandomlightcontrol), thc::RandomLight
 
@@ -68,6 +70,7 @@
 
 #### I
 
+  * [Init](Module-thc_WavePlusBridge#proc-thcwaveplusbridgeinit), thc::WavePlusBridge
   * [Init](Module-thc_zWay#proc-thczwayinit), thc::zWay
 
 #### J
