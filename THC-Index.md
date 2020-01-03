@@ -7,6 +7,7 @@
   * [HTTP debug server](Module-thc_HttpDServer#http-debug-server)
   * [Job timer](Module-thc_Timer#job-timer)
   * [Mail alert](Module-thc_MailAlert#mail-alert)
+  * [Multi binary switch devices](Module-thc_MultiBinarySwitch#multi-binary-switch-devices)
   * [Random light control](Module-thc_RandomLight#random-light-control)
   * [Status logging and graph generation](Module-thc_Rrd#status-logging-and-graph-generation)
   * [Status logging in CSV format](Module-thc_Csv#status-logging-in-csv-format)
