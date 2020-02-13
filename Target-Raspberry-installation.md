@@ -20,6 +20,12 @@ the following command
  sudo apt-get install tk
 ```
 
+#### Install TLS/HTTPS support
+
+```
+ sudo apt-get install tcl-tls
+```
+
 #### Install the RRDTool library for Tcl
 
 Run the following command to install the RRDTool library for Tcl
