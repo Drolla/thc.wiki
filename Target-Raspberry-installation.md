@@ -52,16 +52,23 @@ Run the following command
  sudo apt-get install mailutils
 ```
 
-Configure the SMTP settings inside /etc/ssmtp/ssmtp.conf
+Configure the SMTP settings inside /etc/ssmtp/ssmtp.conf, and if necessary, define mail aliases
 
 ```
  sudo nano /etc/ssmtp/ssmtp.conf
+ sudo nano /etc/ssmtp/revaliases
 ```
 
 Check with the command 'mail' that the mail settings are correct
 
 ```
- mail <MailDestinationAddress> ...
+ echo <your_message> | mail -s <subject> <destination_address> --debug-level=all
+```
+
+Or, if a more detailed log is required to identify a problem with the mail transmission, use the command 'ssmtp'
+
+```
+ echo <your_message> | ssmtp -v <destination_address>
 ```
 
 #### Install THC
